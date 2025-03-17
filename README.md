@@ -9,9 +9,9 @@ Autori
 
 Calcul8 L8
 - xpavlim01 Marek Pavlíček
-- xtokarm00 jmeno prijmeni 
-- xvajdas00 jmeno prijmeni 
-- xpokorj01 jmeno prijmeni 
+- xtokarm00 Marko Tokár
+- xvajdas00 Vajda Samuel
+- xpokorj01 Pokorák Jan
 
 Licence
 -------
