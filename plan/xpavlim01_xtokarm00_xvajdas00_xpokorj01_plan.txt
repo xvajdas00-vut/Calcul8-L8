@@ -14,9 +14,9 @@ global TODO:
   input prez klavesnici
   uživatelská a programová dokumentace
   makefile
-  Využití více číselných soustav (dvojková, šestnáctková
+  Využití více číselných soustav (dvojková, šestnáctková)
   Installer + Uninstaller
 
 
 Co kdy kdo:
-  
+  MARKO
