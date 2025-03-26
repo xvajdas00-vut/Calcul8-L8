@@ -1,4 +1,4 @@
-xpavlim01 100 ()
-xtokarm00 100 ()
-xvajdas00 100 ()
-xpokorj01 100 ()
+xpavlim01 133 ()
+xtokarm00 133 ()
+xvajdas00 133 ()
+xpokorj01 1 ()
