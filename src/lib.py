@@ -50,3 +50,37 @@ def modulo(a, b):
     if b == 0:
         raise ValueError("Cannot perform modulo by zero")
     return a % b
+
+
+##
+# @brief Computes the power of a number.
+# @param x Base number
+# @param n Exponent (must be a non-negative integer)
+# @return x raised to the power of n
+#
+def exponentiation(x, n):
+    if n == 1:
+        return x
+    else:
+        return x * exponentiation(x, n-1)
+
+##
+# @brief Computes the tetration of a number.
+# @param x Base number
+# @param n Height of tetration (must be a positive integer)
+# @return Result of iterated exponentiation (tetration)
+#
+def tetracion(x, n):
+    if n == 1:
+        return x
+    return exponentiation(x, tetracion(x, n-1))
+
+##
+# @brief Computes the factorial of a number.
+# @param n Non-negative integer
+# @return Factorial of n (n!)
+#
+def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n-1)
