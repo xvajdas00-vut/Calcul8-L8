@@ -1,3 +1,10 @@
+##
+# @file lib.py
+# @brief Logical functions for Calcul8-L8 calculator.
+# @author xvajdas00
+# @author xtokarm00
+# @author xpavlim01
+#
 import math
 
 ##
