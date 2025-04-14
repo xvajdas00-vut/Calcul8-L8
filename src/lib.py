@@ -7,6 +7,7 @@
 #
 import math
 
+
 ##
 # @brief Adds two numbers.
 # @param a First number
@@ -15,6 +16,7 @@ import math
 #
 def add(a, b):
     return a + b
+
 
 ##
 # @brief Subtracts the second number from the first.
@@ -25,6 +27,7 @@ def add(a, b):
 def subtract(a, b):
     return a - b
 
+
 ##
 # @brief Multiplies two numbers.
 # @param a First number
@@ -33,6 +36,7 @@ def subtract(a, b):
 #
 def multiply(a, b):
     return a * b
+
 
 ##
 # @brief Divides the first number by the second.
@@ -45,6 +49,7 @@ def divide(a, b):
     if b == 0:
         raise ValueError("Cannot divide by zero")
     return a / b
+
 
 ##
 # @brief Computes the remainder of the division of a by b.
@@ -69,7 +74,8 @@ def exponentiation(x, n):
     if n == 1:
         return x
     else:
-        return x * exponentiation(x, n-1)
+        return x * exponentiation(x, n - 1)
+
 
 ##
 # @brief Computes the tetration of a number.
@@ -80,7 +86,8 @@ def exponentiation(x, n):
 def tetracion(x, n):
     if n == 1:
         return x
-    return exponentiation(x, tetracion(x, n-1))
+    return exponentiation(x, tetracion(x, n - 1))
+
 
 ##
 # @brief Computes the factorial of a number.
@@ -90,4 +97,26 @@ def tetracion(x, n):
 def factorial(n):
     if n == 0:
         return 1
-    return n * factorial(n-1)
+    return n * factorial(n - 1)
+
+
+##
+# @brief Computes the square root of a number.
+# @param x Number to compute the square root of (must be non-negative)
+# @return Square root of x
+# @throws ValueError If x is negative
+#
+def square_root(x):
+    if x < 0:
+        raise ValueError("Cannot compute square root of negative number")
+    return x**0.5
+
+
+##
+# @brief Computes the power of a number.
+# @param x Base number
+# @param y Exponent
+# @return x raised to the power of y
+#
+def square(x, y):
+    return x**y
