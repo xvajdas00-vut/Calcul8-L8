@@ -6,9 +6,12 @@
 #
 
 import sys
+import os
+import re
+import webbrowser
 from PyQt5.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QGridLayout,
-    QPushButton, QLineEdit, QComboBox, QLabel
+    QPushButton, QLineEdit, QComboBox, QHBoxLayout
 )
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QColor, QPalette
@@ -29,10 +32,31 @@ class Calculator(QWidget):
 
         layout = QVBoxLayout()
 
-        # Horný výberový box
+        # Horný riadok s výberom sústavy a tlačidlom ?
+        top_layout = QHBoxLayout()
+
         self.mode_selector = QComboBox()
         self.mode_selector.addItems(["Decimal", "Binary", "Hexadecimal"])
-        layout.addWidget(self.mode_selector)
+        self.mode_selector.setFixedWidth(210)
+        top_layout.addWidget(self.mode_selector)
+
+        help_button = QPushButton("?")
+        help_button.setFixedSize(30, 30)
+        help_button.setStyleSheet("""
+            QPushButton {
+                background-color: #ccc;
+                color: black;
+                border-radius: 15px;
+                font-size: 16px;
+            }
+            QPushButton:hover {
+                background-color: #aaa;
+            }
+        """)
+        help_button.clicked.connect(self.open_help)
+        top_layout.addWidget(help_button)
+
+        layout.addLayout(top_layout)
 
         # Vstup a výstup
         self.input_line = QLineEdit()
@@ -82,12 +106,11 @@ class Calculator(QWidget):
             try:
                 expression = self.input_line.text().replace('÷', '/').replace('×', '*').replace('−', '-')
                 # Rozdeliť výraz na operandy a operátor
-                import re
                 parts = re.split(r'(\+|\-|\*|\/|%|\^)', expression)
                 parts = [p.strip() for p in parts if p.strip()]
                 if len(parts) != 3:
                     raise ValueError("Invalid expression format")
-                
+
                 a, op, b = parts
                 # Konverzia na čísla
                 try:
@@ -115,7 +138,7 @@ class Calculator(QWidget):
                     result = lib.exponentiation(a, b)
                 else:
                     raise ValueError("Unsupported operation")
-                
+
                 self.result_line.setText(str(result))
             except Exception as e:
                 self.result_line.setText(f"Error: {str(e)}")
@@ -141,6 +164,13 @@ class Calculator(QWidget):
         else:
             self.input_line.setText(self.input_line.text() + sender)
 
+    def open_help(self):
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        help_file_path = os.path.join(current_dir, "napoveda.pdf")
+        if os.path.exists(help_file_path):
+            webbrowser.open(f"file://{help_file_path}")
+        else:
+            self.result_line.setText("Error: Help file not found")
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)

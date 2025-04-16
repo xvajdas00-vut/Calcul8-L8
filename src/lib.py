@@ -101,22 +101,19 @@ def factorial(n):
 
 
 ##
-# @brief Computes the square root of a number.
-# @param x Number to compute the square root of (must be non-negative)
-# @return Square root of x
-# @throws ValueError If x is negative
+# @brief Computes the nth root of a number.
+# @param a Non-negative number for even root index, any real number for odd root index (base)
+# @param n Positive integer (root index)
+# @return nth root of a
+# @throws ValueError If n is zero or if a is negative and n is even
 #
-def square_root(x):
-    if x < 0:
-        raise ValueError("Cannot compute square root of negative number")
-    return x**0.5
-
-
-##
-# @brief Computes the power of a number.
-# @param x Base number
-# @param y Exponent
-# @return x raised to the power of y
-#
-def square(x, y):
-    return x**y
+def nth_root(a, n):
+    if n == 0:
+        raise ValueError("Root index cannot be zero")
+    if a < 0 and n % 2 == 0:
+        raise ValueError("Cannot compute even root of a negative number")
+    if a == 0:
+        return 0
+    if a < 0:
+        return - (abs(a) ** (1 / n))
+    return a ** (1 / n)
