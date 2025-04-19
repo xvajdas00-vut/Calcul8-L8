@@ -71,12 +71,12 @@ class TestMathLibrary(unittest.TestCase):
     # @test Verifies exponentiation with positive, negative, zero, and one as base or exponent.
     # @details Checks if exponentiation(x, n) correctly returns x^n for various inputs.
     def test_exponentiation(self):
-        self.assertEqual(exponentiation(2, 3), 8)
         self.assertEqual(exponentiation(5, 1), 5)
-        self.assertEqual(exponentiation(3, 2), 9)
         self.assertEqual(exponentiation(-2, 3), -8)
         self.assertEqual(exponentiation(0, 5), 0)
+        self.assertEqual(exponentiation(3, 2), 9)
         self.assertEqual(exponentiation(1, 10), 1)
+        self.assertEqual(exponentiation(2, 3), 8)
 
     # @fn test_tetracion
     # @brief Tests the tetracion function.
@@ -116,6 +116,103 @@ class TestMathLibrary(unittest.TestCase):
         with self.assertRaises(ValueError):
             nth_root(16, 0)   # Zero root index
         self.assertAlmostEqual(nth_root(-8, 3), -2.0)  # Odd root of negative
+
+ ##
+    # @fn test_sinus
+    # @brief Tests the sinus function.
+    # @test Verifies sinus for various angles including negative, zero, and positive values.
+    # @details Checks if sinus(x) correctly calculates sin(x) using Taylor series expansion.
+    #
+    def test_sinus(self):
+        self.assertAlmostEqual(sinus(0), 0)
+        self.assertAlmostEqual(sinus(math.pi/2), 1)
+        self.assertAlmostEqual(sinus(8*math.pi), 0)
+        self.assertAlmostEqual(sinus(math.pi), 0)
+        self.assertAlmostEqual(sinus(44*math.pi/4), math.sin(44*math.pi/4))
+
+    ##
+    # @fn test_cosinus
+    # @brief Tests the cosinus function.
+    # @test Verifies cosinus for various angles including negative, zero, and positive values.
+    # @details Checks if cosinus(x) correctly calculates cos(x) using Taylor series expansion.
+    #
+    def test_cosinus(self):
+        self.assertAlmostEqual(cosinus(0), 1)
+        self.assertAlmostEqual(cosinus(math.pi/2), 0)
+        self.assertAlmostEqual(cosinus(8*math.pi), 1)
+        self.assertAlmostEqual(cosinus(math.pi), -1)
+        self.assertAlmostEqual(cosinus(44*math.pi/4), math.cos(44*math.pi/4))
+
+    ##
+    # @fn test_tangens
+    # @brief Tests the tangens function.
+    # @test Verifies tangens for various angles including 0, pi/4, pi/2 and undefined angles.
+    # @details Checks if tangens(x) correctly calculates tan(x) and raises an exception when cosine is too close to zero.
+    #
+    def test_tangens(self):
+        self.assertAlmostEqual(tangens(math.pi/4), 1)
+        self.assertAlmostEqual(tangens(0), 0)
+        self.assertAlmostEqual(tangens(math.pi/3), math.sqrt(3),places=5)
+        with self.assertRaises(ValueError):
+            tangens(math.pi/2)  # Undefined tangens
+
+    ##
+    # @fn test_cotanges
+    # @brief Tests the cotanges function.
+    # @test Verifies cotanges for various angles including undefined cases.
+    # @details Checks if cotanges(x) correctly calculates cot(x) and raises an exception when tangens is too close to zero.
+    #
+    def test_cotanges(self):
+        self.assertAlmostEqual(cotanges(math.pi/4), 1)
+        self.assertAlmostEqual(cotanges(math.pi/3), 1 / (math.sqrt(3)),places=6)
+        with self.assertRaises(ValueError):
+            cotanges(math.pi/2)  # Undefined cotanges
+
+    ##
+    # @fn test_e_fun
+    # @brief Tests the e_fun function.
+    # @test Verifies e_fun for various exponent values.
+    # @details Checks if e_fun(x) correctly calculates e^x using a series expansion.
+    #
+    def test_e_fun(self):
+        self.assertAlmostEqual(e_fun(0), 1)
+        self.assertAlmostEqual(e_fun(1), math.e)
+        self.assertAlmostEqual(e_fun(2), math.exp(2))
+
+    ##
+    # @fn test_ln
+    # @brief Tests the ln function.
+    # @test Verifies ln for positive values and checks error for non-positive x.
+    # @details Checks if ln(x) correctly calculates the natural logarithm using Newton's method.
+    #
+    def test_ln(self):
+        self.assertAlmostEqual(ln(math.e), 1)
+        self.assertAlmostEqual(ln(1), 0)
+        self.assertAlmostEqual(ln(2), math.log(2))
+        self.assertNotEqual(ln(2), -50)
+        with self.assertRaises(ValueError):
+            ln(-51)  # Not defined ln
+        with self.assertRaises(ValueError):
+            ln(0)  # Not defined ln
+
+    ##
+    # @fn test_log
+    # @brief Tests the log function for arbitrary base.
+    # @test Verifies log for various bases and numbers.
+    # @details Checks if log(base, num) correctly calculates log base of num using natural logs.
+    #
+    def test_log(self):
+        self.assertAlmostEqual(log(6, 36), 2)
+        self.assertAlmostEqual(log(100, 100), 1)
+        self.assertAlmostEqual(log(2, 64), 6)
+
+        self.assertAlmostEqual(log(4, (4**5)), 5)
+        self.assertAlmostEqual(log(5, (5**5)), 5)
+        with self.assertRaises(ValueError):
+            log(1, 43)  # Base cannot be 1
+        with self.assertRaises(ValueError):
+            log(0, 23)  # Invalid base
+        
 
 # @brief Entry point for running the unit tests.
 # @details Executes all test cases in TestMathLibrary when the script is run directly.
