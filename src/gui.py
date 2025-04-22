@@ -14,7 +14,7 @@ from PyQt5.QtWidgets import (
     QPushButton, QLineEdit, QComboBox, QHBoxLayout
 )
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QColor, QPalette
+from PyQt5.QtGui import QColor, QPalette, QKeyEvent
 import lib  # Import matematickej knižnice
 
 class Calculator(QWidget):
@@ -99,9 +99,39 @@ class Calculator(QWidget):
 
         layout.addLayout(grid)
         self.setLayout(layout)
+        
+        self.setFocus()
 
+
+
+    def keyPressEvent(self , event):
+        key = event.key()
+        key_map = {
+            Qt.Key_0: '0', Qt.Key_1: '1', Qt.Key_2: '2', Qt.Key_3: '3',
+            Qt.Key_4: '4', Qt.Key_5: '5', Qt.Key_6: '6', Qt.Key_7: '7',
+            Qt.Key_8: '8', Qt.Key_9: '9',
+            Qt.Key_Plus: '+', Qt.Key_Minus: '−', Qt.Key_Asterisk: '×',
+            Qt.Key_Slash: '÷', Qt.Key_Percent: '%',
+            Qt.Key_AsciiCircum: '^', Qt.Key_Exclam: '!',
+            Qt.Key_Period: '.'
+        }
+
+        if key in key_map:
+            self.input_line.setText(self.input_line.text() + key_map[key])
+        elif key ==  Qt.Key_Equal or key == Qt.Key_Enter:
+            self.handle_input('=')
+
+        elif key == Qt.Key_Backspace:
+            text = self.input_line.text()
+            self.input_line.setText(text[:-1])
+        
+        event.accept()
+        
     def on_button_click(self):
         sender = self.sender().text()
+        self.handle_input(sender)
+
+    def handle_input(self , sender):
         if sender == "=":
             try:
                 expression = self.input_line.text().replace('÷', '/').replace('×', '*').replace('−', '-')
