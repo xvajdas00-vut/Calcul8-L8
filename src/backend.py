@@ -84,23 +84,32 @@ class CalculatorBackend:
         right_assoc = {'^', 'sin', 'cos', 'tan', '!'}
         output = []  # RPN queue
         ops = []     # Operator stack
-        i = 0
 
+        i = 0
         while i < len(tokens):
             t = tokens[i]
             if isinstance(t, (int, float)):
                 output.append(t)
                 i += 1
             elif t == '√':
-                if i + 1 >= len(tokens) or not isinstance(tokens[i + 1], (int, float)):
-                    raise ValueError("Root index must be a number")
-                n = tokens[i + 1]
-                if n <= 0:
-                    raise ValueError("Root index must be positive")
+                # Determine the root index
+                if i == 0 or not isinstance(tokens[i-1], (int, float)):
+                    n = 2  # Default to square root
+                else:
+                    if not output:
+                        raise ValueError("No index available for nth root")
+                    n = output[-1]  # Get the last number as index
+                    if n <= 0:
+                        raise ValueError("Root index must be a positive number")
+                    output.pop()  # Remove the index from output
+                # Handle operator precedence
+                while (ops and (ops[-1][0] if isinstance(ops[-1], tuple) else ops[-1]) in weight and
+                       weight[ops[-1][0] if isinstance(ops[-1], tuple) else ops[-1]] >= weight['√']):
+                    output.append(ops.pop())
                 ops.append(('√', n))  # Store √ with its index
-                i += 2
+                i += 1
             elif t in weight:
-                while (ops and ops[-1][0] if isinstance(ops[-1], tuple) else ops[-1] in weight and
+                while (ops and (ops[-1][0] if isinstance(ops[-1], tuple) else ops[-1]) in weight and
                        ((t not in right_assoc and weight[ops[-1][0] if isinstance(ops[-1], tuple) else ops[-1]] >= weight[t]) or
                         (t in right_assoc and weight[ops[-1][0] if isinstance(ops[-1], tuple) else ops[-1]] > weight[t]))):
                     output.append(ops.pop())

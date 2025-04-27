@@ -60,7 +60,7 @@ class Calculator(QWidget):
 
         # Vstup a výstup
         self.input_line = QLineEdit()
-        self.input_line.setPlaceholderText("Enter expression (e.g., √3 8)")
+        self.input_line.setPlaceholderText("Enter expression (e.g., 3√8)")
         self.input_line.setAlignment(Qt.AlignRight)
         layout.addWidget(self.input_line)
 
