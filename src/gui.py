@@ -118,7 +118,7 @@ class Calculator(QWidget):
         self.backend.set_mode(mode)
         self.allowed_chars = self.backend.allowed_chars
 
-        for btn in self.buttons:  # Iteruj cez všetky tlačidlá
+        for btn in self.buttons:  # prejde cez vsetky tlacitka
             btn_text = btn.text()
             if btn_text.isdigit():
                 if btn_text in self.allowed_chars:
