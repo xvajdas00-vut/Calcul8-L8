@@ -1,12 +1,9 @@
 Prostredi
 ---------
-
   Ubuntu 64bit
-~~Windows 64bit~~
 
 Autori
 ------
-
 Calcul8 L8
 - xpavlim01 Marek Pavlíček
 - xtokarm00 Marko Tokár
@@ -15,5 +12,4 @@ Calcul8 L8
 
 Licence
 -------
-
 Tento program je poskytovan...
