@@ -1,9 +1,5 @@
-##
 # @file gui.py
 # @brief GUI for Calcul8-L8 calculator.
-# @author xvajdas00
-# @TODO Alot xd
-#
 
 import sys
 import os
@@ -23,7 +19,7 @@ class Calculator(QWidget):
     def __init__(self):
         super().__init__()
         self.backend = backend.CalculatorBackend()
-        self.setWindowTitle("Calculator")
+        self.setWindowTitle("Calcul8-L8")
         self.setFixedSize(300, 430)
         self.init_ui()
 
@@ -64,7 +60,7 @@ class Calculator(QWidget):
 
         # Vstup a výstup
         self.input_line = QLineEdit()
-        self.input_line.setPlaceholderText("Enter expression")
+        self.input_line.setPlaceholderText("Enter expression (e.g., √3 8)")
         self.input_line.setAlignment(Qt.AlignRight)
         layout.addWidget(self.input_line)
 
@@ -77,8 +73,8 @@ class Calculator(QWidget):
         self.buttons = []
         grid = QGridLayout()
         buttons = [
-            ['C', 'sin', '', ''],
-            ['^', '√', '%', '÷'],
+            ['C', 'sin', 'cos', 'tan'],
+            ['^', '√n', '%', '÷'],
             ['7', '8', '9', '×'],
             ['4', '5', '6', '−'],
             ['1', '2', '3', '+'],
@@ -184,7 +180,9 @@ class Calculator(QWidget):
         
     def on_button_click(self):
         sender = self.sender().text()
-        if sender.isalnum() and sender not in self.allowed_chars and sender not in ("C","sin"):
+        if sender == '√n':
+            sender = '√'  # Append √ to input, user types index afterward
+        if sender.isalnum() and sender not in self.allowed_chars and sender not in ("C", "sin", "cos", "tan"):
             return  # ignorujeme zlú cifru
         self.handle_input(sender)
 

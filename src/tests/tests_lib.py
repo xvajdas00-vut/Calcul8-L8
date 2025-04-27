@@ -1,7 +1,7 @@
 ##
 # @file tests_lib.py
 # @brief Tests for the Calcul8-L8 calculator mathematical library (lib.py).
-# @author xvajdas00
+# (Tests can be run from the "src" folder with "python -m tests.tests_lib"
 
 import unittest
 from lib import *
