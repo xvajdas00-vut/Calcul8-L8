@@ -1,7 +1,7 @@
 ##
 # @file tests_lib.py
 # @brief Tests for the Calcul8-L8 calculator mathematical library (lib.py).
-# @author xvajdas00
+# (Tests can be run from the "src" folder with "python -m tests.tests_lib"
 
 import unittest
 from lib import *
@@ -19,6 +19,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertEqual(add(0, 0), 0)
         self.assertAlmostEqual(add(2.5, 3.7), 6.2)
         self.assertEqual(add(-5, -3), -8)
+        print("test_add : was successful")
 
     # @fn test_subtract
     # @brief Tests the subtract function.
@@ -30,6 +31,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertEqual(subtract(0, 0), 0)
         self.assertAlmostEqual(subtract(5.5, 2.2), 3.3)
         self.assertEqual(subtract(-2, -3), 1)
+        print("test_subtract : was successful")
 
     # @fn test_multiply
     # @brief Tests the multiply function.
@@ -41,6 +43,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertEqual(multiply(0, 5), 0)
         self.assertAlmostEqual(multiply(2.5, 2.0), 5.0)
         self.assertEqual(multiply(-4, -3), 12)
+        print("test_multiply : was successful")
 
     # @fn test_divide
     # @brief Tests the divide function.
@@ -53,6 +56,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertEqual(divide(0, 5), 0)
         with self.assertRaises(ValueError):
             divide(5, 0)
+        print("test_divide : was successful")
 
     # @fn test_modulo
     # @brief Tests the modulo function.
@@ -65,6 +69,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertEqual(modulo(0, 5), 0)
         with self.assertRaises(ValueError):
             modulo(5, 0)
+        print("test_modulo : was successful")
 
     # @fn test_exponentiation
     # @brief Tests the exponentiation function.
@@ -77,6 +82,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertEqual(exponentiation(3, 2), 9)
         self.assertEqual(exponentiation(1, 10), 1)
         self.assertEqual(exponentiation(2, 3), 8)
+        print("test_exponentiation : was successful")
 
     # @fn test_tetracion
     # @brief Tests the tetracion function.
@@ -88,6 +94,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertEqual(tetracion(2, 3), 16)  # 2^(2^2)
         self.assertEqual(tetracion(3, 2), 27)  # 3^3
         self.assertEqual(tetracion(1, 5), 1)
+        print("test_factorial : was successful")
 
     # @fn test_factorial
     # @brief Tests the factorial function.
@@ -100,6 +107,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertEqual(factorial(3), 6)
         with self.assertRaises(RecursionError):
             factorial(-1)
+        print("test_nth_root : was successful")
 
     # @fn test_nth_root
     # @brief Tests the nth_root function.
@@ -116,6 +124,7 @@ class TestMathLibrary(unittest.TestCase):
         with self.assertRaises(ValueError):
             nth_root(16, 0)   # Zero root index
         self.assertAlmostEqual(nth_root(-8, 3), -2.0)  # Odd root of negative
+        print("test_nth_root : was successful")
 
  ##
     # @fn test_sinus
@@ -129,6 +138,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertAlmostEqual(sinus(8*math.pi), 0)
         self.assertAlmostEqual(sinus(math.pi), 0)
         self.assertAlmostEqual(sinus(44*math.pi/4), math.sin(44*math.pi/4))
+        print("test_sinus : was successful")
 
     ##
     # @fn test_cosinus
@@ -142,7 +152,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertAlmostEqual(cosinus(8*math.pi), 1)
         self.assertAlmostEqual(cosinus(math.pi), -1)
         self.assertAlmostEqual(cosinus(44*math.pi/4), math.cos(44*math.pi/4))
-
+        print("test_cosinus : was successful")
     ##
     # @fn test_tangens
     # @brief Tests the tangens function.
@@ -155,6 +165,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertAlmostEqual(tangens(math.pi/3), math.sqrt(3),places=5)
         with self.assertRaises(ValueError):
             tangens(math.pi/2)  # Undefined tangens
+        print("test_tangens : was successful")
 
     ##
     # @fn test_cotanges
@@ -167,6 +178,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertAlmostEqual(cotanges(math.pi/3), 1 / (math.sqrt(3)),places=6)
         with self.assertRaises(ValueError):
             cotanges(math.pi/2)  # Undefined cotanges
+        print("test_cotangens : was successful")
 
     ##
     # @fn test_e_fun
@@ -178,6 +190,7 @@ class TestMathLibrary(unittest.TestCase):
         self.assertAlmostEqual(e_fun(0), 1)
         self.assertAlmostEqual(e_fun(1), math.e)
         self.assertAlmostEqual(e_fun(2), math.exp(2))
+        print("test_e_fun : was successful")
 
     ##
     # @fn test_ln
@@ -194,6 +207,7 @@ class TestMathLibrary(unittest.TestCase):
             ln(-51)  # Not defined ln
         with self.assertRaises(ValueError):
             ln(0)  # Not defined ln
+        print("test_ln : was successful")
 
     ##
     # @fn test_log
@@ -212,7 +226,7 @@ class TestMathLibrary(unittest.TestCase):
             log(1, 43)  # Base cannot be 1
         with self.assertRaises(ValueError):
             log(0, 23)  # Invalid base
-        
+        print("test_log : was successful")  
 
 # @brief Entry point for running the unit tests.
 # @details Executes all test cases in TestMathLibrary when the script is run directly.
