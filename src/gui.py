@@ -7,7 +7,7 @@ import os
 import re
 import webbrowser
 from PyQt5.QtWidgets import (
-    QApplication, QWidget, QVBoxLayout, QGridLayout,
+    QApplication, QWidget, QVBoxLayout, QGridLayout, 
     QPushButton, QLineEdit, QComboBox, QHBoxLayout, QSizePolicy
 )
 from PyQt5.QtCore import Qt
@@ -40,7 +40,7 @@ class Calculator(QWidget):
         self.mode_selector.addItems(["Decimal", "Binary", "Octal"])
         self.mode_selector.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
         self.mode_selector.currentIndexChanged.connect(self.update_allowed_chars)
-        top_layout.addWidget(self.mode_selector, 4)
+        top_layout.addWidget(self.mode_selector, 5)
 
         self.help_button = QPushButton("?")
         self.help_button.setMinimumSize(30, 30)
@@ -62,11 +62,32 @@ class Calculator(QWidget):
         layout.addLayout(top_layout, 1)
 
         # Vstup a výstup
+        input_layout = QHBoxLayout()
         self.input_line = QLineEdit()
         self.input_line.setPlaceholderText("Enter expression (e.g., 3√8)")
         self.input_line.setAlignment(Qt.AlignRight)
         self.input_line.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        layout.addWidget(self.input_line,1)
+        input_layout.addWidget(self.input_line, 5)
+
+        self.delete_button = QPushButton("⌫")
+        self.delete_button.setMinimumSize(30, 30)
+        self.delete_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.delete_button.setStyleSheet("""
+            QPushButton {
+                background-color: #ccc;
+                color: black;
+                border-radius: 10px;
+                font-size: 20px;
+                font-weight: bold;
+            }
+            QPushButton:hover {
+                background-color: #aaa;
+            }
+        """)
+        self.delete_button.clicked.connect(self.delete_last_char)
+        input_layout.addWidget(self.delete_button, 1)
+
+        layout.addLayout(input_layout, 1)
 
         self.result_line = QLineEdit()
         self.result_line.setReadOnly(True)
@@ -119,6 +140,11 @@ class Calculator(QWidget):
 
         self.update_allowed_chars()
 
+    def delete_last_char(self):
+        text = self.input_line.text()
+        self.input_line.setText(text[:-1])
+        self.result_line.clear()
+
     def resizeEvent(self, event):
         super().resizeEvent(event)
         self.apply_font_scaling()
@@ -136,6 +162,7 @@ class Calculator(QWidget):
         self.help_button.setFont(font)
         self.input_line.setFont(font)
         self.result_line.setFont(font)
+        self.delete_button.setFont(font)
 
     def update_allowed_chars(self):
         mode = self.mode_selector.currentText()
@@ -202,9 +229,7 @@ class Calculator(QWidget):
             self.handle_input('=')
 
         elif key == Qt.Key_Backspace:
-            text = self.input_line.text()
-            self.input_line.setText(text[:-1])
-            self.result_line.clear()
+            self.delete_last_char()
         event.accept()
 
     def on_button_click(self):
