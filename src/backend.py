@@ -33,7 +33,7 @@ class CalculatorBackend:
         else:
             return str(value)  # desiatková reprezentácia
 
-    def parse_and_evaluate(self, expr):
+    def parse(self, expr):
         # Replace GUI symbols with standard operators
         expression = expr.replace('÷', '/').replace('×', '*').replace('−', '-')
         
@@ -44,42 +44,33 @@ class CalculatorBackend:
         tokens = []
         i = 0
         while i < len(expression):
-            char = expression[i]
-            if char.isspace():
+            c = expression[i]
+            if c.isspace():
                 i += 1
                 continue
-            if char.isdigit() or (char == '-' and (i == 0 or expression[i-1] in '(+*/%^√' or expression[i-1:i+1] in ['sin', 'cos', 'tan'])):
-                # Handle numbers, including negative numbers
+            if c.isdigit() or (c == '-' and (i == 0 or expression[i-1] in '(+*/%^√')):
                 start = i
-                if char == '-':
-                    i += 1
+                i += 1
                 while i < len(expression) and (expression[i].isdigit() or expression[i] == '.'):
                     i += 1
                 num_str = expression[start:i]
-                if num_str == '-' or num_str == '':
-                    tokens.append(char)  # Operator, not number
+                # convert from base if integer, else parse float in base 10
+                if '.' in num_str:
+                    num = float(num_str)
                 else:
-                    try:
-                        tokens.append(float(num_str))
-                    except ValueError:
-                        raise ValueError(f"Invalid number: {num_str}")
+                    num = float(self.convert_from_base(num_str))
+                tokens.append(num)
                 continue
-            if char in '+-*/%^!':
-                tokens.append(char)
-                i += 1
-                continue
-            if char == '√':
-                tokens.append('√')
-                i += 1
-                continue
-            if expression[i:i+3] in ['sin', 'cos', 'tan']:
+            if expression.startswith(('sin', 'cos', 'tan'), i):
                 tokens.append(expression[i:i+3])
                 i += 3
                 continue
-            raise ValueError(f"Invalid character: {char}")
-            i += 1
+            if c in '+-*/%^!√':
+                tokens.append(c)
+                i += 1
+                continue
+            raise ValueError(f"Invalid character: {c}")
 
-        # Shunting Yard algorithm for RPN
         weight = {'^': 4, '*': 3, '/': 3, '%': 3, '+': 2, '-': 2, 'sin': 5, 'cos': 5, 'tan': 5, '!': 5, '√': 5}
         right_assoc = {'^', 'sin', 'cos', 'tan', '!'}
         output = []  # RPN queue
@@ -120,12 +111,19 @@ class CalculatorBackend:
 
         while ops:
             output.append(ops.pop())
+        return output
 
-        # Evaluate RPN expression
+    def evaluate(self, output):
         stack = []
         for t in output:
-            if isinstance(t, (int, float)):
+            if isinstance(t, float):
                 stack.append(t)
+            elif isinstance(t, tuple) and t[0] == '√':
+                if not stack:
+                    raise ValueError("Missing value for root")
+                a = stack.pop()
+                n = t[1]
+                stack.append(lib.nth_root(a,n))
             elif t in {'+', '-', '*', '/', '%', '^'}:
                 if len(stack) < 2:
                     raise ValueError("Insufficient operands for binary operator")
@@ -175,8 +173,16 @@ class CalculatorBackend:
         if len(stack) > 1:
             raise ValueError("Incomplete evaluation: too many operands")
         
-        result = stack[0]
+        return stack[0]
+
+    def parse_and_evaluate(self, expr):
+        output = self.parse(expr)
+        result = self.evaluate(output)
+        # format result into selected base
+        if isinstance(result, float) and result.is_integer():
+            result = int(result)
         return self.convert_to_base(result)
+
         
 def calculate_stddev(numbers):
     n = len(numbers)

@@ -1,3 +1,4 @@
+##
 # @file gui.py
 # @brief GUI for Calcul8-L8 calculator.
 
@@ -6,21 +7,22 @@ import os
 import re
 import webbrowser
 from PyQt5.QtWidgets import (
-    QApplication, QWidget, QVBoxLayout, QGridLayout,
-    QPushButton, QLineEdit, QComboBox, QHBoxLayout
+    QApplication, QWidget, QVBoxLayout, QGridLayout, 
+    QPushButton, QLineEdit, QComboBox, QHBoxLayout, QSizePolicy
 )
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QColor, QPalette, QKeyEvent
-import lib  # Import matematickej knižnice
+from PyQt5.QtGui import QColor, QPalette,QColor, QPalette, QFont
 import backend
 
 
 class Calculator(QWidget):
+    BASE_WIDTH = 300
+    BASE_FONT_SIZE = 12
     def __init__(self):
         super().__init__()
         self.backend = backend.CalculatorBackend()
         self.setWindowTitle("Calcul8-L8")
-        self.setFixedSize(300, 430)
+        self.resize(300, 430)  
         self.init_ui()
 
     def init_ui(self):
@@ -36,45 +38,69 @@ class Calculator(QWidget):
 
         self.mode_selector = QComboBox()
         self.mode_selector.addItems(["Decimal", "Binary", "Octal"])
-        self.mode_selector.setFixedWidth(210)
+        self.mode_selector.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
         self.mode_selector.currentIndexChanged.connect(self.update_allowed_chars)
-        top_layout.addWidget(self.mode_selector)
+        top_layout.addWidget(self.mode_selector, 5)
 
-        help_button = QPushButton("?")
-        help_button.setFixedSize(30, 30)
-        help_button.setStyleSheet("""
+        self.help_button = QPushButton("?")
+        self.help_button.setMinimumSize(30, 30)
+        self.help_button.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Expanding)
+        self.help_button.setStyleSheet("""
             QPushButton {
                 background-color: #ccc;
                 color: black;
                 border-radius: 15px;
-                font-size: 16px;
             }
             QPushButton:hover {
                 background-color: #aaa;
             }
         """)
-        help_button.clicked.connect(self.open_help)
-        top_layout.addWidget(help_button)
+        self.help_button.clicked.connect(self.open_help)
+        top_layout.addWidget(self.help_button, 1)
 
-        layout.addLayout(top_layout)
+        # pridanie horného riadku s vertikálnym stretch faktorom 1
+        layout.addLayout(top_layout, 1)
 
         # Vstup a výstup
+        input_layout = QHBoxLayout()
         self.input_line = QLineEdit()
         self.input_line.setPlaceholderText("Enter expression (e.g., 3√8)")
         self.input_line.setAlignment(Qt.AlignRight)
-        layout.addWidget(self.input_line)
+        self.input_line.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        input_layout.addWidget(self.input_line, 5)
+
+        self.delete_button = QPushButton("⌫")
+        self.delete_button.setMinimumSize(30, 30)
+        self.delete_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.delete_button.setStyleSheet("""
+            QPushButton {
+                background-color: #ccc;
+                color: black;
+                border-radius: 10px;
+                font-size: 20px;
+                font-weight: bold;
+            }
+            QPushButton:hover {
+                background-color: #aaa;
+            }
+        """)
+        self.delete_button.clicked.connect(self.delete_last_char)
+        input_layout.addWidget(self.delete_button, 1)
+
+        layout.addLayout(input_layout, 1)
 
         self.result_line = QLineEdit()
         self.result_line.setReadOnly(True)
         self.result_line.setAlignment(Qt.AlignRight)
-        layout.addWidget(self.result_line)
+        self.result_line.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        layout.addWidget(self.result_line,1)
 
         # Mriežka tlačidiel
         self.buttons = []
         grid = QGridLayout()
         buttons = [
             ['C', 'sin', 'cos', 'tan'],
-            ['^', '√n', '%', '÷'],
+            ['^', 'n√', '%', '÷'],
             ['7', '8', '9', '×'],
             ['4', '5', '6', '−'],
             ['1', '2', '3', '+'],
@@ -84,7 +110,7 @@ class Calculator(QWidget):
         for row, row_values in enumerate(buttons):
             for col, button in enumerate(row_values):
                 btn = QPushButton(button)
-                btn.setFixedSize(60, 40)
+                btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)  
                 btn.setStyleSheet("""
                     QPushButton {
                         background-color: black;
@@ -100,13 +126,43 @@ class Calculator(QWidget):
                 grid.addWidget(btn, row, col)
                 self.buttons.append(btn)
 
-        layout.addLayout(grid)
+        # Nastavime, aby sa stĺpce a riadky rovnomerne roztahovali
+        for i in range(4):
+            grid.setColumnStretch(i, 1)
+        for i in range(6):
+            grid.setRowStretch(i, 1)
+
+        layout.addLayout(grid, 6)
+
         self.setLayout(layout)
-        
+
         self.setFocus()
 
         self.update_allowed_chars()
 
+    def delete_last_char(self):
+        text = self.input_line.text()
+        self.input_line.setText(text[:-1])
+        self.result_line.clear()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.apply_font_scaling()
+
+    def apply_font_scaling(self):
+        scale = self.width() / self.BASE_WIDTH
+        new_font_size = max(8, int(self.BASE_FONT_SIZE * scale))
+
+        # Použijeme QFont pre aktualizáciu veľkosti písma
+        font = QFont()
+        font.setPointSize(new_font_size)
+
+        # Meniť iba selector, help button a input placeholder font
+        self.mode_selector.setFont(font)
+        self.help_button.setFont(font)
+        self.input_line.setFont(font)
+        self.result_line.setFont(font)
+        self.delete_button.setFont(font)
 
     def update_allowed_chars(self):
         mode = self.mode_selector.currentText()
@@ -173,14 +229,12 @@ class Calculator(QWidget):
             self.handle_input('=')
 
         elif key == Qt.Key_Backspace:
-            text = self.input_line.text()
-            self.input_line.setText(text[:-1])
-            self.result_line.clear()
+            self.delete_last_char()
         event.accept()
-        
+
     def on_button_click(self):
         sender = self.sender().text()
-        if sender == '√n':
+        if sender == 'n√':
             sender = '√'  # Append √ to input, user types index afterward
         if sender.isalnum() and sender not in self.allowed_chars and sender not in ("C", "sin", "cos", "tan"):
             return  # ignorujeme zlú cifru
