@@ -4,6 +4,9 @@
 # (Tests can be run from the "src" folder with "python -m tests.tests_lib"
 
 import unittest
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from lib import *
 
 # @class TestMathLibrary
@@ -183,15 +186,22 @@ class TestMathLibrary(unittest.TestCase):
     ##
     # @fn test_e_fun
     # @brief Tests the e_fun function.
-    # @test Verifies e_fun for various exponent values.
-    # @details Checks if e_fun(x) correctly calculates e^x using a series expansion.
+    # @test Verifies e_fun.
+    # @details Checks if e_fun() correctly calculates e using a series expansion.
     #
     def test_e_fun(self):
-        self.assertAlmostEqual(e_fun(0), 1)
-        self.assertAlmostEqual(e_fun(1), math.e)
-        self.assertAlmostEqual(e_fun(2), math.exp(2))
+        self.assertAlmostEqual(e_fun() , math.e)
         print("test_e_fun : was successful")
 
+    ##
+    # @fn test_pi_fun
+    # @brief Tests the pi_fun function.
+    # @test Verifies pi_fun.
+    # @details Checks if pi_fun() correctly approximates pi using the Leibniz series.
+    #
+    def test_pi_fun(self):
+        self.assertAlmostEqual(pi_fun() ,math.pi)
+        print("test_pi_fun : was successful")
     ##
     # @fn test_ln
     # @brief Tests the ln function.
