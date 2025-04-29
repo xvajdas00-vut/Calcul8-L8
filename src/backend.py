@@ -63,11 +63,11 @@ class CalculatorBackend:
                 continue
              # Constants π and e
             if c == 'π':
-                tokens.append(lib.pi_fun)
+                tokens.append(lib.pi_fun())
                 i += 1
                 continue
             if c == 'e':
-                tokens.append(lib.e_fun)
+                tokens.append(lib.e_fun())
                 i += 1
                 continue
             # Functions sin, cos, tan, log
