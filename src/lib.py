@@ -190,17 +190,23 @@ def cotanges(x: float) -> float:
 
 
 ##
-# @brief Computes the exponential function e^x using a Taylor series expansion.
-# @param x Exponent value.
-# @return Approximation of e^x.
+# @brief Computes the exponential function e using a Taylor series expansion.
+# @return Approximation of e (Euler's number).
 #
-def e_fun(x: float) -> float:
+def e_fun():
     result = 1
     value = 1
     for i in range(1, 30):
-        value *= x / i
+        value *= 1 / i
         result += value
     return result
+
+##
+# @brief Computes the value of pi using the Leibniz series.
+# @return Approximation of pi.
+#
+def pi_fun():
+    return 16 * math.atan(1/5) - 4 * math.atan(1/239)
 
 
 ##
@@ -216,7 +222,7 @@ def ln(x: float) -> float:
     y = math.log(x)
 
     for i in range(100):
-        y = y - (e_fun(y) - x) / e_fun(y)
+        y = y - (e_fun()**y - x) / e_fun()**y
     return y
 
 

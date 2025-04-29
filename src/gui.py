@@ -21,8 +21,10 @@ class Calculator(QWidget):
     def __init__(self):
         super().__init__()
         self.backend = backend.CalculatorBackend()
+        self.last_result = ''              # Store last result for ANS handling
+        self.signal_calculated = False        #Store if is result output 
         self.setWindowTitle("Calcul8-L8")
-        self.resize(300, 430)  
+        self.resize(300, 460)  
         self.init_ui()
 
     def init_ui(self):
@@ -64,7 +66,7 @@ class Calculator(QWidget):
         # Vstup a výstup
         input_layout = QHBoxLayout()
         self.input_line = QLineEdit()
-        self.input_line.setPlaceholderText("Enter expression (e.g., 3√8)")
+        self.input_line.setPlaceholderText("Enter expr (e.g., 3√8)")
         self.input_line.setAlignment(Qt.AlignRight)
         self.input_line.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         input_layout.addWidget(self.input_line, 5)
@@ -99,7 +101,8 @@ class Calculator(QWidget):
         self.buttons = []
         grid = QGridLayout()
         buttons = [
-            ['C', 'sin', 'cos', 'tan'],
+            ['C', 'e', 'π', 'nlog'],
+            ['ANS', 'sin', 'cos', 'tan'],
             ['^', 'n√', '%', '÷'],
             ['7', '8', '9', '×'],
             ['4', '5', '6', '−'],
@@ -129,7 +132,7 @@ class Calculator(QWidget):
         # Nastavime, aby sa stĺpce a riadky rovnomerne roztahovali
         for i in range(4):
             grid.setColumnStretch(i, 1)
-        for i in range(6):
+        for i in range(7):
             grid.setRowStretch(i, 1)
 
         layout.addLayout(grid, 6)
@@ -208,7 +211,7 @@ class Calculator(QWidget):
         key_map = {
             Qt.Key_0: '0', Qt.Key_1: '1', Qt.Key_2: '2', Qt.Key_3: '3',
             Qt.Key_4: '4', Qt.Key_5: '5', Qt.Key_6: '6', Qt.Key_7: '7',
-            Qt.Key_8: '8', Qt.Key_9: '9',
+            Qt.Key_8: '8', Qt.Key_9: '9',Qt.Key_E: 'e', Qt.Key_P: 'π',
             Qt.Key_Plus: '+', Qt.Key_Minus: '−', Qt.Key_Asterisk: '×',
             Qt.Key_Slash: '÷', Qt.Key_Percent: '%',
             Qt.Key_AsciiCircum: '^', Qt.Key_Exclam: '!',
@@ -236,8 +239,13 @@ class Calculator(QWidget):
         sender = self.sender().text()
         if sender == 'n√':
             sender = '√'  # Append √ to input, user types index afterward
-        if sender.isalnum() and sender not in self.allowed_chars and sender not in ("C", "sin", "cos", "tan"):
+        if sender == 'nlog':
+            sender = 'log'  # Append log to input, user types index afterward
+        if sender == 'ANS':
+            self.handle_input(sender)
+        if sender.isalnum() and sender not in self.allowed_chars and sender not in ("C", "sin", "cos", "tan","e","π","log"):
             return  # ignorujeme zlú cifru
+
         self.handle_input(sender)
 
     def handle_input(self , sender):
@@ -246,13 +254,33 @@ class Calculator(QWidget):
             try:
                 result = self.backend.parse_and_evaluate(expr)
                 self.result_line.setText(result)
+                self.last_result = result
+                self.signal_calculated = True
             except Exception as e:
                 self.result_line.setText(f"Error: {e}")
+
         elif sender == "C":
             self.input_line.clear()
             self.result_line.clear()
+            self.signal_calculated = False
+
+        elif self.signal_calculated:
+            if sender == "ANS":
+                last_expr = self.last_result
+            elif sender.isdigit():
+                last_expr = sender
+            else:
+                last_expr = self.last_result + sender
+            self.input_line.clear()
+            self.result_line.clear()
+            self.input_line.setText(last_expr)
+            self.signal_calculated = False
+        elif sender == "ANS" and self.last_result:
+            self.input_line.setText(self.input_line.text() + self.last_result)
+
         else:
             self.input_line.setText(self.input_line.text() + sender)
+            self.signal_calculated = False
 
     def open_help(self):
         current_dir = os.path.dirname(os.path.abspath(__file__))

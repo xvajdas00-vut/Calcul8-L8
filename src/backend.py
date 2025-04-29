@@ -61,8 +61,19 @@ class CalculatorBackend:
                     num = float(self.convert_from_base(num_str))
                 tokens.append(num)
                 continue
-            if expression.startswith(('sin', 'cos', 'tan'), i):
-                tokens.append(expression[i:i+3])
+             # Constants π and e
+            if c == 'π':
+                tokens.append(lib.pi_fun)
+                i += 1
+                continue
+            if c == 'e':
+                tokens.append(lib.e_fun)
+                i += 1
+                continue
+            # Functions sin, cos, tan, log
+            if expression.startswith(('sin', 'cos', 'tan', 'log'), i):
+                func = 'log' if expression.startswith('log', i) else expression[i:i+3]
+                tokens.append(func)
                 i += 3
                 continue
             if c in '+-*/%^!√':
@@ -71,8 +82,8 @@ class CalculatorBackend:
                 continue
             raise ValueError(f"Invalid character: {c}")
 
-        weight = {'^': 4, '*': 3, '/': 3, '%': 3, '+': 2, '-': 2, 'sin': 5, 'cos': 5, 'tan': 5, '!': 5, '√': 5}
-        right_assoc = {'^', 'sin', 'cos', 'tan', '!'}
+        weight = {'^': 4, '*': 3, '/': 3, '%': 3, '+': 2, '-': 2, 'sin': 5, 'cos': 5, 'tan': 5, '!': 5, '√': 5,'log':5 , 'π': 6,'e':6}
+        right_assoc = {'^', 'sin', 'cos', 'tan', '!','log'}
         output = []  # RPN queue
         ops = []     # Operator stack
 
@@ -124,7 +135,7 @@ class CalculatorBackend:
                 a = stack.pop()
                 n = t[1]
                 stack.append(lib.nth_root(a,n))
-            elif t in {'+', '-', '*', '/', '%', '^'}:
+            elif t in {'+', '-', '*', '/', '%', '^','log'}:
                 if len(stack) < 2:
                     raise ValueError("Insufficient operands for binary operator")
                 b, a = stack.pop(), stack.pop()
@@ -140,6 +151,8 @@ class CalculatorBackend:
                     res = lib.modulo(a, b)
                 elif t == '^':
                     res = lib.exponentiation(a, b)
+                elif t == 'log':
+                    res = lib.log(a, b)
                 stack.append(res)
             elif isinstance(t, tuple) and t[0] == '√':
                 if not stack:
