@@ -195,28 +195,3 @@ class CalculatorBackend:
         if isinstance(result, float) and result.is_integer():
             result = int(result)
         return self.convert_to_base(result)
-
-        
-def calculate_stddev(numbers):
-    n = len(numbers)
-    if n < 2:
-        raise ValueError(
-            "Pro výpočet směrodatné odchylky jsou potřeba alespoň dvě čísla."
-        )
-    mean = sum(numbers) / n
-    variance = sum((x - mean) ** 2 for x in numbers) / (n - 1)
-    return lib.nth_root(variance, 2)
-
-def main():
-    try:
-        # Čtení dat ze standardního vstupu
-        data = sys.stdin.read()
-        numbers = list(map(float, data.split()))
-        result = calculate_stddev(numbers)
-        print(result)
-    except Exception as e:
-        print(f"Chyba: {e}", file=sys.stderr)
-        sys.exit(1)
-
-if __name__ == "__main__":
-    main()

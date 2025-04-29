@@ -28,7 +28,11 @@ clean:
 
 # Spuštění programu
 run:
-	$(PYTHON) main.py
+	$(PYTHON) gui.py
+
+# Spustenie profilingu
+stddev:
+	$(PYTHON) stddev.py < data.txt
 
 # Zabalení projektu do archivu
 pack:

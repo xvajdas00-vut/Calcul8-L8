@@ -1,6 +1,7 @@
 ##
 # @file gui.py
-# @brief GUI for Calcul8-L8 calculator.
+# @brief Graphical user interface for the Calcul8-L8 calculator.
+#
 
 import sys
 import os
@@ -11,31 +12,43 @@ from PyQt5.QtWidgets import (
     QPushButton, QLineEdit, QComboBox, QHBoxLayout, QSizePolicy
 )
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QColor, QPalette,QColor, QPalette, QFont
+from PyQt5.QtGui import QColor, QPalette, QFont
 import backend
 
-
+##
+# @brief GUI class for the Calcul8-L8 calculator.
+#
+# This class implements the graphical interface using PyQt5, including input/output
+# fields, buttons for operations, and a mode selector for different number systems.
+#
 class Calculator(QWidget):
     BASE_WIDTH = 300
     BASE_FONT_SIZE = 12
+
+    # @brief Initializes the calculator GUI.
+    #
+    # Sets up the window, backend, and UI components.
     def __init__(self):
         super().__init__()
         self.backend = backend.CalculatorBackend()
-        self.last_result = ''              # Store last result for ANS handling
-        self.signal_calculated = False        #Store if is result output 
+        self.last_result = ''  # Store last result for ANS handling
+        self.signal_calculated = False  # Store if result is output
         self.setWindowTitle("Calcul8-L8")
-        self.resize(300, 460)  
+        self.resize(300, 460)
         self.init_ui()
 
+    # @brief Sets up the user interface components.
+    #
+    # Configures the layout, widgets, and styles for the calculator.
     def init_ui(self):
-        # Nastavenie svetlo sivého pozadia kalkulačky
+        # Set light gray background for the calculator
         palette = QPalette()
         palette.setColor(QPalette.Background, QColor(240, 240, 240))
         self.setPalette(palette)
 
         layout = QVBoxLayout()
 
-        # Horný riadok s výberom sústavy a tlačidlom ?
+        # Top row with mode selector and help button
         top_layout = QHBoxLayout()
 
         self.mode_selector = QComboBox()
@@ -60,10 +73,10 @@ class Calculator(QWidget):
         self.help_button.clicked.connect(self.open_help)
         top_layout.addWidget(self.help_button, 1)
 
-        # pridanie horného riadku s vertikálnym stretch faktorom 1
+        # Add top row with vertical stretch factor 1
         layout.addLayout(top_layout, 1)
 
-        # Vstup a výstup
+        # Input and output fields
         input_layout = QHBoxLayout()
         self.input_line = QLineEdit()
         self.input_line.setPlaceholderText("Enter expr (e.g., 3√8)")
@@ -95,9 +108,9 @@ class Calculator(QWidget):
         self.result_line.setReadOnly(True)
         self.result_line.setAlignment(Qt.AlignRight)
         self.result_line.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        layout.addWidget(self.result_line,1)
+        layout.addWidget(self.result_line, 1)
 
-        # Mriežka tlačidiel
+        # Button grid
         self.buttons = []
         grid = QGridLayout()
         buttons = [
@@ -113,7 +126,7 @@ class Calculator(QWidget):
         for row, row_values in enumerate(buttons):
             for col, button in enumerate(row_values):
                 btn = QPushButton(button)
-                btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)  
+                btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
                 btn.setStyleSheet("""
                     QPushButton {
                         background-color: black;
@@ -129,7 +142,7 @@ class Calculator(QWidget):
                 grid.addWidget(btn, row, col)
                 self.buttons.append(btn)
 
-        # Nastavime, aby sa stĺpce a riadky rovnomerne roztahovali
+        # Ensure columns and rows stretch evenly
         for i in range(4):
             grid.setColumnStretch(i, 1)
         for i in range(7):
@@ -143,41 +156,53 @@ class Calculator(QWidget):
 
         self.update_allowed_chars()
 
+    # @brief Deletes the last character from the input field.
+    #
+    # Clears the result field if the input changes.
     def delete_last_char(self):
         text = self.input_line.text()
         self.input_line.setText(text[:-1])
         self.result_line.clear()
 
+    # @brief Handles window resize events.
+    #
+    # Applies font scaling based on window size.
+    # @param event The resize event.
     def resizeEvent(self, event):
         super().resizeEvent(event)
         self.apply_font_scaling()
 
+    # @brief Scales font size based on window width.
+    #
+    # Adjusts font size for selected widgets to ensure readability.
     def apply_font_scaling(self):
         scale = self.width() / self.BASE_WIDTH
         new_font_size = max(8, int(self.BASE_FONT_SIZE * scale))
 
-        # Použijeme QFont pre aktualizáciu veľkosti písma
+        # Use QFont to update font size
         font = QFont()
         font.setPointSize(new_font_size)
 
-        # Meniť iba selector, help button a input placeholder font
+        # Update font for selector, help button, and input fields
         self.mode_selector.setFont(font)
         self.help_button.setFont(font)
         self.input_line.setFont(font)
         self.result_line.setFont(font)
         self.delete_button.setFont(font)
 
+    # @brief Updates allowed characters based on the selected mode.
+    #
+    # Updates button styles and clears input field when mode changes.
     def update_allowed_chars(self):
         mode = self.mode_selector.currentText()
-    
         self.backend.set_mode(mode)
         self.allowed_chars = self.backend.allowed_chars
 
-        for btn in self.buttons:  # prejde cez vsetky tlacitka
+        for btn in self.buttons:  # Iterate through all buttons
             btn_text = btn.text()
             if btn_text.isdigit():
                 if btn_text in self.allowed_chars:
-                    # povolená číslica
+                    # Allowed digit
                     btn.setStyleSheet("""
                         QPushButton {
                             background-color: black;
@@ -190,7 +215,7 @@ class Calculator(QWidget):
                         }
                     """)
                 else:
-                    # nepovolená číslica
+                    # Disallowed digit
                     btn.setStyleSheet("""
                         QPushButton {
                             background-color: grey;
@@ -206,12 +231,16 @@ class Calculator(QWidget):
         self.input_line.clear()
         self.setFocus()
 
-    def keyPressEvent(self , event):
+    # @brief Handles keyboard input events.
+    #
+    # Maps keys to calculator inputs and processes them.
+    # @param event The key press event.
+    def keyPressEvent(self, event):
         key = event.key()
         key_map = {
             Qt.Key_0: '0', Qt.Key_1: '1', Qt.Key_2: '2', Qt.Key_3: '3',
             Qt.Key_4: '4', Qt.Key_5: '5', Qt.Key_6: '6', Qt.Key_7: '7',
-            Qt.Key_8: '8', Qt.Key_9: '9',Qt.Key_E: 'e', Qt.Key_P: 'π',
+            Qt.Key_8: '8', Qt.Key_9: '9', Qt.Key_E: 'e', Qt.Key_P: 'π',
             Qt.Key_Plus: '+', Qt.Key_Minus: '−', Qt.Key_Asterisk: '×',
             Qt.Key_Slash: '÷', Qt.Key_Percent: '%',
             Qt.Key_AsciiCircum: '^', Qt.Key_Exclam: '!',
@@ -223,18 +252,21 @@ class Calculator(QWidget):
             if char.isalnum():
                 if char in self.allowed_chars:
                     self.input_line.setText(self.input_line.text() + char)
-                            # ignorujeme len čísla
+                    # Ignore only digits
             else:
-                # operátory, bodka, vykričník su ok
+                # Operators, period, and exclamation are allowed
                 self.input_line.setText(self.input_line.text() + char)
 
-        elif key ==  Qt.Key_Equal or key == Qt.Key_Enter:
+        elif key == Qt.Key_Equal or key == Qt.Key_Enter:
             self.handle_input('=')
 
         elif key == Qt.Key_Backspace:
             self.delete_last_char()
         event.accept()
 
+    # @brief Handles button click events.
+    #
+    # Processes button inputs and updates the input field.
     def on_button_click(self):
         sender = self.sender().text()
         if sender == 'n√':
@@ -243,12 +275,16 @@ class Calculator(QWidget):
             sender = 'log'  # Append log to input, user types index afterward
         if sender == 'ANS':
             self.handle_input(sender)
-        if sender.isalnum() and sender not in self.allowed_chars and sender not in ("C", "sin", "cos", "tan","e","π","log"):
-            return  # ignorujeme zlú cifru
+        if sender.isalnum() and sender not in self.allowed_chars and sender not in ("C", "sin", "cos", "tan", "e", "π", "log"):
+            return  # Ignore invalid digit
 
         self.handle_input(sender)
 
-    def handle_input(self , sender):
+    # @brief Processes user input from buttons or keyboard.
+    #
+    # Evaluates expressions, handles special inputs, and updates the UI.
+    # @param sender The input character or command (e.g., "=", "C", "ANS").
+    def handle_input(self, sender):
         if sender == "=":
             expr = self.input_line.text()
             try:
@@ -282,6 +318,9 @@ class Calculator(QWidget):
             self.input_line.setText(self.input_line.text() + sender)
             self.signal_calculated = False
 
+    # @brief Opens the help PDF file.
+    #
+    # Displays the help file in the default PDF viewer or shows an error if not found.
     def open_help(self):
         current_dir = os.path.dirname(os.path.abspath(__file__))
         help_file_path = os.path.join(current_dir, "napoveda.pdf")

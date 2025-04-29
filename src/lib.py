@@ -5,8 +5,8 @@
 # @author xtokarm00
 # @author xpavlim01
 #
-import math
 
+import math
 
 ##
 # @brief Adds two numbers.
