@@ -1,7 +1,7 @@
 #!/bin/bash
 
 APP="Calcul8"
-USER_DESKTOP="$(xdg-user-dir DESKTOP)"#nefunguje na ceskem UBUNTU
+USER_DESKTOP="$(xdg-user-dir DESKTOP)"
 INSTALL_DIR="/opt/Calcul8-L8"
 ICON_DIR="/usr/share/icons/hicolor/64x64/apps"
 PYTHON_PATH="/usr/bin/python3"
