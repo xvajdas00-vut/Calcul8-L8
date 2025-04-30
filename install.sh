@@ -1,16 +1,15 @@
 #!/bin/bash
 
 APP="Calcul8"
-USER_DESKTOP="$HOME/Desktop"
+USER_DESKTOP="$(xdg-user-dir DESKTOP)"
 INSTALL_DIR="/opt/Calcul8-L8"
 ICON_DIR="/usr/share/icons/hicolor/64x64/apps"
-PYTHON_PATH="/usr/bin/python3"
 
 # Function to detect distro
 get_distro() {
     if [[ -f /etc/os-release ]]; then
         source /etc/os-release
-        echo $ID
+        echo "$ID"
     else
         uname
     fi
@@ -22,6 +21,7 @@ DISTRO=$(get_distro)
 if [[ "$DISTRO" == "ubuntu" ]]; then
     echo "Ubuntu detected. Installing Python and pip..."
     sudo apt update
+    #sudo apt upgrade -y
     sudo apt install -y python3 python3-pip python3-venv
 else
     echo "Automatic Python installation is only supported on Ubuntu."
@@ -48,7 +48,7 @@ pyinstaller --onefile "src/gui.py"
 
     # Move executable to install dir
 sudo mv "dist/gui" "$INSTALL_DIR/$APP"
-#sudo chmod +x "$INSTALL_DIR/$APP"
+sudo chmod +x "$INSTALL_DIR/$APP"
 
     # Copy icon
 if [[ -f "src/$APP.png" ]]; then
@@ -68,11 +68,11 @@ Icon=$ICON_DIR/$APP.png
 Terminal=false"
 
     # Write .desktop file to applications and desktop
+touch "$USER_DESKTOP/$APP.desktop"
 echo "$DESKTOP_FILE" | sudo tee "/usr/share/applications/$APP.desktop" > /dev/null
 echo "$DESKTOP_FILE" > "$USER_DESKTOP/$APP.desktop"
 
-    # Make desktop launcher executable
-    #chmod +x "$USER_DESKTOP/$APP.desktop"
+chmod +x "$USER_DESKTOP/$APP.desktop"
 
 
 # Cleanup PyInstaller build artifacts

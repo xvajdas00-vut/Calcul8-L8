@@ -21,3 +21,5 @@ In terminal go to root of the project and run:
 chmod +x install.sh
 ./install.sh
 ````
+Troubleshooting:
+If there is problem with installation try moving the foulder with the project to a location with just ASCI.
