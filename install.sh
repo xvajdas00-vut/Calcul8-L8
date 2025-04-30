@@ -22,7 +22,7 @@ DISTRO=$(get_distro)
 if [[ "$DISTRO" == "ubuntu" ]]; then
     echo "Ubuntu detected. Installing Python and pip..."
     sudo apt update
-    sudo apt install -y python3 python3-pip
+    sudo apt install -y python3 python3-pip python3-venv
 else
     echo "Automatic Python installation is only supported on Ubuntu."
 fi
@@ -31,6 +31,8 @@ fi
 if [[ -f requirements.txt ]]; then
     echo "Installing Python requirements from requirements.txt..."
     python3 -m pip install --upgrade pip
+    pyton3 -m venv .
+    source bin/activate
     python3 -m pip install -r requirements.txt
 else
     echo "No requirements.txt found."

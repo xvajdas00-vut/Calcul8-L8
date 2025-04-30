@@ -5,3 +5,4 @@ src/tests/__pycache__
 dist
 build
 gui.spec
+src/napoveda.pdf
