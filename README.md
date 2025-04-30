@@ -1,8 +1,8 @@
-Prostredi
+Enviroment
 ---------
   Ubuntu 64bit
 
-Autori
+Authors
 ------
 Calcul8 L8
 - xpavlim01 Marek Pavlíček
@@ -10,6 +10,14 @@ Calcul8 L8
 - xvajdas00 Vajda Samuel
 - xpokorj01 Pokorák Jan
 
-Licence
+License
 -------
 Tento program je poskytovan...
+
+Installation
+---------
+In terminal go to root of the project and run:
+```bash
+chmod +x install.sh
+./install.sh
+````

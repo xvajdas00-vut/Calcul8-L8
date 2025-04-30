@@ -1,7 +1,6 @@
 #!/bin/bash
 
-# List of your Python application base names (without .py extension)
-APPS=("Calcul8" "l8compute" "l8profiling")
+APP="Calcul8"
 USER_DESKTOP="$HOME/Desktop"
 INSTALL_DIR="/opt/Calcul8-L8"
 ICON_DIR="/usr/share/icons/hicolor/64x64/apps"
@@ -23,7 +22,7 @@ DISTRO=$(get_distro)
 if [[ "$DISTRO" == "ubuntu" ]]; then
     echo "Ubuntu detected. Installing Python and pip..."
     sudo apt update
-    sudo apt install -y python3 python3-pip
+    sudo apt install -y python3 python3-pip python3-venv
 else
     echo "Automatic Python installation is only supported on Ubuntu."
 fi
@@ -31,6 +30,8 @@ fi
 # Install requirements if requirements.txt exists
 if [[ -f requirements.txt ]]; then
     echo "Installing Python requirements from requirements.txt..."
+    python3 -m venv .
+    source bin/activate
     python3 -m pip install --upgrade pip
     python3 -m pip install -r requirements.txt
 else
@@ -41,21 +42,20 @@ fi
 sudo mkdir -p "$INSTALL_DIR"
 
 # Build and install each app
-for APP in "${APPS[@]}"; do
     # Build executable with PyInstaller
-    echo "Building $APP with PyInstaller..."
-    pyinstaller --onefile "$APP"
+echo "Building $APP with PyInstaller..."
+pyinstaller --onefile "src/gui.py"
 
     # Move executable to install dir
-    sudo mv "dist/$APP" "$INSTALL_DIR/$APP"
-    sudo chmod +x "$INSTALL_DIR/$APP"
+sudo mv "dist/gui" "$INSTALL_DIR/$APP"
+#sudo chmod +x "$INSTALL_DIR/$APP"
 
     # Copy icon
-    if [[ -f "$APP.png" ]]; then
-        sudo cp "$APP.png" "$ICON_DIR/$APP.png"
-    else
-        echo "Warning: Icon $APP.png not found."
-    fi
+if [[ -f "src/$APP.png" ]]; then
+    sudo cp "src/$APP.png" "$ICON_DIR/$APP.png"
+else
+    echo "Warning: Icon $APP.png not found."
+fi
 
     # Create .desktop launcher
 DESKTOP_FILE="[Desktop Entry]
@@ -68,12 +68,12 @@ Icon=$ICON_DIR/$APP.png
 Terminal=false"
 
     # Write .desktop file to applications and desktop
-    echo "$DESKTOP_FILE" | sudo tee "/usr/share/applications/$APP.desktop" > /dev/null
-    echo "$DESKTOP_FILE" > "$USER_DESKTOP/$APP.desktop"
+echo "$DESKTOP_FILE" | sudo tee "/usr/share/applications/$APP.desktop" > /dev/null
+echo "$DESKTOP_FILE" > "$USER_DESKTOP/$APP.desktop"
 
     # Make desktop launcher executable
-    chmod +x "$USER_DESKTOP/$APP.desktop"
-done
+    #chmod +x "$USER_DESKTOP/$APP.desktop"
+
 
 # Cleanup PyInstaller build artifacts
 rm -rf build dist __pycache__ *.spec
