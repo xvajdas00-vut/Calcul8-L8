@@ -21,7 +21,6 @@ import backend
 # This class implements the graphical interface using PyQt5, including input/output
 # fields, buttons for operations, and a mode selector for different number systems.
 #
-## Tento komentár je pre Doxygen
 class Calculator(QWidget):
     BASE_WIDTH = 300
     BASE_FONT_SIZE = 12
@@ -373,20 +372,22 @@ class Calculator(QWidget):
 # @details Presents supported operations and controls in a read-only window.
     def open_help(self):
         instructions = (
-            "Calcul8-L8 Usage Guide:\n\n"
-            "- You can enter expressions with buttons or keyboard\n"
-            "- Decimal mode supports +, -, ×, ÷, %, ^, √, sin, cos, tan, log, !.\n"
-            "- Binary/Octal modes support integer operations only: +, -, ×, %, ^.\n"
-            "- Use ANS to recall the last result.\n"
-            "- C clears input.\n"
-            " ⌫ Deletes the last character.\n"
+            "<span style='font-size: 30px; color: red;'>Calcul8-L8 Quick Guide:</span><br><br>"
+            "- You can punch in stuff with buttons or just type on your keyboard.<br>"
+            "- In decimal mode, it handles +, -, ×, ÷, %, ^, √, sin, cos, tan, log, and ! (factorial).<br>"
+            "- Binary and octal modes are just for whole numbers – they only support +, -, ×, %, ^.<br>"
+            "- No brackets ( ) yet – it just calculates stuff in the order you type it.<br>"
+            "- Hit <b>ANS</b> to bring back your last answer.<br>"
+            "- <b>C</b> clears everything, and <b>⌫</b> deletes one character at a time.<br><br>"
+            "<i>Tip:</i> Trig stuff like sin/cos/tan uses degrees, not radians.<br>"
+            "<i>Note:</i> If you're not in decimal mode, division only gives whole numbers – no decimals."
         )
         new_icon = QDialog(self)
         new_icon.setWindowTitle("Help - Calcul8-L8")
         icon_layout = QVBoxLayout(new_icon)
         help_text = QTextEdit()
         help_text.setReadOnly(True)
-        help_text.setPlainText(instructions)
+        help_text.setHtml(instructions)
         help_text.setStyleSheet("""
             QTextEdit {
                 background-color: black;

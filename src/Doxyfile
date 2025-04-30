@@ -9,7 +9,7 @@ INPUT                  = .
 FILE_PATTERNS          = *.py
 RECURSIVE              = YES
 INPUT_ENCODING         = UTF-8
-EXTENSION_MAPPING      = py=Python
+
 MARKDOWN_SUPPORT       = YES
 
 GENERATE_HTML          = YES
