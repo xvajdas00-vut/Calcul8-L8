@@ -1,0 +1,695 @@
+\hypertarget{classgui_1_1Calculator}{}\doxysection{gui.\+Calculator Class Reference}
+\label{classgui_1_1Calculator}\index{gui.Calculator@{gui.Calculator}}
+
+
+GUI class for the Calcul8-\/\+L8 calculator.  
+
+
+
+
+Inheritance diagram for gui.\+Calculator\+:
+% FIG 0
+
+
+Collaboration diagram for gui.\+Calculator\+:
+% FIG 1
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_a82a1c032bb884a2b2c4da3a22f011666}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_a0724b9a1fa6f2a387bb8b2303c69261e}{init\+\_\+ui}} (self)
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_a59a7d6dfc2abc4ed5c75e1550127f4e2}{delete\+\_\+last\+\_\+char}} (self)
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_a129939e53a14905bcd41666fa9814ee7}{adjust\+\_\+font}} (self, widget)
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_aca37a973eaff55e40d49aefb9b4fd1aa}{resize\+Event}} (self, event)
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_a21fd79ccdd56f79c4b54ae88a0972334}{apply\+\_\+font\+\_\+scaling}} (self)
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_a32a8603d997ab1fe3c00b74605d5bf0c}{update\+\_\+allowed\+\_\+chars}} (self)
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_a1a03092274f45c1f8bba1d68277f10ee}{key\+Press\+Event}} (self, event)
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_ac379733e3dbe6f8d639c9cfb6b7176a8}{on\+\_\+button\+\_\+click}} (self)
+\item 
+def \mbox{\hyperlink{classgui_1_1Calculator_af91cd1073ecb6fe74ca9537751cba530}{handle\+\_\+input}} (self, sender)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_a31a60ca907ee8e90a654ddfcae23236b}{backend}}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_ae154f6071094f1e5e066ca257195ddf7}{last\+\_\+result}}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_adc0362caf123c7388df66bb4168a5c9b}{signal\+\_\+calculated}}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_a5c194cca00da91ec4465bb61e29daaa8}{mode\+\_\+selector}}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_a88b4e3793b1cb05362269f701426028c}{help\+\_\+button}}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_a44b89fead8ad36c09b8d91e1fd756fec}{input\+\_\+line}}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_a3feea770a3673e5f221146408cdebee2}{delete\+\_\+button}}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_ae0383d77d518d9c3f8d4a21cf0936b45}{result\+\_\+line}}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_a470de54dd7d29924211e75cae6f54f25}{buttons}}
+\item 
+\mbox{\hyperlink{classgui_1_1Calculator_ad099a147361950145b22c4d9770ea70e}{allowed\+\_\+chars}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classgui_1_1Calculator_ad79db54da53849c11cbae5d49afce63c}{BASE\+\_\+\+WIDTH}} = 300
+\item 
+int \mbox{\hyperlink{classgui_1_1Calculator_a97e762a75bb89e2956d0eeeefb48946c}{BASE\+\_\+\+FONT\+\_\+\+SIZE}} = 12
+\item 
+int \mbox{\hyperlink{classgui_1_1Calculator_aed21d97b41a923d6b17b3a5cfbf7f154}{MIN\+\_\+\+FONT}} = 6
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GUI class for the Calcul8-\/\+L8 calculator. 
+
+This class implements the graphical interface using Py\+Qt5, including input/output fields, buttons for operations, and a mode selector for different number systems.
+
+Tento komentár je pre Doxygen 
+
+Definition at line 25 of file gui.\+py.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classgui_1_1Calculator_a82a1c032bb884a2b2c4da3a22f011666}\label{classgui_1_1Calculator_a82a1c032bb884a2b2c4da3a22f011666}} 
+\index{gui.Calculator@{gui.Calculator}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 32 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{32     \textcolor{keyword}{def }\_\_init\_\_(self):}
+\DoxyCodeLine{33         super().\_\_init\_\_()}
+\DoxyCodeLine{34 }
+\DoxyCodeLine{35         self.backend = \mbox{\hyperlink{classbackend_1_1CalculatorBackend}{backend.CalculatorBackend}}()}
+\DoxyCodeLine{36         self.last\_result = \textcolor{stringliteral}{''}  \textcolor{comment}{\# Store last result for ANS handling}}
+\DoxyCodeLine{37         self.signal\_calculated = \textcolor{keyword}{False}  \textcolor{comment}{\# Store if result is output}}
+\DoxyCodeLine{38         self.setWindowTitle(\textcolor{stringliteral}{"{}Calcul8-\/L8"{}})}
+\DoxyCodeLine{39         self.setWindowIcon(QIcon(\textcolor{stringliteral}{"{}Calcul8.png"{}}))}
+\DoxyCodeLine{40         self.resize(300, 460)}
+\DoxyCodeLine{41         self.init\_ui()}
+\DoxyCodeLine{42 }
+
+\end{DoxyCode}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classgui_1_1Calculator_a129939e53a14905bcd41666fa9814ee7}\label{classgui_1_1Calculator_a129939e53a14905bcd41666fa9814ee7}} 
+\index{gui.Calculator@{gui.Calculator}!adjust\_font@{adjust\_font}}
+\index{adjust\_font@{adjust\_font}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{adjust\_font()}{adjust\_font()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+adjust\+\_\+font (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{widget }\end{DoxyParamCaption})}
+
+
+
+Definition at line 171 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{171     \textcolor{keyword}{def }adjust\_font(self, widget):}
+\DoxyCodeLine{172         \textcolor{comment}{\# Determine which minimum font to use}}
+\DoxyCodeLine{173         min\_font = self.MIN\_FONT }
+\DoxyCodeLine{174         text = widget.text()}
+\DoxyCodeLine{175         \textcolor{keywordflow}{if} \textcolor{keywordflow}{not} text:}
+\DoxyCodeLine{176             \textcolor{keywordflow}{return}}
+\DoxyCodeLine{177         \textcolor{comment}{\# Reset to max size based on window scale}}
+\DoxyCodeLine{178         max\_size = max(min\_font, int(self.BASE\_FONT\_SIZE * (self.width() / self.BASE\_WIDTH)))}
+\DoxyCodeLine{179         font = widget.font()}
+\DoxyCodeLine{180         font.setPointSize(max\_size)}
+\DoxyCodeLine{181         fm = QFontMetrics(font)}
+\DoxyCodeLine{182         too\_much = widget.width() -\/ 10}
+\DoxyCodeLine{183         sz = max\_size}
+\DoxyCodeLine{184         \textcolor{keywordflow}{while} fm.horizontalAdvance(text) > too\_much \textcolor{keywordflow}{and} sz > min\_font:}
+\DoxyCodeLine{185             sz -\/= 1}
+\DoxyCodeLine{186             font.setPointSize(sz)}
+\DoxyCodeLine{187             fm = QFontMetrics(font)}
+\DoxyCodeLine{188         widget.setFont(font)}
+\DoxyCodeLine{189 }
+
+\end{DoxyCode}
+Here is the caller graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{classgui_1_1Calculator_a21fd79ccdd56f79c4b54ae88a0972334}\label{classgui_1_1Calculator_a21fd79ccdd56f79c4b54ae88a0972334}} 
+\index{gui.Calculator@{gui.Calculator}!apply\_font\_scaling@{apply\_font\_scaling}}
+\index{apply\_font\_scaling@{apply\_font\_scaling}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{apply\_font\_scaling()}{apply\_font\_scaling()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+apply\+\_\+font\+\_\+scaling (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 203 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{203     \textcolor{keyword}{def }apply\_font\_scaling(self):}
+\DoxyCodeLine{204         scale = self.width() / self.BASE\_WIDTH}
+\DoxyCodeLine{205         new\_font\_size = max(8, int(self.BASE\_FONT\_SIZE * scale))}
+\DoxyCodeLine{206 }
+\DoxyCodeLine{207         \textcolor{comment}{\# Use QFont to update font size}}
+\DoxyCodeLine{208         font = QFont()}
+\DoxyCodeLine{209         font.setPointSize(new\_font\_size)}
+\DoxyCodeLine{210 }
+\DoxyCodeLine{211         \textcolor{comment}{\# Update font for selector, help button, and input fields}}
+\DoxyCodeLine{212         self.mode\_selector.setFont(font)}
+\DoxyCodeLine{213         self.help\_button.setFont(font)}
+\DoxyCodeLine{214         self.input\_line.setFont(font)}
+\DoxyCodeLine{215         self.result\_line.setFont(font)}
+\DoxyCodeLine{216         self.delete\_button.setFont(font)}
+\DoxyCodeLine{217 }
+
+\end{DoxyCode}
+Here is the caller graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{classgui_1_1Calculator_a59a7d6dfc2abc4ed5c75e1550127f4e2}\label{classgui_1_1Calculator_a59a7d6dfc2abc4ed5c75e1550127f4e2}} 
+\index{gui.Calculator@{gui.Calculator}!delete\_last\_char@{delete\_last\_char}}
+\index{delete\_last\_char@{delete\_last\_char}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{delete\_last\_char()}{delete\_last\_char()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+delete\+\_\+last\+\_\+char (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 165 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{165     \textcolor{keyword}{def }delete\_last\_char(self):}
+\DoxyCodeLine{166         text = self.input\_line.text()}
+\DoxyCodeLine{167         self.input\_line.setText(text[:-\/1])}
+\DoxyCodeLine{168         self.result\_line.clear()}
+\DoxyCodeLine{169         self.adjust\_font(self.input\_line)}
+\DoxyCodeLine{170     }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 4
+Here is the caller graph for this function\+:
+% FIG 5
+\mbox{\Hypertarget{classgui_1_1Calculator_af91cd1073ecb6fe74ca9537751cba530}\label{classgui_1_1Calculator_af91cd1073ecb6fe74ca9537751cba530}} 
+\index{gui.Calculator@{gui.Calculator}!handle\_input@{handle\_input}}
+\index{handle\_input@{handle\_input}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{handle\_input()}{handle\_input()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+handle\+\_\+input (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{sender }\end{DoxyParamCaption})}
+
+
+
+Definition at line 330 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{330     \textcolor{keyword}{def }handle\_input(self , sender):}
+\DoxyCodeLine{331         \textcolor{keywordflow}{if} sender == \textcolor{stringliteral}{"{}="{}}:}
+\DoxyCodeLine{332             expr = self.input\_line.text()}
+\DoxyCodeLine{333             \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{334                 result = self.backend.parse\_and\_evaluate(expr)}
+\DoxyCodeLine{335                 self.result\_line.setText(result)}
+\DoxyCodeLine{336                 self.adjust\_font(self.result\_line)}
+\DoxyCodeLine{337                 self.last\_result = result}
+\DoxyCodeLine{338                 self.signal\_calculated = \textcolor{keyword}{True}}
+\DoxyCodeLine{339             \textcolor{keywordflow}{except} Exception \textcolor{keyword}{as} e:}
+\DoxyCodeLine{340                 self.result\_line.setText(f\textcolor{stringliteral}{"{}Error: \{e\}"{}})}
+\DoxyCodeLine{341 }
+\DoxyCodeLine{342         \textcolor{keywordflow}{elif} sender == \textcolor{stringliteral}{"{}C"{}}:}
+\DoxyCodeLine{343             self.input\_line.clear()}
+\DoxyCodeLine{344             self.result\_line.clear()}
+\DoxyCodeLine{345             self.apply\_font\_scaling()}
+\DoxyCodeLine{346 }
+\DoxyCodeLine{347             self.signal\_calculated = \textcolor{keyword}{False}}
+\DoxyCodeLine{348 }
+\DoxyCodeLine{349         \textcolor{keywordflow}{elif} self.signal\_calculated:}
+\DoxyCodeLine{350             \textcolor{keywordflow}{if} sender == \textcolor{stringliteral}{"{}ANS"{}}:}
+\DoxyCodeLine{351                 last\_expr = self.last\_result}
+\DoxyCodeLine{352             \textcolor{keywordflow}{elif} sender.isdigit():}
+\DoxyCodeLine{353                 last\_expr = sender}
+\DoxyCodeLine{354             \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{355                 last\_expr = self.last\_result + sender}
+\DoxyCodeLine{356             self.input\_line.clear()}
+\DoxyCodeLine{357             self.result\_line.clear()}
+\DoxyCodeLine{358             self.signal\_calculated = \textcolor{keyword}{False}}
+\DoxyCodeLine{359             \textcolor{keywordflow}{if} self.last\_result == \textcolor{stringliteral}{''}:}
+\DoxyCodeLine{360                 \textcolor{keywordflow}{return}}
+\DoxyCodeLine{361             self.input\_line.setText(last\_expr)}
+\DoxyCodeLine{362         \textcolor{keywordflow}{elif} sender == \textcolor{stringliteral}{"{}ANS"{}} \textcolor{keywordflow}{and} self.last\_result:}
+\DoxyCodeLine{363             self.input\_line.setText(self.input\_line.text() + self.last\_result)}
+\DoxyCodeLine{364         \textcolor{keywordflow}{elif} sender == \textcolor{stringliteral}{"{}ANS"{}} \textcolor{keywordflow}{and} \textcolor{keywordflow}{not} self.last\_result:}
+\DoxyCodeLine{365             \textcolor{keywordflow}{return}}
+\DoxyCodeLine{366         \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{367             self.input\_line.setText(self.input\_line.text() + sender)}
+\DoxyCodeLine{368             self.signal\_calculated = \textcolor{keyword}{False}}
+\DoxyCodeLine{369         self.adjust\_font(self.input\_line)}
+\DoxyCodeLine{370 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 6
+Here is the caller graph for this function\+:
+% FIG 7
+\mbox{\Hypertarget{classgui_1_1Calculator_a0724b9a1fa6f2a387bb8b2303c69261e}\label{classgui_1_1Calculator_a0724b9a1fa6f2a387bb8b2303c69261e}} 
+\index{gui.Calculator@{gui.Calculator}!init\_ui@{init\_ui}}
+\index{init\_ui@{init\_ui}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{init\_ui()}{init\_ui()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+init\+\_\+ui (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 46 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{46     \textcolor{keyword}{def }init\_ui(self):}
+\DoxyCodeLine{47         \textcolor{comment}{\# Set light gray background for the calculator}}
+\DoxyCodeLine{48         palette = QPalette()}
+\DoxyCodeLine{49         palette.setColor(QPalette.Background, QColor(240, 240, 240))}
+\DoxyCodeLine{50         self.setPalette(palette)}
+\DoxyCodeLine{51 }
+\DoxyCodeLine{52         layout = QVBoxLayout()}
+\DoxyCodeLine{53 }
+\DoxyCodeLine{54         \textcolor{comment}{\# Top row with mode selector and help button}}
+\DoxyCodeLine{55         top\_layout = QHBoxLayout()}
+\DoxyCodeLine{56 }
+\DoxyCodeLine{57         self.mode\_selector = QComboBox()}
+\DoxyCodeLine{58         self.mode\_selector.addItems([\textcolor{stringliteral}{"{}Decimal"{}}, \textcolor{stringliteral}{"{}Binary"{}}, \textcolor{stringliteral}{"{}Octal"{}}])}
+\DoxyCodeLine{59         self.mode\_selector.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)}
+\DoxyCodeLine{60         self.mode\_selector.currentIndexChanged.connect(self.update\_allowed\_chars)}
+\DoxyCodeLine{61         top\_layout.addWidget(self.mode\_selector, 5)}
+\DoxyCodeLine{62 }
+\DoxyCodeLine{63         self.help\_button = QPushButton(\textcolor{stringliteral}{"{}?"{}})}
+\DoxyCodeLine{64         self.help\_button.setMinimumSize(30, 30)}
+\DoxyCodeLine{65         self.help\_button.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Expanding)}
+\DoxyCodeLine{66         self.help\_button.setStyleSheet(\textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{67 \textcolor{stringliteral}{            QPushButton \{}}
+\DoxyCodeLine{68 \textcolor{stringliteral}{                background-\/color: \#ccc;}}
+\DoxyCodeLine{69 \textcolor{stringliteral}{                color: black;}}
+\DoxyCodeLine{70 \textcolor{stringliteral}{                border-\/radius: 15px;}}
+\DoxyCodeLine{71 \textcolor{stringliteral}{            \}}}
+\DoxyCodeLine{72 \textcolor{stringliteral}{            QPushButton:hover \{}}
+\DoxyCodeLine{73 \textcolor{stringliteral}{                background-\/color: \#aaa;}}
+\DoxyCodeLine{74 \textcolor{stringliteral}{            \}}}
+\DoxyCodeLine{75 \textcolor{stringliteral}{        "{}"{}"{}})}
+\DoxyCodeLine{76         self.help\_button.clicked.connect(self.open\_help)}
+\DoxyCodeLine{77         top\_layout.addWidget(self.help\_button, 1)}
+\DoxyCodeLine{78 }
+\DoxyCodeLine{79         \textcolor{comment}{\# Add top row with vertical stretch factor 1}}
+\DoxyCodeLine{80         layout.addLayout(top\_layout, 1)}
+\DoxyCodeLine{81 }
+\DoxyCodeLine{82         \textcolor{comment}{\# Input and output fields}}
+\DoxyCodeLine{83         input\_layout = QHBoxLayout()}
+\DoxyCodeLine{84         self.input\_line = QLineEdit()}
+\DoxyCodeLine{85         self.input\_line.setPlaceholderText(\textcolor{stringliteral}{"{}Enter expr (e.g., 3√8)"{}})}
+\DoxyCodeLine{86         self.input\_line.setAlignment(Qt.AlignRight)}
+\DoxyCodeLine{87         self.input\_line.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)}
+\DoxyCodeLine{88         input\_layout.addWidget(self.input\_line, 5)}
+\DoxyCodeLine{89 }
+\DoxyCodeLine{90         self.delete\_button = QPushButton(\textcolor{stringliteral}{"{}⌫"{}})}
+\DoxyCodeLine{91         self.delete\_button.setMinimumSize(30, 30)}
+\DoxyCodeLine{92         self.delete\_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)}
+\DoxyCodeLine{93         self.delete\_button.setStyleSheet(\textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{94 \textcolor{stringliteral}{            QPushButton \{}}
+\DoxyCodeLine{95 \textcolor{stringliteral}{                background-\/color: black;}}
+\DoxyCodeLine{96 \textcolor{stringliteral}{                color: white;}}
+\DoxyCodeLine{97 \textcolor{stringliteral}{                border-\/radius: 10px;}}
+\DoxyCodeLine{98 \textcolor{stringliteral}{                font-\/size: 20px;}}
+\DoxyCodeLine{99 \textcolor{stringliteral}{                font-\/weight: bold;}}
+\DoxyCodeLine{100 \textcolor{stringliteral}{            \}}}
+\DoxyCodeLine{101 \textcolor{stringliteral}{            QPushButton:hover \{}}
+\DoxyCodeLine{102 \textcolor{stringliteral}{                background-\/color: \#aaa;}}
+\DoxyCodeLine{103 \textcolor{stringliteral}{            \}}}
+\DoxyCodeLine{104 \textcolor{stringliteral}{        "{}"{}"{}})}
+\DoxyCodeLine{105         self.delete\_button.clicked.connect(self.delete\_last\_char)}
+\DoxyCodeLine{106         input\_layout.addWidget(self.delete\_button, 1)}
+\DoxyCodeLine{107 }
+\DoxyCodeLine{108         layout.addLayout(input\_layout, 1)}
+\DoxyCodeLine{109 }
+\DoxyCodeLine{110         self.result\_line = QLineEdit()}
+\DoxyCodeLine{111         self.result\_line.setReadOnly(\textcolor{keyword}{True})}
+\DoxyCodeLine{112         self.result\_line.setAlignment(Qt.AlignRight)}
+\DoxyCodeLine{113         self.result\_line.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)}
+\DoxyCodeLine{114         layout.addWidget(self.result\_line, 1)}
+\DoxyCodeLine{115 }
+\DoxyCodeLine{116         \textcolor{comment}{\# Button grid}}
+\DoxyCodeLine{117         self.buttons = []}
+\DoxyCodeLine{118         grid = QGridLayout()}
+\DoxyCodeLine{119         buttons = [}
+\DoxyCodeLine{120             [\textcolor{stringliteral}{'C'}, \textcolor{stringliteral}{'e'}, \textcolor{stringliteral}{'π'}, \textcolor{stringliteral}{'nlog'}],}
+\DoxyCodeLine{121             [\textcolor{stringliteral}{'ANS'}, \textcolor{stringliteral}{'sin'}, \textcolor{stringliteral}{'cos'}, \textcolor{stringliteral}{'tan'}],}
+\DoxyCodeLine{122             [\textcolor{stringliteral}{'\string^'}, \textcolor{stringliteral}{'n√'}, \textcolor{stringliteral}{'\%'}, \textcolor{stringliteral}{'÷'}],}
+\DoxyCodeLine{123             [\textcolor{stringliteral}{'7'}, \textcolor{stringliteral}{'8'}, \textcolor{stringliteral}{'9'}, \textcolor{stringliteral}{'×'}],}
+\DoxyCodeLine{124             [\textcolor{stringliteral}{'4'}, \textcolor{stringliteral}{'5'}, \textcolor{stringliteral}{'6'}, \textcolor{stringliteral}{'−'}],}
+\DoxyCodeLine{125             [\textcolor{stringliteral}{'1'}, \textcolor{stringliteral}{'2'}, \textcolor{stringliteral}{'3'}, \textcolor{stringliteral}{'+'}],}
+\DoxyCodeLine{126             [\textcolor{stringliteral}{'0'}, \textcolor{stringliteral}{'.'}, \textcolor{stringliteral}{'!'}, \textcolor{stringliteral}{'='}],}
+\DoxyCodeLine{127         ]}
+\DoxyCodeLine{128 }
+\DoxyCodeLine{129         \textcolor{keywordflow}{for} row, row\_values \textcolor{keywordflow}{in} enumerate(buttons):}
+\DoxyCodeLine{130             \textcolor{keywordflow}{for} col, button \textcolor{keywordflow}{in} enumerate(row\_values):}
+\DoxyCodeLine{131                 btn = QPushButton(button)}
+\DoxyCodeLine{132                 btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)}
+\DoxyCodeLine{133                 btn.setStyleSheet(\textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{134 \textcolor{stringliteral}{                    QPushButton \{}}
+\DoxyCodeLine{135 \textcolor{stringliteral}{                        background-\/color: black;}}
+\DoxyCodeLine{136 \textcolor{stringliteral}{                        color: white;}}
+\DoxyCodeLine{137 \textcolor{stringliteral}{                        border-\/radius: 10px;}}
+\DoxyCodeLine{138 \textcolor{stringliteral}{                        font-\/size: 18px;}}
+\DoxyCodeLine{139 \textcolor{stringliteral}{                    \}}}
+\DoxyCodeLine{140 \textcolor{stringliteral}{                    QPushButton:hover \{}}
+\DoxyCodeLine{141 \textcolor{stringliteral}{                        background-\/color: \#444;}}
+\DoxyCodeLine{142 \textcolor{stringliteral}{                    \}}}
+\DoxyCodeLine{143 \textcolor{stringliteral}{                "{}"{}"{}})}
+\DoxyCodeLine{144                 btn.clicked.connect(self.on\_button\_click)}
+\DoxyCodeLine{145                 grid.addWidget(btn, row, col)}
+\DoxyCodeLine{146                 self.buttons.append(btn)}
+\DoxyCodeLine{147 }
+\DoxyCodeLine{148         \textcolor{comment}{\# Ensure columns and rows stretch evenly}}
+\DoxyCodeLine{149         \textcolor{keywordflow}{for} i \textcolor{keywordflow}{in} range(4):}
+\DoxyCodeLine{150             grid.setColumnStretch(i, 1)}
+\DoxyCodeLine{151         \textcolor{keywordflow}{for} i \textcolor{keywordflow}{in} range(7):}
+\DoxyCodeLine{152             grid.setRowStretch(i, 1)}
+\DoxyCodeLine{153 }
+\DoxyCodeLine{154         layout.addLayout(grid, 6)}
+\DoxyCodeLine{155 }
+\DoxyCodeLine{156         self.setLayout(layout)}
+\DoxyCodeLine{157 }
+\DoxyCodeLine{158         self.setFocus()}
+\DoxyCodeLine{159 }
+\DoxyCodeLine{160         self.update\_allowed\_chars()}
+\DoxyCodeLine{161 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classgui_1_1Calculator_a1a03092274f45c1f8bba1d68277f10ee}\label{classgui_1_1Calculator_a1a03092274f45c1f8bba1d68277f10ee}} 
+\index{gui.Calculator@{gui.Calculator}!keyPressEvent@{keyPressEvent}}
+\index{keyPressEvent@{keyPressEvent}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{keyPressEvent()}{keyPressEvent()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+key\+Press\+Event (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{event }\end{DoxyParamCaption})}
+
+
+
+Definition at line 277 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{277     \textcolor{keyword}{def }keyPressEvent(self, event):}
+\DoxyCodeLine{278         key = event.key()}
+\DoxyCodeLine{279         key\_map = \{}
+\DoxyCodeLine{280             Qt.Key\_0: \textcolor{stringliteral}{'0'}, Qt.Key\_1: \textcolor{stringliteral}{'1'}, Qt.Key\_2: \textcolor{stringliteral}{'2'}, Qt.Key\_3: \textcolor{stringliteral}{'3'},}
+\DoxyCodeLine{281             Qt.Key\_4: \textcolor{stringliteral}{'4'}, Qt.Key\_5: \textcolor{stringliteral}{'5'}, Qt.Key\_6: \textcolor{stringliteral}{'6'}, Qt.Key\_7: \textcolor{stringliteral}{'7'},}
+\DoxyCodeLine{282             Qt.Key\_8: \textcolor{stringliteral}{'8'}, Qt.Key\_9: \textcolor{stringliteral}{'9'}, }
+\DoxyCodeLine{283             Qt.Key\_Plus: \textcolor{stringliteral}{'+'}, Qt.Key\_Minus: \textcolor{stringliteral}{'−'}, Qt.Key\_Asterisk: \textcolor{stringliteral}{'×'},}
+\DoxyCodeLine{284             Qt.Key\_Slash: \textcolor{stringliteral}{'÷'}, Qt.Key\_Percent: \textcolor{stringliteral}{'\%'},}
+\DoxyCodeLine{285             Qt.Key\_AsciiCircum: \textcolor{stringliteral}{'\string^'}, Qt.Key\_Exclam: \textcolor{stringliteral}{'!'},}
+\DoxyCodeLine{286             Qt.Key\_Period: \textcolor{stringliteral}{'.'}}
+\DoxyCodeLine{287         \}}
+\DoxyCodeLine{288 }
+\DoxyCodeLine{289         \textcolor{keywordflow}{if} key \textcolor{keywordflow}{in} key\_map:}
+\DoxyCodeLine{290             char = key\_map[key]}
+\DoxyCodeLine{291             \textcolor{keywordflow}{if} char.isalnum():}
+\DoxyCodeLine{292                 \textcolor{keywordflow}{if} char \textcolor{keywordflow}{in} self.allowed\_chars:}
+\DoxyCodeLine{293                     self.input\_line.setText(self.input\_line.text() + char)}
+\DoxyCodeLine{294                     \textcolor{comment}{\# Ignore only digits}}
+\DoxyCodeLine{295             \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{296                 \textcolor{comment}{\# Operators, period, and exclamation are allowed}}
+\DoxyCodeLine{297                 self.input\_line.setText(self.input\_line.text() + char)}
+\DoxyCodeLine{298 }
+\DoxyCodeLine{299         \textcolor{keywordflow}{elif} key == Qt.Key\_Equal \textcolor{keywordflow}{or} key == Qt.Key\_Enter:}
+\DoxyCodeLine{300             self.handle\_input(\textcolor{stringliteral}{'='})}
+\DoxyCodeLine{301 }
+\DoxyCodeLine{302         \textcolor{keywordflow}{elif} key == Qt.Key\_Backspace:}
+\DoxyCodeLine{303             self.delete\_last\_char()}
+\DoxyCodeLine{304         self.adjust\_font(self.input\_line)}
+\DoxyCodeLine{305         event.accept()}
+\DoxyCodeLine{306 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 8
+\mbox{\Hypertarget{classgui_1_1Calculator_ac379733e3dbe6f8d639c9cfb6b7176a8}\label{classgui_1_1Calculator_ac379733e3dbe6f8d639c9cfb6b7176a8}} 
+\index{gui.Calculator@{gui.Calculator}!on\_button\_click@{on\_button\_click}}
+\index{on\_button\_click@{on\_button\_click}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{on\_button\_click()}{on\_button\_click()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+on\+\_\+button\+\_\+click (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 310 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{310     \textcolor{keyword}{def }on\_button\_click(self):}
+\DoxyCodeLine{311         sender = self.sender().text()}
+\DoxyCodeLine{312         \textcolor{keywordflow}{if} sender == \textcolor{stringliteral}{'n√'}:}
+\DoxyCodeLine{313             sender = \textcolor{stringliteral}{'√'}  \textcolor{comment}{\# Append √ to input, user types index afterward}}
+\DoxyCodeLine{314         \textcolor{keywordflow}{if} sender == \textcolor{stringliteral}{'nlog'}:}
+\DoxyCodeLine{315             sender = \textcolor{stringliteral}{'log'}  \textcolor{comment}{\# Append log to input, user types index afterward}}
+\DoxyCodeLine{316         \textcolor{keywordflow}{if} sender == \textcolor{stringliteral}{'ANS'}:}
+\DoxyCodeLine{317             self.handle\_input(\textcolor{stringliteral}{'ANS'})}
+\DoxyCodeLine{318             \textcolor{keywordflow}{return}}
+\DoxyCodeLine{319         \textcolor{keywordflow}{if} self.backend.base != 10 \textcolor{keywordflow}{and} sender \textcolor{keywordflow}{not} \textcolor{keywordflow}{in} self.allowed\_chars:}
+\DoxyCodeLine{320             \textcolor{keywordflow}{return}}
+\DoxyCodeLine{321         \textcolor{keywordflow}{if} sender.isalnum() \textcolor{keywordflow}{and} sender \textcolor{keywordflow}{not} \textcolor{keywordflow}{in} self.allowed\_chars \textcolor{keywordflow}{and} sender \textcolor{keywordflow}{not} \textcolor{keywordflow}{in} (\textcolor{stringliteral}{"{}C"{}}, \textcolor{stringliteral}{"{}sin"{}}, \textcolor{stringliteral}{"{}cos"{}}, \textcolor{stringliteral}{"{}tan"{}}, \textcolor{stringliteral}{"{}e"{}}, \textcolor{stringliteral}{"{}π"{}}, \textcolor{stringliteral}{"{}log"{}}):}
+\DoxyCodeLine{322             \textcolor{keywordflow}{return}  \textcolor{comment}{\# Ignore invalid digit}}
+\DoxyCodeLine{323 }
+\DoxyCodeLine{324         self.handle\_input(sender)}
+\DoxyCodeLine{325 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 9
+\mbox{\Hypertarget{classgui_1_1Calculator_aca37a973eaff55e40d49aefb9b4fd1aa}\label{classgui_1_1Calculator_aca37a973eaff55e40d49aefb9b4fd1aa}} 
+\index{gui.Calculator@{gui.Calculator}!resizeEvent@{resizeEvent}}
+\index{resizeEvent@{resizeEvent}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{resizeEvent()}{resizeEvent()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+resize\+Event (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{event }\end{DoxyParamCaption})}
+
+
+
+Definition at line 194 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{194     \textcolor{keyword}{def }resizeEvent(self, event):}
+\DoxyCodeLine{195         super().resizeEvent(event)}
+\DoxyCodeLine{196         self.apply\_font\_scaling()}
+\DoxyCodeLine{197         self.adjust\_font(self.result\_line)}
+\DoxyCodeLine{198         self.adjust\_font(self.input\_line)}
+\DoxyCodeLine{199 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 10
+\mbox{\Hypertarget{classgui_1_1Calculator_a32a8603d997ab1fe3c00b74605d5bf0c}\label{classgui_1_1Calculator_a32a8603d997ab1fe3c00b74605d5bf0c}} 
+\index{gui.Calculator@{gui.Calculator}!update\_allowed\_chars@{update\_allowed\_chars}}
+\index{update\_allowed\_chars@{update\_allowed\_chars}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{update\_allowed\_chars()}{update\_allowed\_chars()}}
+{\footnotesize\ttfamily def gui.\+Calculator.\+update\+\_\+allowed\+\_\+chars (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 221 of file gui.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{221     \textcolor{keyword}{def }update\_allowed\_chars(self):}
+\DoxyCodeLine{222         mode = self.mode\_selector.currentText()}
+\DoxyCodeLine{223         self.backend.set\_mode(mode)}
+\DoxyCodeLine{224         self.allowed\_chars = self.backend.allowed\_chars}
+\DoxyCodeLine{225 }
+\DoxyCodeLine{226         \textcolor{keywordflow}{for} btn \textcolor{keywordflow}{in} self.buttons:  \textcolor{comment}{\# prejde cez vsetky tlacitka}}
+\DoxyCodeLine{227             btn\_text = btn.text()}
+\DoxyCodeLine{228             \textcolor{keywordflow}{if} self.backend.base == 10:}
+\DoxyCodeLine{229                 btn.setStyleSheet(\textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{230 \textcolor{stringliteral}{                        QPushButton \{}}
+\DoxyCodeLine{231 \textcolor{stringliteral}{                            background-\/color: black;}}
+\DoxyCodeLine{232 \textcolor{stringliteral}{                            color: white;}}
+\DoxyCodeLine{233 \textcolor{stringliteral}{                            border-\/radius: 10px;}}
+\DoxyCodeLine{234 \textcolor{stringliteral}{                            font-\/size: 18px;}}
+\DoxyCodeLine{235 \textcolor{stringliteral}{                        \}}}
+\DoxyCodeLine{236 \textcolor{stringliteral}{                        QPushButton:hover \{}}
+\DoxyCodeLine{237 \textcolor{stringliteral}{                            background-\/color: \#444;}}
+\DoxyCodeLine{238 \textcolor{stringliteral}{                        \}}}
+\DoxyCodeLine{239 \textcolor{stringliteral}{                    "{}"{}"{}})}
+\DoxyCodeLine{240             \textcolor{keywordflow}{elif} btn\_text \textcolor{keywordflow}{in} self.allowed\_chars:}
+\DoxyCodeLine{241                 \textcolor{comment}{\# povolená číslica}}
+\DoxyCodeLine{242                 btn.setStyleSheet(\textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{243 \textcolor{stringliteral}{                    QPushButton \{}}
+\DoxyCodeLine{244 \textcolor{stringliteral}{                        background-\/color: black;}}
+\DoxyCodeLine{245 \textcolor{stringliteral}{                        color: white;}}
+\DoxyCodeLine{246 \textcolor{stringliteral}{                        border-\/radius: 10px;}}
+\DoxyCodeLine{247 \textcolor{stringliteral}{                        font-\/size: 18px;}}
+\DoxyCodeLine{248 \textcolor{stringliteral}{                    \}}}
+\DoxyCodeLine{249 \textcolor{stringliteral}{                    QPushButton:hover \{}}
+\DoxyCodeLine{250 \textcolor{stringliteral}{                        background-\/color: \#444;}}
+\DoxyCodeLine{251 \textcolor{stringliteral}{                    \}}}
+\DoxyCodeLine{252 \textcolor{stringliteral}{                "{}"{}"{}})}
+\DoxyCodeLine{253             \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{254                 \textcolor{comment}{\# nepovolená číslica}}
+\DoxyCodeLine{255                 btn.setStyleSheet(\textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{256 \textcolor{stringliteral}{                    QPushButton \{}}
+\DoxyCodeLine{257 \textcolor{stringliteral}{                        background-\/color: grey;}}
+\DoxyCodeLine{258 \textcolor{stringliteral}{                        color: red;}}
+\DoxyCodeLine{259 \textcolor{stringliteral}{                        border-\/radius: 10px;}}
+\DoxyCodeLine{260 \textcolor{stringliteral}{                        font-\/size: 18px;}}
+\DoxyCodeLine{261 \textcolor{stringliteral}{                    \}}}
+\DoxyCodeLine{262 \textcolor{stringliteral}{                    QPushButton:hover \{}}
+\DoxyCodeLine{263 \textcolor{stringliteral}{                        background-\/color: \#888;}}
+\DoxyCodeLine{264 \textcolor{stringliteral}{                    \}}}
+\DoxyCodeLine{265 \textcolor{stringliteral}{                "{}"{}"{}})}
+\DoxyCodeLine{266 }
+\DoxyCodeLine{267         self.input\_line.clear()}
+\DoxyCodeLine{268         self.result\_line.clear()}
+\DoxyCodeLine{269         self.last\_result = \textcolor{stringliteral}{''}}
+\DoxyCodeLine{270         self.setFocus()}
+\DoxyCodeLine{271 }
+\DoxyCodeLine{272 }
+
+\end{DoxyCode}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classgui_1_1Calculator_ad099a147361950145b22c4d9770ea70e}\label{classgui_1_1Calculator_ad099a147361950145b22c4d9770ea70e}} 
+\index{gui.Calculator@{gui.Calculator}!allowed\_chars@{allowed\_chars}}
+\index{allowed\_chars@{allowed\_chars}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{allowed\_chars}{allowed\_chars}}
+{\footnotesize\ttfamily gui.\+Calculator.\+allowed\+\_\+chars}
+
+
+
+Definition at line 224 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_a31a60ca907ee8e90a654ddfcae23236b}\label{classgui_1_1Calculator_a31a60ca907ee8e90a654ddfcae23236b}} 
+\index{gui.Calculator@{gui.Calculator}!backend@{backend}}
+\index{backend@{backend}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{backend}{backend}}
+{\footnotesize\ttfamily gui.\+Calculator.\+backend}
+
+
+
+Definition at line 35 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_a97e762a75bb89e2956d0eeeefb48946c}\label{classgui_1_1Calculator_a97e762a75bb89e2956d0eeeefb48946c}} 
+\index{gui.Calculator@{gui.Calculator}!BASE\_FONT\_SIZE@{BASE\_FONT\_SIZE}}
+\index{BASE\_FONT\_SIZE@{BASE\_FONT\_SIZE}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{BASE\_FONT\_SIZE}{BASE\_FONT\_SIZE}}
+{\footnotesize\ttfamily int gui.\+Calculator.\+BASE\+\_\+\+FONT\+\_\+\+SIZE = 12\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line 27 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_ad79db54da53849c11cbae5d49afce63c}\label{classgui_1_1Calculator_ad79db54da53849c11cbae5d49afce63c}} 
+\index{gui.Calculator@{gui.Calculator}!BASE\_WIDTH@{BASE\_WIDTH}}
+\index{BASE\_WIDTH@{BASE\_WIDTH}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{BASE\_WIDTH}{BASE\_WIDTH}}
+{\footnotesize\ttfamily int gui.\+Calculator.\+BASE\+\_\+\+WIDTH = 300\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line 26 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_a470de54dd7d29924211e75cae6f54f25}\label{classgui_1_1Calculator_a470de54dd7d29924211e75cae6f54f25}} 
+\index{gui.Calculator@{gui.Calculator}!buttons@{buttons}}
+\index{buttons@{buttons}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{buttons}{buttons}}
+{\footnotesize\ttfamily gui.\+Calculator.\+buttons}
+
+
+
+Definition at line 117 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_a3feea770a3673e5f221146408cdebee2}\label{classgui_1_1Calculator_a3feea770a3673e5f221146408cdebee2}} 
+\index{gui.Calculator@{gui.Calculator}!delete\_button@{delete\_button}}
+\index{delete\_button@{delete\_button}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{delete\_button}{delete\_button}}
+{\footnotesize\ttfamily gui.\+Calculator.\+delete\+\_\+button}
+
+
+
+Definition at line 90 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_a88b4e3793b1cb05362269f701426028c}\label{classgui_1_1Calculator_a88b4e3793b1cb05362269f701426028c}} 
+\index{gui.Calculator@{gui.Calculator}!help\_button@{help\_button}}
+\index{help\_button@{help\_button}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{help\_button}{help\_button}}
+{\footnotesize\ttfamily gui.\+Calculator.\+help\+\_\+button}
+
+
+
+Definition at line 63 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_a44b89fead8ad36c09b8d91e1fd756fec}\label{classgui_1_1Calculator_a44b89fead8ad36c09b8d91e1fd756fec}} 
+\index{gui.Calculator@{gui.Calculator}!input\_line@{input\_line}}
+\index{input\_line@{input\_line}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{input\_line}{input\_line}}
+{\footnotesize\ttfamily gui.\+Calculator.\+input\+\_\+line}
+
+
+
+Definition at line 84 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_ae154f6071094f1e5e066ca257195ddf7}\label{classgui_1_1Calculator_ae154f6071094f1e5e066ca257195ddf7}} 
+\index{gui.Calculator@{gui.Calculator}!last\_result@{last\_result}}
+\index{last\_result@{last\_result}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{last\_result}{last\_result}}
+{\footnotesize\ttfamily gui.\+Calculator.\+last\+\_\+result}
+
+
+
+Definition at line 36 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_aed21d97b41a923d6b17b3a5cfbf7f154}\label{classgui_1_1Calculator_aed21d97b41a923d6b17b3a5cfbf7f154}} 
+\index{gui.Calculator@{gui.Calculator}!MIN\_FONT@{MIN\_FONT}}
+\index{MIN\_FONT@{MIN\_FONT}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{MIN\_FONT}{MIN\_FONT}}
+{\footnotesize\ttfamily int gui.\+Calculator.\+MIN\+\_\+\+FONT = 6\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line 28 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_a5c194cca00da91ec4465bb61e29daaa8}\label{classgui_1_1Calculator_a5c194cca00da91ec4465bb61e29daaa8}} 
+\index{gui.Calculator@{gui.Calculator}!mode\_selector@{mode\_selector}}
+\index{mode\_selector@{mode\_selector}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{mode\_selector}{mode\_selector}}
+{\footnotesize\ttfamily gui.\+Calculator.\+mode\+\_\+selector}
+
+
+
+Definition at line 57 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_ae0383d77d518d9c3f8d4a21cf0936b45}\label{classgui_1_1Calculator_ae0383d77d518d9c3f8d4a21cf0936b45}} 
+\index{gui.Calculator@{gui.Calculator}!result\_line@{result\_line}}
+\index{result\_line@{result\_line}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{result\_line}{result\_line}}
+{\footnotesize\ttfamily gui.\+Calculator.\+result\+\_\+line}
+
+
+
+Definition at line 110 of file gui.\+py.
+
+\mbox{\Hypertarget{classgui_1_1Calculator_adc0362caf123c7388df66bb4168a5c9b}\label{classgui_1_1Calculator_adc0362caf123c7388df66bb4168a5c9b}} 
+\index{gui.Calculator@{gui.Calculator}!signal\_calculated@{signal\_calculated}}
+\index{signal\_calculated@{signal\_calculated}!gui.Calculator@{gui.Calculator}}
+\doxysubsubsection{\texorpdfstring{signal\_calculated}{signal\_calculated}}
+{\footnotesize\ttfamily gui.\+Calculator.\+signal\+\_\+calculated}
+
+
+
+Definition at line 37 of file gui.\+py.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gui_8py}{gui.\+py}}\end{DoxyCompactItemize}

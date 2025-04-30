@@ -1,0 +1,542 @@
+\hypertarget{classtests__lib_1_1TestMathLibrary}{}\doxysection{tests\+\_\+lib.\+Test\+Math\+Library Class Reference}
+\label{classtests__lib_1_1TestMathLibrary}\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+
+
+Inheritance diagram for tests\+\_\+lib.\+Test\+Math\+Library\+:
+% FIG 0
+
+
+Collaboration diagram for tests\+\_\+lib.\+Test\+Math\+Library\+:
+% FIG 1
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_ad58d97f9f063cf4fd0d06f7efd239b33}{test\+\_\+add}} (self)
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a569c3878e0a44a048513fe60244bc6f7}{test\+\_\+subtract}} (self)
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a9ebf855c452f90a379318c5d9f41ee78}{test\+\_\+multiply}} (self)
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a2ae35a437bc54948f0a990d7bdc95888}{test\+\_\+divide}} (self)
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a1eb17d031f7a4af451c80a0d600739bf}{test\+\_\+modulo}} (self)
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_af59e8e80d1ab61baa461d9c79f22e410}{test\+\_\+exponentiation}} (self)
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_aa9a2dd23797c27c58eb53a94caa949e2}{test\+\_\+tetracion}} (self)
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_ae9585be94477a7bb5f87c765e110f7c6}{test\+\_\+factorial}} (self)
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_ae4769781b9bb9f69085b68bf052ee0bf}{test\+\_\+nth\+\_\+root}} (self)
+\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a757f43f7d8fe94144304b81386986517}{test\+\_\+sinus}} (self)
+\begin{DoxyCompactList}\small\item\em Tests the sinus function. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a03722b4b4ded85702ecb222b5635e16b}{test\+\_\+cosinus}} (self)
+\begin{DoxyCompactList}\small\item\em Tests the cosinus function. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a83736e7906c1d43fbfd045670439f856}{test\+\_\+tangens}} (self)
+\begin{DoxyCompactList}\small\item\em Tests the tangens function. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a027fa4acbf37268e4e3f6d067031e9bc}{test\+\_\+cotanges}} (self)
+\begin{DoxyCompactList}\small\item\em Tests the cotanges function. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a484e817927cdc6b9089f1976483eb0e8}{test\+\_\+e\+\_\+fun}} (self)
+\begin{DoxyCompactList}\small\item\em Tests the e\+\_\+fun function. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a57201001df0856fcdfd924c3f59a8135}{test\+\_\+pi\+\_\+fun}} (self)
+\begin{DoxyCompactList}\small\item\em Tests the pi\+\_\+fun function. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_aa4d9e1a53f574713f6a069204916284d}{test\+\_\+ln}} (self)
+\begin{DoxyCompactList}\small\item\em Tests the ln function. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classtests__lib_1_1TestMathLibrary_a1a4e1038f314dec528a30942ee71dd86}{test\+\_\+log}} (self)
+\begin{DoxyCompactList}\small\item\em Tests the log function for arbitrary base. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line 14 of file tests\+\_\+lib.\+py.
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_ad58d97f9f063cf4fd0d06f7efd239b33}\label{classtests__lib_1_1TestMathLibrary_ad58d97f9f063cf4fd0d06f7efd239b33}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_add@{test\_add}}
+\index{test\_add@{test\_add}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_add()}{test\_add()}}
+{\footnotesize\ttfamily def tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+add (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 19 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{19     \textcolor{keyword}{def }test\_add(self):}
+\DoxyCodeLine{20         self.assertEqual(\mbox{\hyperlink{namespacelib_a9daf75d255b57d69141f300b805b5554}{add}}(2, 3), 5)}
+\DoxyCodeLine{21         self.assertEqual(\mbox{\hyperlink{namespacelib_a9daf75d255b57d69141f300b805b5554}{add}}(-\/1, 1), 0)}
+\DoxyCodeLine{22         self.assertEqual(\mbox{\hyperlink{namespacelib_a9daf75d255b57d69141f300b805b5554}{add}}(0, 0), 0)}
+\DoxyCodeLine{23         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a9daf75d255b57d69141f300b805b5554}{add}}(2.5, 3.7), 6.2)}
+\DoxyCodeLine{24         self.assertEqual(\mbox{\hyperlink{namespacelib_a9daf75d255b57d69141f300b805b5554}{add}}(-\/5, -\/3), -\/8)}
+\DoxyCodeLine{25         print(\textcolor{stringliteral}{"{}test\_add : was successful"{}})}
+\DoxyCodeLine{26 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a03722b4b4ded85702ecb222b5635e16b}\label{classtests__lib_1_1TestMathLibrary_a03722b4b4ded85702ecb222b5635e16b}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_cosinus@{test\_cosinus}}
+\index{test\_cosinus@{test\_cosinus}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_cosinus()}{test\_cosinus()}}
+{\footnotesize\ttfamily tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+cosinus (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Tests the cosinus function. 
+
+\begin{DoxyRefDesc}{Test}
+\item[\mbox{\hyperlink{test__test000002}{Test}}]Verifies cosinus for various angles including negative, zero, and positive values. \end{DoxyRefDesc}
+
+
+Checks if cosinus(x) correctly calculates cos(x) using Taylor series expansion. 
+
+Definition at line 152 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{152     \textcolor{keyword}{def }test\_cosinus(self):}
+\DoxyCodeLine{153         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a546d685f689697e63a560b5f0e9b2692}{cosinus}}(0), 1)}
+\DoxyCodeLine{154         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a546d685f689697e63a560b5f0e9b2692}{cosinus}}(math.pi/2), 0)}
+\DoxyCodeLine{155         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a546d685f689697e63a560b5f0e9b2692}{cosinus}}(8*math.pi), 1)}
+\DoxyCodeLine{156         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a546d685f689697e63a560b5f0e9b2692}{cosinus}}(math.pi), -\/1)}
+\DoxyCodeLine{157         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a546d685f689697e63a560b5f0e9b2692}{cosinus}}(44*math.pi/4), math.cos(44*math.pi/4))}
+\DoxyCodeLine{158         print(\textcolor{stringliteral}{"{}test\_cosinus : was successful"{}})}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a027fa4acbf37268e4e3f6d067031e9bc}\label{classtests__lib_1_1TestMathLibrary_a027fa4acbf37268e4e3f6d067031e9bc}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_cotanges@{test\_cotanges}}
+\index{test\_cotanges@{test\_cotanges}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_cotanges()}{test\_cotanges()}}
+{\footnotesize\ttfamily tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+cotanges (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Tests the cotanges function. 
+
+\begin{DoxyRefDesc}{Test}
+\item[\mbox{\hyperlink{test__test000004}{Test}}]Verifies cotanges for various angles including undefined cases. \end{DoxyRefDesc}
+
+
+Checks if cotanges(x) correctly calculates cot(x) and raises an exception when tangens is too close to zero. 
+
+Definition at line 179 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{179     \textcolor{keyword}{def }test\_cotanges(self):}
+\DoxyCodeLine{180         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a7afd967c7d14f4f6f7826f9c178a9066}{cotanges}}(math.pi/4), 1)}
+\DoxyCodeLine{181         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a7afd967c7d14f4f6f7826f9c178a9066}{cotanges}}(math.pi/3), 1 / (math.sqrt(3)),places=6)}
+\DoxyCodeLine{182         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{183             \mbox{\hyperlink{namespacelib_a7afd967c7d14f4f6f7826f9c178a9066}{cotanges}}(math.pi/2)  \textcolor{comment}{\# Undefined cotanges}}
+\DoxyCodeLine{184         print(\textcolor{stringliteral}{"{}test\_cotangens : was successful"{}})}
+\DoxyCodeLine{185 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 4
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a2ae35a437bc54948f0a990d7bdc95888}\label{classtests__lib_1_1TestMathLibrary_a2ae35a437bc54948f0a990d7bdc95888}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_divide@{test\_divide}}
+\index{test\_divide@{test\_divide}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_divide()}{test\_divide()}}
+{\footnotesize\ttfamily def tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+divide (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 55 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{55     \textcolor{keyword}{def }test\_divide(self):}
+\DoxyCodeLine{56         self.assertEqual(\mbox{\hyperlink{namespacelib_a6ea9537d61ea096d80847c31bc8d7a26}{divide}}(6, 2), 3)}
+\DoxyCodeLine{57         self.assertEqual(\mbox{\hyperlink{namespacelib_a6ea9537d61ea096d80847c31bc8d7a26}{divide}}(-\/6, 2), -\/3)}
+\DoxyCodeLine{58         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a6ea9537d61ea096d80847c31bc8d7a26}{divide}}(5, 2), 2.5)}
+\DoxyCodeLine{59         self.assertEqual(\mbox{\hyperlink{namespacelib_a6ea9537d61ea096d80847c31bc8d7a26}{divide}}(0, 5), 0)}
+\DoxyCodeLine{60         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{61             \mbox{\hyperlink{namespacelib_a6ea9537d61ea096d80847c31bc8d7a26}{divide}}(5, 0)}
+\DoxyCodeLine{62         print(\textcolor{stringliteral}{"{}test\_divide : was successful"{}})}
+\DoxyCodeLine{63 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 5
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a484e817927cdc6b9089f1976483eb0e8}\label{classtests__lib_1_1TestMathLibrary_a484e817927cdc6b9089f1976483eb0e8}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_e\_fun@{test\_e\_fun}}
+\index{test\_e\_fun@{test\_e\_fun}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_e\_fun()}{test\_e\_fun()}}
+{\footnotesize\ttfamily tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+e\+\_\+fun (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Tests the e\+\_\+fun function. 
+
+\begin{DoxyRefDesc}{Test}
+\item[\mbox{\hyperlink{test__test000005}{Test}}]Verifies e\+\_\+fun. \end{DoxyRefDesc}
+
+
+Checks if \mbox{\hyperlink{namespacelib_a632fafc9ad34bbdf66bb713daf5c22b3}{e\+\_\+fun()}} correctly calculates e using a series expansion. 
+
+Definition at line 192 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{192     \textcolor{keyword}{def }test\_e\_fun(self):}
+\DoxyCodeLine{193         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a632fafc9ad34bbdf66bb713daf5c22b3}{e\_fun}}() , math.e)}
+\DoxyCodeLine{194         print(\textcolor{stringliteral}{"{}test\_e\_fun : was successful"{}})}
+\DoxyCodeLine{195 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 6
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_af59e8e80d1ab61baa461d9c79f22e410}\label{classtests__lib_1_1TestMathLibrary_af59e8e80d1ab61baa461d9c79f22e410}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_exponentiation@{test\_exponentiation}}
+\index{test\_exponentiation@{test\_exponentiation}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_exponentiation()}{test\_exponentiation()}}
+{\footnotesize\ttfamily def tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+exponentiation (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 81 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{81     \textcolor{keyword}{def }test\_exponentiation(self):}
+\DoxyCodeLine{82         self.assertEqual(\mbox{\hyperlink{namespacelib_a9c455c95ac4368e3e22644c786332a32}{exponentiation}}(5, 1), 5)}
+\DoxyCodeLine{83         self.assertEqual(\mbox{\hyperlink{namespacelib_a9c455c95ac4368e3e22644c786332a32}{exponentiation}}(-\/2, 3), -\/8)}
+\DoxyCodeLine{84         self.assertEqual(\mbox{\hyperlink{namespacelib_a9c455c95ac4368e3e22644c786332a32}{exponentiation}}(0, 5), 0)}
+\DoxyCodeLine{85         self.assertEqual(\mbox{\hyperlink{namespacelib_a9c455c95ac4368e3e22644c786332a32}{exponentiation}}(3, 2), 9)}
+\DoxyCodeLine{86         self.assertEqual(\mbox{\hyperlink{namespacelib_a9c455c95ac4368e3e22644c786332a32}{exponentiation}}(1, 10), 1)}
+\DoxyCodeLine{87         self.assertEqual(\mbox{\hyperlink{namespacelib_a9c455c95ac4368e3e22644c786332a32}{exponentiation}}(2, 3), 8)}
+\DoxyCodeLine{88         print(\textcolor{stringliteral}{"{}test\_exponentiation : was successful"{}})}
+\DoxyCodeLine{89 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 7
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_ae9585be94477a7bb5f87c765e110f7c6}\label{classtests__lib_1_1TestMathLibrary_ae9585be94477a7bb5f87c765e110f7c6}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_factorial@{test\_factorial}}
+\index{test\_factorial@{test\_factorial}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_factorial()}{test\_factorial()}}
+{\footnotesize\ttfamily def tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+factorial (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 106 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{106     \textcolor{keyword}{def }test\_factorial(self):}
+\DoxyCodeLine{107         self.assertEqual(\mbox{\hyperlink{namespacelib_a5fc2803104eecd0fec14d7df40ddc232}{factorial}}(0), 1)}
+\DoxyCodeLine{108         self.assertEqual(\mbox{\hyperlink{namespacelib_a5fc2803104eecd0fec14d7df40ddc232}{factorial}}(1), 1)}
+\DoxyCodeLine{109         self.assertEqual(\mbox{\hyperlink{namespacelib_a5fc2803104eecd0fec14d7df40ddc232}{factorial}}(5), 120)}
+\DoxyCodeLine{110         self.assertEqual(\mbox{\hyperlink{namespacelib_a5fc2803104eecd0fec14d7df40ddc232}{factorial}}(3), 6)}
+\DoxyCodeLine{111         \textcolor{keyword}{with} self.assertRaises(RecursionError):}
+\DoxyCodeLine{112             \mbox{\hyperlink{namespacelib_a5fc2803104eecd0fec14d7df40ddc232}{factorial}}(-\/1)}
+\DoxyCodeLine{113         print(\textcolor{stringliteral}{"{}test\_nth\_root : was successful"{}})}
+\DoxyCodeLine{114 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 8
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_aa4d9e1a53f574713f6a069204916284d}\label{classtests__lib_1_1TestMathLibrary_aa4d9e1a53f574713f6a069204916284d}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_ln@{test\_ln}}
+\index{test\_ln@{test\_ln}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_ln()}{test\_ln()}}
+{\footnotesize\ttfamily tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+ln (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Tests the ln function. 
+
+\begin{DoxyRefDesc}{Test}
+\item[\mbox{\hyperlink{test__test000007}{Test}}]Verifies ln for positive values and checks error for non-\/positive x. \end{DoxyRefDesc}
+
+
+Checks if ln(x) correctly calculates the natural logarithm using Newton\textquotesingle{}s method. 
+
+Definition at line 211 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{211     \textcolor{keyword}{def }test\_ln(self):}
+\DoxyCodeLine{212         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_aa4fd56e03e7affef48c629f9335e9381}{ln}}(math.e), 1)}
+\DoxyCodeLine{213         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_aa4fd56e03e7affef48c629f9335e9381}{ln}}(1), 0)}
+\DoxyCodeLine{214         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_aa4fd56e03e7affef48c629f9335e9381}{ln}}(2), math.log(2))}
+\DoxyCodeLine{215         self.assertNotEqual(\mbox{\hyperlink{namespacelib_aa4fd56e03e7affef48c629f9335e9381}{ln}}(2), -\/50)}
+\DoxyCodeLine{216         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{217             \mbox{\hyperlink{namespacelib_aa4fd56e03e7affef48c629f9335e9381}{ln}}(-\/51)  \textcolor{comment}{\# Not defined ln}}
+\DoxyCodeLine{218         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{219             \mbox{\hyperlink{namespacelib_aa4fd56e03e7affef48c629f9335e9381}{ln}}(0)  \textcolor{comment}{\# Not defined ln}}
+\DoxyCodeLine{220         print(\textcolor{stringliteral}{"{}test\_ln : was successful"{}})}
+\DoxyCodeLine{221 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 9
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a1a4e1038f314dec528a30942ee71dd86}\label{classtests__lib_1_1TestMathLibrary_a1a4e1038f314dec528a30942ee71dd86}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_log@{test\_log}}
+\index{test\_log@{test\_log}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_log()}{test\_log()}}
+{\footnotesize\ttfamily tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+log (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Tests the log function for arbitrary base. 
+
+\begin{DoxyRefDesc}{Test}
+\item[\mbox{\hyperlink{test__test000008}{Test}}]Verifies log for various bases and numbers. \end{DoxyRefDesc}
+
+
+Checks if log(base, num) correctly calculates log base of num using natural logs. 
+
+Definition at line 228 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{228     \textcolor{keyword}{def }test\_log(self):}
+\DoxyCodeLine{229         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a05629588138af72d17288d550f98a07b}{log}}(6, 36), 2)}
+\DoxyCodeLine{230         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a05629588138af72d17288d550f98a07b}{log}}(100, 100), 1)}
+\DoxyCodeLine{231         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a05629588138af72d17288d550f98a07b}{log}}(2, 64), 6)}
+\DoxyCodeLine{232 }
+\DoxyCodeLine{233         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a05629588138af72d17288d550f98a07b}{log}}(4, (4**5)), 5)}
+\DoxyCodeLine{234         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a05629588138af72d17288d550f98a07b}{log}}(5, (5**5)), 5)}
+\DoxyCodeLine{235         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{236             \mbox{\hyperlink{namespacelib_a05629588138af72d17288d550f98a07b}{log}}(1, 43)  \textcolor{comment}{\# Base cannot be 1}}
+\DoxyCodeLine{237         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{238             \mbox{\hyperlink{namespacelib_a05629588138af72d17288d550f98a07b}{log}}(0, 23)  \textcolor{comment}{\# Invalid base}}
+\DoxyCodeLine{239         print(\textcolor{stringliteral}{"{}test\_log : was successful"{}})  }
+\DoxyCodeLine{240 }
+\DoxyCodeLine{241 \textcolor{comment}{\# @brief Entry point for running the unit tests.}}
+\DoxyCodeLine{242 \textcolor{comment}{\# @details Executes all test cases in TestMathLibrary when the script is run directly.}}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 10
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a1eb17d031f7a4af451c80a0d600739bf}\label{classtests__lib_1_1TestMathLibrary_a1eb17d031f7a4af451c80a0d600739bf}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_modulo@{test\_modulo}}
+\index{test\_modulo@{test\_modulo}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_modulo()}{test\_modulo()}}
+{\footnotesize\ttfamily def tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+modulo (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 68 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{68     \textcolor{keyword}{def }test\_modulo(self):}
+\DoxyCodeLine{69         self.assertEqual(\mbox{\hyperlink{namespacelib_aceb4cb8953998b20b53aeb3bee2967d2}{modulo}}(7, 3), 1)}
+\DoxyCodeLine{70         self.assertEqual(\mbox{\hyperlink{namespacelib_aceb4cb8953998b20b53aeb3bee2967d2}{modulo}}(10, 4), 2)}
+\DoxyCodeLine{71         self.assertEqual(\mbox{\hyperlink{namespacelib_aceb4cb8953998b20b53aeb3bee2967d2}{modulo}}(-\/7, 3), 2)}
+\DoxyCodeLine{72         self.assertEqual(\mbox{\hyperlink{namespacelib_aceb4cb8953998b20b53aeb3bee2967d2}{modulo}}(0, 5), 0)}
+\DoxyCodeLine{73         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{74             \mbox{\hyperlink{namespacelib_aceb4cb8953998b20b53aeb3bee2967d2}{modulo}}(5, 0)}
+\DoxyCodeLine{75         print(\textcolor{stringliteral}{"{}test\_modulo : was successful"{}})}
+\DoxyCodeLine{76 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 11
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a9ebf855c452f90a379318c5d9f41ee78}\label{classtests__lib_1_1TestMathLibrary_a9ebf855c452f90a379318c5d9f41ee78}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_multiply@{test\_multiply}}
+\index{test\_multiply@{test\_multiply}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_multiply()}{test\_multiply()}}
+{\footnotesize\ttfamily def tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+multiply (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 43 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{43     \textcolor{keyword}{def }test\_multiply(self):}
+\DoxyCodeLine{44         self.assertEqual(\mbox{\hyperlink{namespacelib_a5baf1547e597258cdff93e34bf58a30f}{multiply}}(2, 3), 6)}
+\DoxyCodeLine{45         self.assertEqual(\mbox{\hyperlink{namespacelib_a5baf1547e597258cdff93e34bf58a30f}{multiply}}(-\/2, 3), -\/6)}
+\DoxyCodeLine{46         self.assertEqual(\mbox{\hyperlink{namespacelib_a5baf1547e597258cdff93e34bf58a30f}{multiply}}(0, 5), 0)}
+\DoxyCodeLine{47         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a5baf1547e597258cdff93e34bf58a30f}{multiply}}(2.5, 2.0), 5.0)}
+\DoxyCodeLine{48         self.assertEqual(\mbox{\hyperlink{namespacelib_a5baf1547e597258cdff93e34bf58a30f}{multiply}}(-\/4, -\/3), 12)}
+\DoxyCodeLine{49         print(\textcolor{stringliteral}{"{}test\_multiply : was successful"{}})}
+\DoxyCodeLine{50 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 12
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_ae4769781b9bb9f69085b68bf052ee0bf}\label{classtests__lib_1_1TestMathLibrary_ae4769781b9bb9f69085b68bf052ee0bf}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_nth\_root@{test\_nth\_root}}
+\index{test\_nth\_root@{test\_nth\_root}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_nth\_root()}{test\_nth\_root()}}
+{\footnotesize\ttfamily def tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+nth\+\_\+root (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 119 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{119     \textcolor{keyword}{def }test\_nth\_root(self):}
+\DoxyCodeLine{120         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{nth\_root}}(16, 2), 4.0)  \textcolor{comment}{\# Square root}}
+\DoxyCodeLine{121         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{nth\_root}}(8, 3), 2.0)   \textcolor{comment}{\# Cube root}}
+\DoxyCodeLine{122         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{nth\_root}}(100, 2), 10.0)}
+\DoxyCodeLine{123         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{nth\_root}}(0, 5), 0.0)}
+\DoxyCodeLine{124         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{nth\_root}}(1, 10), 1.0)}
+\DoxyCodeLine{125         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{126             \mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{nth\_root}}(-\/16, 2)  \textcolor{comment}{\# Even root of negative}}
+\DoxyCodeLine{127         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{128             \mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{nth\_root}}(16, 0)   \textcolor{comment}{\# Zero root index}}
+\DoxyCodeLine{129         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{nth\_root}}(-\/8, 3), -\/2.0)  \textcolor{comment}{\# Odd root of negative}}
+\DoxyCodeLine{130         print(\textcolor{stringliteral}{"{}test\_nth\_root : was successful"{}})}
+\DoxyCodeLine{131 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 13
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a57201001df0856fcdfd924c3f59a8135}\label{classtests__lib_1_1TestMathLibrary_a57201001df0856fcdfd924c3f59a8135}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_pi\_fun@{test\_pi\_fun}}
+\index{test\_pi\_fun@{test\_pi\_fun}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_pi\_fun()}{test\_pi\_fun()}}
+{\footnotesize\ttfamily tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+pi\+\_\+fun (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Tests the pi\+\_\+fun function. 
+
+\begin{DoxyRefDesc}{Test}
+\item[\mbox{\hyperlink{test__test000006}{Test}}]Verifies pi\+\_\+fun. \end{DoxyRefDesc}
+
+
+Checks if \mbox{\hyperlink{namespacelib_a2f3b77e85cbd19c591ca0168fe6a2101}{pi\+\_\+fun()}} correctly approximates pi using the Leibniz series. 
+
+Definition at line 202 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{202     \textcolor{keyword}{def }test\_pi\_fun(self):}
+\DoxyCodeLine{203         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a2f3b77e85cbd19c591ca0168fe6a2101}{pi\_fun}}() ,math.pi)}
+\DoxyCodeLine{204         print(\textcolor{stringliteral}{"{}test\_pi\_fun : was successful"{}})}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 14
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a757f43f7d8fe94144304b81386986517}\label{classtests__lib_1_1TestMathLibrary_a757f43f7d8fe94144304b81386986517}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_sinus@{test\_sinus}}
+\index{test\_sinus@{test\_sinus}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_sinus()}{test\_sinus()}}
+{\footnotesize\ttfamily tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+sinus (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Tests the sinus function. 
+
+\begin{DoxyRefDesc}{Test}
+\item[\mbox{\hyperlink{test__test000001}{Test}}]Verifies sinus for various angles including negative, zero, and positive values. \end{DoxyRefDesc}
+
+
+Checks if sinus(x) correctly calculates sin(x) using Taylor series expansion. 
+
+Definition at line 138 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{138     \textcolor{keyword}{def }test\_sinus(self):}
+\DoxyCodeLine{139         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a76d029ab78c768ce68ed824fcd4dcb22}{sinus}}(0), 0)}
+\DoxyCodeLine{140         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a76d029ab78c768ce68ed824fcd4dcb22}{sinus}}(math.pi/2), 1)}
+\DoxyCodeLine{141         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a76d029ab78c768ce68ed824fcd4dcb22}{sinus}}(8*math.pi), 0)}
+\DoxyCodeLine{142         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a76d029ab78c768ce68ed824fcd4dcb22}{sinus}}(math.pi), 0)}
+\DoxyCodeLine{143         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a76d029ab78c768ce68ed824fcd4dcb22}{sinus}}(44*math.pi/4), math.sin(44*math.pi/4))}
+\DoxyCodeLine{144         print(\textcolor{stringliteral}{"{}test\_sinus : was successful"{}})}
+\DoxyCodeLine{145 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 15
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a569c3878e0a44a048513fe60244bc6f7}\label{classtests__lib_1_1TestMathLibrary_a569c3878e0a44a048513fe60244bc6f7}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_subtract@{test\_subtract}}
+\index{test\_subtract@{test\_subtract}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_subtract()}{test\_subtract()}}
+{\footnotesize\ttfamily def tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+subtract (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 31 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{31     \textcolor{keyword}{def }test\_subtract(self):}
+\DoxyCodeLine{32         self.assertEqual(\mbox{\hyperlink{namespacelib_a649417897ab52b883b3020cc99da6190}{subtract}}(5, 3), 2)}
+\DoxyCodeLine{33         self.assertEqual(\mbox{\hyperlink{namespacelib_a649417897ab52b883b3020cc99da6190}{subtract}}(3, 5), -\/2)}
+\DoxyCodeLine{34         self.assertEqual(\mbox{\hyperlink{namespacelib_a649417897ab52b883b3020cc99da6190}{subtract}}(0, 0), 0)}
+\DoxyCodeLine{35         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_a649417897ab52b883b3020cc99da6190}{subtract}}(5.5, 2.2), 3.3)}
+\DoxyCodeLine{36         self.assertEqual(\mbox{\hyperlink{namespacelib_a649417897ab52b883b3020cc99da6190}{subtract}}(-\/2, -\/3), 1)}
+\DoxyCodeLine{37         print(\textcolor{stringliteral}{"{}test\_subtract : was successful"{}})}
+\DoxyCodeLine{38 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 16
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_a83736e7906c1d43fbfd045670439f856}\label{classtests__lib_1_1TestMathLibrary_a83736e7906c1d43fbfd045670439f856}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_tangens@{test\_tangens}}
+\index{test\_tangens@{test\_tangens}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_tangens()}{test\_tangens()}}
+{\footnotesize\ttfamily tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+tangens (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Tests the tangens function. 
+
+\begin{DoxyRefDesc}{Test}
+\item[\mbox{\hyperlink{test__test000003}{Test}}]Verifies tangens for various angles including 0, pi/4, pi/2 and undefined angles. \end{DoxyRefDesc}
+
+
+Checks if tangens(x) correctly calculates tan(x) and raises an exception when cosine is too close to zero. 
+
+Definition at line 165 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{165     \textcolor{keyword}{def }test\_tangens(self):}
+\DoxyCodeLine{166         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_aab8b883f4b3a99e8f5ffe824fd388ea8}{tangens}}(math.pi/4), 1)}
+\DoxyCodeLine{167         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_aab8b883f4b3a99e8f5ffe824fd388ea8}{tangens}}(0), 0)}
+\DoxyCodeLine{168         self.assertAlmostEqual(\mbox{\hyperlink{namespacelib_aab8b883f4b3a99e8f5ffe824fd388ea8}{tangens}}(math.pi/3), math.sqrt(3),places=5)}
+\DoxyCodeLine{169         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{170             \mbox{\hyperlink{namespacelib_aab8b883f4b3a99e8f5ffe824fd388ea8}{tangens}}(math.pi/2)  \textcolor{comment}{\# Undefined tangens}}
+\DoxyCodeLine{171         print(\textcolor{stringliteral}{"{}test\_tangens : was successful"{}})}
+\DoxyCodeLine{172 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 17
+\mbox{\Hypertarget{classtests__lib_1_1TestMathLibrary_aa9a2dd23797c27c58eb53a94caa949e2}\label{classtests__lib_1_1TestMathLibrary_aa9a2dd23797c27c58eb53a94caa949e2}} 
+\index{tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}!test\_tetracion@{test\_tetracion}}
+\index{test\_tetracion@{test\_tetracion}!tests\_lib.TestMathLibrary@{tests\_lib.TestMathLibrary}}
+\doxysubsubsection{\texorpdfstring{test\_tetracion()}{test\_tetracion()}}
+{\footnotesize\ttfamily def tests\+\_\+lib.\+Test\+Math\+Library.\+test\+\_\+tetracion (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line 94 of file tests\+\_\+lib.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{94     \textcolor{keyword}{def }test\_tetracion(self):}
+\DoxyCodeLine{95         self.assertEqual(\mbox{\hyperlink{namespacelib_a268cef9805dcdc4608ac05b9ebb652d6}{tetracion}}(2, 1), 2)}
+\DoxyCodeLine{96         self.assertEqual(\mbox{\hyperlink{namespacelib_a268cef9805dcdc4608ac05b9ebb652d6}{tetracion}}(2, 2), 4)  \textcolor{comment}{\# 2\string^2}}
+\DoxyCodeLine{97         self.assertEqual(\mbox{\hyperlink{namespacelib_a268cef9805dcdc4608ac05b9ebb652d6}{tetracion}}(2, 3), 16)  \textcolor{comment}{\# 2\string^(2\string^2)}}
+\DoxyCodeLine{98         self.assertEqual(\mbox{\hyperlink{namespacelib_a268cef9805dcdc4608ac05b9ebb652d6}{tetracion}}(3, 2), 27)  \textcolor{comment}{\# 3\string^3}}
+\DoxyCodeLine{99         self.assertEqual(\mbox{\hyperlink{namespacelib_a268cef9805dcdc4608ac05b9ebb652d6}{tetracion}}(1, 5), 1)}
+\DoxyCodeLine{100         print(\textcolor{stringliteral}{"{}test\_factorial : was successful"{}})}
+\DoxyCodeLine{101 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 18
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{tests__lib_8py}{tests\+\_\+lib.\+py}}\end{DoxyCompactItemize}

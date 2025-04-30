@@ -1,0 +1,498 @@
+\hypertarget{classbackend__test_1_1TestBackend}{}\doxysection{backend\+\_\+test.\+Test\+Backend Class Reference}
+\label{classbackend__test_1_1TestBackend}\index{backend\_test.TestBackend@{backend\_test.TestBackend}}
+
+
+Unit tests for the calculator backend module.  
+
+
+
+
+Inheritance diagram for backend\+\_\+test.\+Test\+Backend\+:
+% FIG 0
+
+
+Collaboration diagram for backend\+\_\+test.\+Test\+Backend\+:
+% FIG 1
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a01994dac64c5a97114b11784da83a43d}{test\+\_\+calculate\+\_\+stdin}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a86772a5049b7a07b85346526a8321232}{test\+\_\+parentheses}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_aa72379b1f6904746ab02585739d1ae28}{test\+\_\+addition}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a11ccf436a55b625ab0ff23371491ddf5}{test\+\_\+subtraction}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_acbec43b858e8417b5bbb99fc7392649f}{test\+\_\+multiplication}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_aff2f10148ecadcc5e726a85fe6ce3ea7}{test\+\_\+division}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_ac81dd64be89690b6a3587facda70f1d9}{test\+\_\+power}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a09fa3d5c73e4b3b7a0b3420c01275009}{test\+\_\+modulo}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a85f3a5a748797e422217616bc44a63dd}{test\+\_\+factorial}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_ac0e3dacde32d24dba916d4fce42e6375}{test\+\_\+square\+\_\+root}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_aeb110da7a8f68903968d73fa67b6cf92}{test\+\_\+nth\+\_\+root}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_acd37aaefcb370428a62f933b1559beaa}{test\+\_\+sin}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_ad396bd6e783207fee69c398a9ce020b1}{test\+\_\+cos}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_ad4c3906b2fe335ddf536972f90cb9731}{test\+\_\+tan}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a028cf9e477eaa83ab50fc4534f8a27bb}{test\+\_\+log}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a6075e58f34a77dc2a4cc16d0e1e67518}{test\+\_\+constants\+\_\+pi}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a0c2379dc9f2e8c9b9eb392079a93ac1e}{test\+\_\+constants\+\_\+e}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a8b6f58af63f15ef7aeb9ab3995827fc9}{test\+\_\+invalid\+\_\+character}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_afd5942598146c140afe82b100eb59dfe}{test\+\_\+binary\+\_\+mode}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_a24973ef8f3f544aef2be98a55cba71e9}{test\+\_\+octal\+\_\+mode}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_abc356c613a75c84aa230969606944689}{test\+\_\+chain\+\_\+addition}} (self, stdout)
+\item 
+def \mbox{\hyperlink{classbackend__test_1_1TestBackend_ac0c163d5f15ac142e91d0d0647c2fbc2}{test\+\_\+mixed\+\_\+operations}} (self, stdout)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Unit tests for the calculator backend module. 
+
+This class verifies correctness of different mathematical operations by simulating user input through stdin and capturing stdout output. 
+
+Definition at line 28 of file backend\+\_\+test.\+py.
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_aa72379b1f6904746ab02585739d1ae28}\label{classbackend__test_1_1TestBackend_aa72379b1f6904746ab02585739d1ae28}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_addition@{test\_addition}}
+\index{test\_addition@{test\_addition}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_addition()}{test\_addition()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+addition (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 48 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{48     \textcolor{keyword}{def }test\_addition(self, stdout):}
+\DoxyCodeLine{49         backend.main()}
+\DoxyCodeLine{50         output = stdout.getvalue().strip()}
+\DoxyCodeLine{51         self.assertEqual(output, \textcolor{stringliteral}{"{}3"{}})}
+\DoxyCodeLine{52 }
+\DoxyCodeLine{53 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_afd5942598146c140afe82b100eb59dfe}\label{classbackend__test_1_1TestBackend_afd5942598146c140afe82b100eb59dfe}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_binary\_mode@{test\_binary\_mode}}
+\index{test\_binary\_mode@{test\_binary\_mode}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_binary\_mode()}{test\_binary\_mode()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+binary\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 159 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{159     \textcolor{keyword}{def }test\_binary\_mode(self, stdout):}
+\DoxyCodeLine{160         \textcolor{comment}{\# simulate binary mode via env var or flag if supported}}
+\DoxyCodeLine{161         os.environ[\textcolor{stringliteral}{'CALC\_MODE'}] = \textcolor{stringliteral}{'Binary'}}
+\DoxyCodeLine{162         backend.main()}
+\DoxyCodeLine{163 }
+\DoxyCodeLine{164         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}11"{}})}
+\DoxyCodeLine{165         del os.environ[\textcolor{stringliteral}{'CALC\_MODE'}]}
+\DoxyCodeLine{166 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a01994dac64c5a97114b11784da83a43d}\label{classbackend__test_1_1TestBackend_a01994dac64c5a97114b11784da83a43d}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_calculate\_stdin@{test\_calculate\_stdin}}
+\index{test\_calculate\_stdin@{test\_calculate\_stdin}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_calculate\_stdin()}{test\_calculate\_stdin()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+calculate\+\_\+stdin (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 31 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{31     \textcolor{keyword}{def }test\_calculate\_stdin(self, stdout):}
+\DoxyCodeLine{32         backend.main()}
+\DoxyCodeLine{33 }
+\DoxyCodeLine{34         output = stdout.getvalue().strip()}
+\DoxyCodeLine{35 }
+\DoxyCodeLine{36         self.assertEqual(output, \textcolor{stringliteral}{"{}2.0"{}})}
+\DoxyCodeLine{37 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_abc356c613a75c84aa230969606944689}\label{classbackend__test_1_1TestBackend_abc356c613a75c84aa230969606944689}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_chain\_addition@{test\_chain\_addition}}
+\index{test\_chain\_addition@{test\_chain\_addition}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_chain\_addition()}{test\_chain\_addition()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+chain\+\_\+addition (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 177 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{177     \textcolor{keyword}{def }test\_chain\_addition(self, stdout):}
+\DoxyCodeLine{178         backend.main()}
+\DoxyCodeLine{179         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}10"{}})}
+\DoxyCodeLine{180 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a0c2379dc9f2e8c9b9eb392079a93ac1e}\label{classbackend__test_1_1TestBackend_a0c2379dc9f2e8c9b9eb392079a93ac1e}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_constants\_e@{test\_constants\_e}}
+\index{test\_constants\_e@{test\_constants\_e}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_constants\_e()}{test\_constants\_e()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+constants\+\_\+e (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 144 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{144     \textcolor{keyword}{def }test\_constants\_e(self, stdout):}
+\DoxyCodeLine{145         backend.main()}
+\DoxyCodeLine{146         self.assertAlmostEqual(float(stdout.getvalue().strip()), math.e + 4, places=7)}
+\DoxyCodeLine{147 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a6075e58f34a77dc2a4cc16d0e1e67518}\label{classbackend__test_1_1TestBackend_a6075e58f34a77dc2a4cc16d0e1e67518}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_constants\_pi@{test\_constants\_pi}}
+\index{test\_constants\_pi@{test\_constants\_pi}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_constants\_pi()}{test\_constants\_pi()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+constants\+\_\+pi (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 138 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{138     \textcolor{keyword}{def }test\_constants\_pi(self, stdout):}
+\DoxyCodeLine{139         backend.main()}
+\DoxyCodeLine{140         self.assertAlmostEqual(float(stdout.getvalue().strip()), math.pi + 5, places=7)}
+\DoxyCodeLine{141 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_ad396bd6e783207fee69c398a9ce020b1}\label{classbackend__test_1_1TestBackend_ad396bd6e783207fee69c398a9ce020b1}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_cos@{test\_cos}}
+\index{test\_cos@{test\_cos}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_cos()}{test\_cos()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+cos (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 118 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{118     \textcolor{keyword}{def }test\_cos(self, stdout):}
+\DoxyCodeLine{119         backend.main()}
+\DoxyCodeLine{120         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}1"{}})}
+\DoxyCodeLine{121 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_aff2f10148ecadcc5e726a85fe6ce3ea7}\label{classbackend__test_1_1TestBackend_aff2f10148ecadcc5e726a85fe6ce3ea7}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_division@{test\_division}}
+\index{test\_division@{test\_division}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_division()}{test\_division()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+division (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 71 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{71     \textcolor{keyword}{def }test\_division(self, stdout):}
+\DoxyCodeLine{72         backend.main()}
+\DoxyCodeLine{73         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}4.5"{}})}
+\DoxyCodeLine{74 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a85f3a5a748797e422217616bc44a63dd}\label{classbackend__test_1_1TestBackend_a85f3a5a748797e422217616bc44a63dd}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_factorial@{test\_factorial}}
+\index{test\_factorial@{test\_factorial}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_factorial()}{test\_factorial()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+factorial (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 90 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{90     \textcolor{keyword}{def }test\_factorial(self, stdout):}
+\DoxyCodeLine{91 }
+\DoxyCodeLine{92         backend.main()}
+\DoxyCodeLine{93         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}120"{}})}
+\DoxyCodeLine{94 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a8b6f58af63f15ef7aeb9ab3995827fc9}\label{classbackend__test_1_1TestBackend_a8b6f58af63f15ef7aeb9ab3995827fc9}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_invalid\_character@{test\_invalid\_character}}
+\index{test\_invalid\_character@{test\_invalid\_character}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_invalid\_character()}{test\_invalid\_character()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+invalid\+\_\+character (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 151 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{151     \textcolor{keyword}{def }test\_invalid\_character(self, stdout):}
+\DoxyCodeLine{152 }
+\DoxyCodeLine{153         \textcolor{keyword}{with} self.assertRaises(ValueError):}
+\DoxyCodeLine{154             backend.main()}
+\DoxyCodeLine{155 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a028cf9e477eaa83ab50fc4534f8a27bb}\label{classbackend__test_1_1TestBackend_a028cf9e477eaa83ab50fc4534f8a27bb}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_log@{test\_log}}
+\index{test\_log@{test\_log}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_log()}{test\_log()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+log (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 131 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{131     \textcolor{keyword}{def }test\_log(self, stdout):}
+\DoxyCodeLine{132 }
+\DoxyCodeLine{133         backend.main()}
+\DoxyCodeLine{134         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}3"{}})}
+\DoxyCodeLine{135 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_ac0c163d5f15ac142e91d0d0647c2fbc2}\label{classbackend__test_1_1TestBackend_ac0c163d5f15ac142e91d0d0647c2fbc2}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_mixed\_operations@{test\_mixed\_operations}}
+\index{test\_mixed\_operations@{test\_mixed\_operations}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_mixed\_operations()}{test\_mixed\_operations()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+mixed\+\_\+operations (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 184 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{184     \textcolor{keyword}{def }test\_mixed\_operations(self, stdout):}
+\DoxyCodeLine{185 }
+\DoxyCodeLine{186         backend.main()}
+\DoxyCodeLine{187         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}5"{}})}
+\DoxyCodeLine{188 }
+\DoxyCodeLine{189 }
+\DoxyCodeLine{190 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a09fa3d5c73e4b3b7a0b3420c01275009}\label{classbackend__test_1_1TestBackend_a09fa3d5c73e4b3b7a0b3420c01275009}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_modulo@{test\_modulo}}
+\index{test\_modulo@{test\_modulo}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_modulo()}{test\_modulo()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+modulo (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 84 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{84     \textcolor{keyword}{def }test\_modulo(self, stdout):}
+\DoxyCodeLine{85         backend.main()}
+\DoxyCodeLine{86         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}1"{}})}
+\DoxyCodeLine{87 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_acbec43b858e8417b5bbb99fc7392649f}\label{classbackend__test_1_1TestBackend_acbec43b858e8417b5bbb99fc7392649f}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_multiplication@{test\_multiplication}}
+\index{test\_multiplication@{test\_multiplication}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_multiplication()}{test\_multiplication()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+multiplication (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 64 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{64     \textcolor{keyword}{def }test\_multiplication(self, stdout):}
+\DoxyCodeLine{65         backend.main()}
+\DoxyCodeLine{66 }
+\DoxyCodeLine{67         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}6"{}})}
+\DoxyCodeLine{68 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_aeb110da7a8f68903968d73fa67b6cf92}\label{classbackend__test_1_1TestBackend_aeb110da7a8f68903968d73fa67b6cf92}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_nth\_root@{test\_nth\_root}}
+\index{test\_nth\_root@{test\_nth\_root}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_nth\_root()}{test\_nth\_root()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+nth\+\_\+root (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 106 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{106     \textcolor{keyword}{def }test\_nth\_root(self, stdout):}
+\DoxyCodeLine{107         backend.main()}
+\DoxyCodeLine{108         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}3"{}})}
+\DoxyCodeLine{109 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a24973ef8f3f544aef2be98a55cba71e9}\label{classbackend__test_1_1TestBackend_a24973ef8f3f544aef2be98a55cba71e9}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_octal\_mode@{test\_octal\_mode}}
+\index{test\_octal\_mode@{test\_octal\_mode}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_octal\_mode()}{test\_octal\_mode()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+octal\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 169 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{169     \textcolor{keyword}{def }test\_octal\_mode(self, stdout):}
+\DoxyCodeLine{170         os.environ[\textcolor{stringliteral}{'CALC\_MODE'}] = \textcolor{stringliteral}{'Octal'}}
+\DoxyCodeLine{171         backend.main()}
+\DoxyCodeLine{172         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}10"{}})}
+\DoxyCodeLine{173         del os.environ[\textcolor{stringliteral}{'CALC\_MODE'}]}
+\DoxyCodeLine{174 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a86772a5049b7a07b85346526a8321232}\label{classbackend__test_1_1TestBackend_a86772a5049b7a07b85346526a8321232}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_parentheses@{test\_parentheses}}
+\index{test\_parentheses@{test\_parentheses}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_parentheses()}{test\_parentheses()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+parentheses (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 40 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{40     \textcolor{keyword}{def }test\_parentheses(self, stdout):}
+\DoxyCodeLine{41         backend.main()}
+\DoxyCodeLine{42         output = stdout.getvalue().strip()}
+\DoxyCodeLine{43 }
+\DoxyCodeLine{44         self.assertEqual(output, \textcolor{stringliteral}{"{}9"{}})}
+\DoxyCodeLine{45 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_ac81dd64be89690b6a3587facda70f1d9}\label{classbackend__test_1_1TestBackend_ac81dd64be89690b6a3587facda70f1d9}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_power@{test\_power}}
+\index{test\_power@{test\_power}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_power()}{test\_power()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+power (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 77 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{77     \textcolor{keyword}{def }test\_power(self, stdout):}
+\DoxyCodeLine{78 }
+\DoxyCodeLine{79         backend.main()}
+\DoxyCodeLine{80         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}8"{}})}
+\DoxyCodeLine{81 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_acd37aaefcb370428a62f933b1559beaa}\label{classbackend__test_1_1TestBackend_acd37aaefcb370428a62f933b1559beaa}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_sin@{test\_sin}}
+\index{test\_sin@{test\_sin}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_sin()}{test\_sin()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+sin (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 112 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{112     \textcolor{keyword}{def }test\_sin(self, stdout):}
+\DoxyCodeLine{113         backend.main()}
+\DoxyCodeLine{114         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}0.5"{}})}
+\DoxyCodeLine{115 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_ac0e3dacde32d24dba916d4fce42e6375}\label{classbackend__test_1_1TestBackend_ac0e3dacde32d24dba916d4fce42e6375}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_square\_root@{test\_square\_root}}
+\index{test\_square\_root@{test\_square\_root}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_square\_root()}{test\_square\_root()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+square\+\_\+root (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 97 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{97     \textcolor{keyword}{def }test\_square\_root(self, stdout):}
+\DoxyCodeLine{98         backend.main()}
+\DoxyCodeLine{99 }
+\DoxyCodeLine{100         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}3"{}})}
+\DoxyCodeLine{101 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_a11ccf436a55b625ab0ff23371491ddf5}\label{classbackend__test_1_1TestBackend_a11ccf436a55b625ab0ff23371491ddf5}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_subtraction@{test\_subtraction}}
+\index{test\_subtraction@{test\_subtraction}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_subtraction()}{test\_subtraction()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+subtraction (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 57 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{57     \textcolor{keyword}{def }test\_subtraction(self, stdout):}
+\DoxyCodeLine{58         backend.main()}
+\DoxyCodeLine{59         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}2"{}})}
+\DoxyCodeLine{60 }
+\DoxyCodeLine{61 }
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classbackend__test_1_1TestBackend_ad4c3906b2fe335ddf536972f90cb9731}\label{classbackend__test_1_1TestBackend_ad4c3906b2fe335ddf536972f90cb9731}} 
+\index{backend\_test.TestBackend@{backend\_test.TestBackend}!test\_tan@{test\_tan}}
+\index{test\_tan@{test\_tan}!backend\_test.TestBackend@{backend\_test.TestBackend}}
+\doxysubsubsection{\texorpdfstring{test\_tan()}{test\_tan()}}
+{\footnotesize\ttfamily def backend\+\_\+test.\+Test\+Backend.\+test\+\_\+tan (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{stdout }\end{DoxyParamCaption})}
+
+
+
+Definition at line 124 of file backend\+\_\+test.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{124     \textcolor{keyword}{def }test\_tan(self, stdout):}
+\DoxyCodeLine{125         backend.main()}
+\DoxyCodeLine{126         self.assertEqual(stdout.getvalue().strip(), \textcolor{stringliteral}{"{}1"{}})}
+\DoxyCodeLine{127 }
+
+\end{DoxyCode}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{backend__test_8py}{backend\+\_\+test.\+py}}\end{DoxyCompactItemize}

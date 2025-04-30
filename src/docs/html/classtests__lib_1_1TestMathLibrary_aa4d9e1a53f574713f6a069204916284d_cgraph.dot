@@ -1,0 +1,12 @@
+digraph "tests_lib.TestMathLibrary.test_ln"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="LR";
+  Node1 [label="tests_lib.TestMathLibrary.test_ln",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Tests the ln function."];
+  Node1 -> Node2 [color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node2 [label="lib.ln",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#aa4fd56e03e7affef48c629f9335e9381",tooltip="Computes the natural logarithm (ln) of a positive number using Newton-Raphson."];
+  Node2 -> Node3 [color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node3 [label="lib.e_fun",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#a632fafc9ad34bbdf66bb713daf5c22b3",tooltip="Computes the exponential function e using a Taylor series expansion."];
+}

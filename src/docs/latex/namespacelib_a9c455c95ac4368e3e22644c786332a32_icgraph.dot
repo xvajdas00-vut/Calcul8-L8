@@ -1,0 +1,18 @@
+digraph "lib.exponentiation"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="lib.exponentiation",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Computes the power of a number."];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="backend.CalculatorBackend.evaluate",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classbackend_1_1CalculatorBackend.html#a7c0372eae2100f277c50a03f80dccd81",tooltip="Evaluate RPN tokens to a numeric result."];
+  Node2 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="backend.CalculatorBackend.parse\l_and_evaluate",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classbackend_1_1CalculatorBackend.html#afecd54a27d3b9be48454a37d40bbc5d1",tooltip="Parse expression and return evaluated result in current base."];
+  Node1 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="tests_lib.TestMathLibrary.test\l_exponentiation",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classtests__lib_1_1TestMathLibrary.html#af59e8e80d1ab61baa461d9c79f22e410",tooltip=" "];
+  Node1 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="lib.tetracion",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#a268cef9805dcdc4608ac05b9ebb652d6",tooltip="Computes the tetration of a number."];
+  Node5 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="tests_lib.TestMathLibrary.test\l_tetracion",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classtests__lib_1_1TestMathLibrary.html#aa9a2dd23797c27c58eb53a94caa949e2",tooltip=" "];
+}

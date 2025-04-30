@@ -1,0 +1,10 @@
+digraph "lib.sinus"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="LR";
+  Node1 [label="lib.sinus",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Computes the sine of an angle using the Taylor series approximation."];
+  Node1 -> Node2 [color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node2 [label="lib.factorial",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#a5fc2803104eecd0fec14d7df40ddc232",tooltip="Computes the factorial of a number."];
+}

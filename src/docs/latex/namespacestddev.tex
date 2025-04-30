@@ -1,0 +1,159 @@
+\hypertarget{namespacestddev}{}\doxysection{stddev Namespace Reference}
+\label{namespacestddev}\index{stddev@{stddev}}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+def \mbox{\hyperlink{namespacestddev_a4c795fd9f4e3053e10ebe12b107bbd16}{read\+\_\+input\+\_\+numbers}} ()
+\item 
+def \mbox{\hyperlink{namespacestddev_a20e3e36c791daac53e02197dba5ade34}{calculate\+\_\+mean}} (numbers)
+\item 
+def \mbox{\hyperlink{namespacestddev_a3d739164d4be9b0a699b0fe11461ebfc}{calculate\+\_\+variance}} (numbers, mean)
+\item 
+def \mbox{\hyperlink{namespacestddev_a0c8968aad362b2de57a300cbf7238364}{calculate\+\_\+stddev}} (variance)
+\item 
+def \mbox{\hyperlink{namespacestddev_abfda7631791f8ec10b3f59cc52e4144e}{main}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{namespacestddev_a20e3e36c791daac53e02197dba5ade34}\label{namespacestddev_a20e3e36c791daac53e02197dba5ade34}} 
+\index{stddev@{stddev}!calculate\_mean@{calculate\_mean}}
+\index{calculate\_mean@{calculate\_mean}!stddev@{stddev}}
+\doxysubsubsection{\texorpdfstring{calculate\_mean()}{calculate\_mean()}}
+{\footnotesize\ttfamily def stddev.\+calculate\+\_\+mean (\begin{DoxyParamCaption}\item[{}]{numbers }\end{DoxyParamCaption})}
+
+
+
+Definition at line 22 of file stddev.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{22 \textcolor{keyword}{def }\mbox{\hyperlink{namespacestddev_a20e3e36c791daac53e02197dba5ade34}{calculate\_mean}}(numbers):}
+\DoxyCodeLine{23     N = len(numbers)}
+\DoxyCodeLine{24     sum\_x = 0.0}
+\DoxyCodeLine{25     \textcolor{keywordflow}{for} x \textcolor{keywordflow}{in} numbers:}
+\DoxyCodeLine{26         sum\_x = \mbox{\hyperlink{namespacelib_a9daf75d255b57d69141f300b805b5554}{add}}(sum\_x, x)}
+\DoxyCodeLine{27     \textcolor{keywordflow}{return} \mbox{\hyperlink{namespacelib_a6ea9537d61ea096d80847c31bc8d7a26}{divide}}(sum\_x, float(N))}
+\DoxyCodeLine{28 }
+\DoxyCodeLine{29 \textcolor{comment}{\# @brief Calculates the sample variance of a list of numbers.}}
+\DoxyCodeLine{30 \textcolor{comment}{\#}}
+\DoxyCodeLine{31 \textcolor{comment}{\# @param numbers List of floating-\/point numbers.}}
+\DoxyCodeLine{32 \textcolor{comment}{\# @param mean Mean value of the numbers.}}
+\DoxyCodeLine{33 \textcolor{comment}{\# @return Sample variance.}}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 0
+Here is the caller graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{namespacestddev_a0c8968aad362b2de57a300cbf7238364}\label{namespacestddev_a0c8968aad362b2de57a300cbf7238364}} 
+\index{stddev@{stddev}!calculate\_stddev@{calculate\_stddev}}
+\index{calculate\_stddev@{calculate\_stddev}!stddev@{stddev}}
+\doxysubsubsection{\texorpdfstring{calculate\_stddev()}{calculate\_stddev()}}
+{\footnotesize\ttfamily def stddev.\+calculate\+\_\+stddev (\begin{DoxyParamCaption}\item[{}]{variance }\end{DoxyParamCaption})}
+
+
+
+Definition at line 46 of file stddev.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{46 \textcolor{keyword}{def }\mbox{\hyperlink{namespacestddev_a0c8968aad362b2de57a300cbf7238364}{calculate\_stddev}}(variance):}
+\DoxyCodeLine{47     \textcolor{keywordflow}{return} \mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{nth\_root}}(variance, 2.0)}
+\DoxyCodeLine{48 }
+\DoxyCodeLine{49 \textcolor{comment}{\# @brief Main function to calculate and print the standard deviation of input numbers.}}
+\DoxyCodeLine{50 \textcolor{comment}{\#}}
+\DoxyCodeLine{51 \textcolor{comment}{\# Reads numbers from standard input, calculates their standard deviation,}}
+\DoxyCodeLine{52 \textcolor{comment}{\# and prints the result with 4 decimal places.}}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 2
+Here is the caller graph for this function\+:
+% FIG 3
+\mbox{\Hypertarget{namespacestddev_a3d739164d4be9b0a699b0fe11461ebfc}\label{namespacestddev_a3d739164d4be9b0a699b0fe11461ebfc}} 
+\index{stddev@{stddev}!calculate\_variance@{calculate\_variance}}
+\index{calculate\_variance@{calculate\_variance}!stddev@{stddev}}
+\doxysubsubsection{\texorpdfstring{calculate\_variance()}{calculate\_variance()}}
+{\footnotesize\ttfamily def stddev.\+calculate\+\_\+variance (\begin{DoxyParamCaption}\item[{}]{numbers,  }\item[{}]{mean }\end{DoxyParamCaption})}
+
+
+
+Definition at line 34 of file stddev.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{34 \textcolor{keyword}{def }\mbox{\hyperlink{namespacestddev_a3d739164d4be9b0a699b0fe11461ebfc}{calculate\_variance}}(numbers, mean):}
+\DoxyCodeLine{35     N = len(numbers)}
+\DoxyCodeLine{36     sum\_squares = 0.0}
+\DoxyCodeLine{37     \textcolor{keywordflow}{for} x \textcolor{keywordflow}{in} numbers:}
+\DoxyCodeLine{38         sum\_squares = \mbox{\hyperlink{namespacelib_a9daf75d255b57d69141f300b805b5554}{add}}(sum\_squares, \mbox{\hyperlink{namespacelib_a5baf1547e597258cdff93e34bf58a30f}{multiply}}(x, x))}
+\DoxyCodeLine{39     mean\_square\_term = \mbox{\hyperlink{namespacelib_a5baf1547e597258cdff93e34bf58a30f}{multiply}}(float(N), \mbox{\hyperlink{namespacelib_a5baf1547e597258cdff93e34bf58a30f}{multiply}}(mean, mean))}
+\DoxyCodeLine{40     \textcolor{keywordflow}{return} \mbox{\hyperlink{namespacelib_a6ea9537d61ea096d80847c31bc8d7a26}{divide}}(\mbox{\hyperlink{namespacelib_a649417897ab52b883b3020cc99da6190}{subtract}}(sum\_squares, mean\_square\_term), float(N -\/ 1))}
+\DoxyCodeLine{41 }
+\DoxyCodeLine{42 \textcolor{comment}{\# @brief Calculates the standard deviation from variance.}}
+\DoxyCodeLine{43 \textcolor{comment}{\#}}
+\DoxyCodeLine{44 \textcolor{comment}{\# @param variance Sample variance of the numbers.}}
+\DoxyCodeLine{45 \textcolor{comment}{\# @return Standard deviation.}}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 4
+Here is the caller graph for this function\+:
+% FIG 5
+\mbox{\Hypertarget{namespacestddev_abfda7631791f8ec10b3f59cc52e4144e}\label{namespacestddev_abfda7631791f8ec10b3f59cc52e4144e}} 
+\index{stddev@{stddev}!main@{main}}
+\index{main@{main}!stddev@{stddev}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily def stddev.\+main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 53 of file stddev.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{53 \textcolor{keyword}{def }\mbox{\hyperlink{namespacestddev_abfda7631791f8ec10b3f59cc52e4144e}{main}}():}
+\DoxyCodeLine{54     numbers = \mbox{\hyperlink{namespacestddev_a4c795fd9f4e3053e10ebe12b107bbd16}{read\_input\_numbers}}()}
+\DoxyCodeLine{55     }
+\DoxyCodeLine{56     \textcolor{keywordflow}{if} len(numbers) < 2:}
+\DoxyCodeLine{57         print(\textcolor{stringliteral}{"{}Need at least 2 numbers to calculate standard deviation"{}})}
+\DoxyCodeLine{58         \textcolor{keywordflow}{return}}
+\DoxyCodeLine{59     }
+\DoxyCodeLine{60     mean = \mbox{\hyperlink{namespacestddev_a20e3e36c791daac53e02197dba5ade34}{calculate\_mean}}(numbers)}
+\DoxyCodeLine{61     variance = \mbox{\hyperlink{namespacestddev_a3d739164d4be9b0a699b0fe11461ebfc}{calculate\_variance}}(numbers, mean)}
+\DoxyCodeLine{62     stddev = \mbox{\hyperlink{namespacestddev_a0c8968aad362b2de57a300cbf7238364}{calculate\_stddev}}(variance)}
+\DoxyCodeLine{63     }
+\DoxyCodeLine{64     print(f\textcolor{stringliteral}{"{}\{stddev:.4f\}"{}})}
+\DoxyCodeLine{65 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 6
+\mbox{\Hypertarget{namespacestddev_a4c795fd9f4e3053e10ebe12b107bbd16}\label{namespacestddev_a4c795fd9f4e3053e10ebe12b107bbd16}} 
+\index{stddev@{stddev}!read\_input\_numbers@{read\_input\_numbers}}
+\index{read\_input\_numbers@{read\_input\_numbers}!stddev@{stddev}}
+\doxysubsubsection{\texorpdfstring{read\_input\_numbers()}{read\_input\_numbers()}}
+{\footnotesize\ttfamily def stddev.\+read\+\_\+input\+\_\+numbers (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line 11 of file stddev.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{11 \textcolor{keyword}{def }\mbox{\hyperlink{namespacestddev_a4c795fd9f4e3053e10ebe12b107bbd16}{read\_input\_numbers}}():}
+\DoxyCodeLine{12     numbers = []}
+\DoxyCodeLine{13     \textcolor{keywordflow}{for} line \textcolor{keywordflow}{in} sys.stdin:}
+\DoxyCodeLine{14         \textcolor{keywordflow}{for} num \textcolor{keywordflow}{in} line.split():}
+\DoxyCodeLine{15             numbers.append(float(num))}
+\DoxyCodeLine{16     \textcolor{keywordflow}{return} numbers}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \textcolor{comment}{\# @brief Calculates the mean of a list of numbers.}}
+\DoxyCodeLine{19 \textcolor{comment}{\#}}
+\DoxyCodeLine{20 \textcolor{comment}{\# @param numbers List of floating-\/point numbers.}}
+\DoxyCodeLine{21 \textcolor{comment}{\# @return Mean value of the numbers.}}
+
+\end{DoxyCode}
+Here is the caller graph for this function\+:
+% FIG 7

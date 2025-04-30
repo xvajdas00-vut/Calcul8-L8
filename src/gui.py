@@ -12,7 +12,7 @@ from PyQt5.QtWidgets import (
     QPushButton, QLineEdit, QComboBox, QHBoxLayout, QSizePolicy
 )
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QColor, QPalette, QFont,QFontMetrics
+from PyQt5.QtGui import QColor, QPalette, QFont,QFontMetrics,  QIcon
 import backend
 
 ##
@@ -21,6 +21,7 @@ import backend
 # This class implements the graphical interface using PyQt5, including input/output
 # fields, buttons for operations, and a mode selector for different number systems.
 #
+## Tento komentár je pre Doxygen
 class Calculator(QWidget):
     BASE_WIDTH = 300
     BASE_FONT_SIZE = 12
@@ -30,10 +31,12 @@ class Calculator(QWidget):
     # Sets up the window, backend, and UI components.
     def __init__(self):
         super().__init__()
+
         self.backend = backend.CalculatorBackend()
         self.last_result = ''  # Store last result for ANS handling
         self.signal_calculated = False  # Store if result is output
         self.setWindowTitle("Calcul8-L8")
+        self.setWindowIcon(QIcon("Calcul8.png"))
         self.resize(300, 460)
         self.init_ui()
 
@@ -401,5 +404,6 @@ class Calculator(QWidget):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     win = Calculator()
+    
     win.show()
     sys.exit(app.exec_())

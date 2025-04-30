@@ -1,0 +1,18 @@
+digraph "lib.ln"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="lib.ln",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Computes the natural logarithm (ln) of a positive number using Newton-Raphson."];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="lib.log",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#a05629588138af72d17288d550f98a07b",tooltip="Computes the logarithm of a number with a given base using natural logs."];
+  Node2 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="backend.CalculatorBackend.evaluate",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classbackend_1_1CalculatorBackend.html#a7c0372eae2100f277c50a03f80dccd81",tooltip="Evaluate RPN tokens to a numeric result."];
+  Node3 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="backend.CalculatorBackend.parse\l_and_evaluate",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classbackend_1_1CalculatorBackend.html#afecd54a27d3b9be48454a37d40bbc5d1",tooltip="Parse expression and return evaluated result in current base."];
+  Node2 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="tests_lib.TestMathLibrary.test_log",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classtests__lib_1_1TestMathLibrary.html#a1a4e1038f314dec528a30942ee71dd86",tooltip="Tests the log function for arbitrary base."];
+  Node1 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="tests_lib.TestMathLibrary.test_ln",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classtests__lib_1_1TestMathLibrary.html#aa4d9e1a53f574713f6a069204916284d",tooltip="Tests the ln function."];
+}

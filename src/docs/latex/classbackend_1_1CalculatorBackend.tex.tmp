@@ -1,0 +1,474 @@
+\hypertarget{classbackend_1_1CalculatorBackend}{}\doxysection{backend.\+Calculator\+Backend Class Reference}
+\label{classbackend_1_1CalculatorBackend}\index{backend.CalculatorBackend@{backend.CalculatorBackend}}
+
+
+Backend calculator handling parsing and evaluation.  
+
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+def \mbox{\hyperlink{classbackend_1_1CalculatorBackend_ab9eebd9a4685071f3468cc74b685cf61}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\begin{DoxyCompactList}\small\item\em Initialize backend with default Decimal mode. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classbackend_1_1CalculatorBackend_ad2e98fd677e8b5ce0ec2d29298aad8bb}{set\+\_\+mode}} (self, \mbox{\hyperlink{classbackend_1_1CalculatorBackend_a68050b8928a7063e1b4bfbcf52c6d7f1}{mode}})
+\begin{DoxyCompactList}\small\item\em Set calculation mode to Decimal, Binary, or Octal. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classbackend_1_1CalculatorBackend_afa1d5330ea2a52a95c975de73558f336}{convert\+\_\+from\+\_\+base}} (self, value)
+\begin{DoxyCompactList}\small\item\em Convert a string from the current base to an integer. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classbackend_1_1CalculatorBackend_a9c928291aa6cfe63b695dbdf51a84eec}{convert\+\_\+to\+\_\+base}} (self, value)
+\begin{DoxyCompactList}\small\item\em Convert an integer to a string in the current base. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classbackend_1_1CalculatorBackend_ad61be1ac505a7b00e9a1e14d40af13e4}{parse}} (self, expr)
+\begin{DoxyCompactList}\small\item\em Parse expression into Reverse Polish Notation (RPN) tokens. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classbackend_1_1CalculatorBackend_a7c0372eae2100f277c50a03f80dccd81}{evaluate}} (self, output)
+\begin{DoxyCompactList}\small\item\em Evaluate RPN tokens to a numeric result. \end{DoxyCompactList}\item 
+def \mbox{\hyperlink{classbackend_1_1CalculatorBackend_afecd54a27d3b9be48454a37d40bbc5d1}{parse\+\_\+and\+\_\+evaluate}} (self, expr)
+\begin{DoxyCompactList}\small\item\em Parse expression and return evaluated result in current base. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classbackend_1_1CalculatorBackend_a68050b8928a7063e1b4bfbcf52c6d7f1}{mode}}
+\item 
+\mbox{\hyperlink{classbackend_1_1CalculatorBackend_a9d0b78eed5a545c0b3518f4f1a63b195}{base}}
+\item 
+\mbox{\hyperlink{classbackend_1_1CalculatorBackend_a3ad526915cdeb97df652dca80d7a4846}{allowed\+\_\+chars}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Backend calculator handling parsing and evaluation. 
+
+Definition at line 13 of file backend.\+py.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_ab9eebd9a4685071f3468cc74b685cf61}\label{classbackend_1_1CalculatorBackend_ab9eebd9a4685071f3468cc74b685cf61}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily def backend.\+Calculator\+Backend.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Initialize backend with default Decimal mode. 
+
+
+
+Definition at line 17 of file backend.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{17     \textcolor{keyword}{def }\_\_init\_\_(self):}
+\DoxyCodeLine{18         self.set\_mode(\textcolor{stringliteral}{'Decimal'})}
+\DoxyCodeLine{19 }
+\DoxyCodeLine{20 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 0
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_afa1d5330ea2a52a95c975de73558f336}\label{classbackend_1_1CalculatorBackend_afa1d5330ea2a52a95c975de73558f336}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!convert\_from\_base@{convert\_from\_base}}
+\index{convert\_from\_base@{convert\_from\_base}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{convert\_from\_base()}{convert\_from\_base()}}
+{\footnotesize\ttfamily def backend.\+Calculator\+Backend.\+convert\+\_\+from\+\_\+base (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{value }\end{DoxyParamCaption})}
+
+
+
+Convert a string from the current base to an integer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & String representation in current base. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Integer value. 
+\end{DoxyReturn}
+
+
+Definition at line 43 of file backend.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{43     \textcolor{keyword}{def }convert\_from\_base(self, value):}
+\DoxyCodeLine{44         \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{45             \textcolor{keywordflow}{return} int(value, self.base)}
+\DoxyCodeLine{46         \textcolor{keywordflow}{except} ValueError:}
+\DoxyCodeLine{47             \textcolor{keywordflow}{raise} ValueError(f\textcolor{stringliteral}{"{}Invalid number '\{value\}' for base \{self.base\}"{}})}
+\DoxyCodeLine{48 }
+\DoxyCodeLine{49 }
+
+\end{DoxyCode}
+Here is the caller graph for this function\+:
+% FIG 1
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_a9c928291aa6cfe63b695dbdf51a84eec}\label{classbackend_1_1CalculatorBackend_a9c928291aa6cfe63b695dbdf51a84eec}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!convert\_to\_base@{convert\_to\_base}}
+\index{convert\_to\_base@{convert\_to\_base}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{convert\_to\_base()}{convert\_to\_base()}}
+{\footnotesize\ttfamily def backend.\+Calculator\+Backend.\+convert\+\_\+to\+\_\+base (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{value }\end{DoxyParamCaption})}
+
+
+
+Convert an integer to a string in the current base. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & Integer to convert. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+String representation in current base. 
+\end{DoxyReturn}
+
+
+Definition at line 55 of file backend.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{55     \textcolor{keyword}{def }convert\_to\_base(self, value):}
+\DoxyCodeLine{56         \textcolor{comment}{\# Integer case}}
+\DoxyCodeLine{57         \textcolor{keywordflow}{if} self.base == 2:}
+\DoxyCodeLine{58             \textcolor{keywordflow}{return} f\textcolor{stringliteral}{"{}\{value:b\}"{}}  \textcolor{comment}{\# Binary reprezantation}}
+\DoxyCodeLine{59         \textcolor{keywordflow}{elif} self.base == 8:}
+\DoxyCodeLine{60             \textcolor{keywordflow}{return} f\textcolor{stringliteral}{"{}\{value:o\}"{}}  \textcolor{comment}{\# Octal reprezentation}}
+\DoxyCodeLine{61         \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{62             \textcolor{comment}{\# Fallback for other numeric types}}
+\DoxyCodeLine{63             \textcolor{keywordflow}{return} str(value)}
+\DoxyCodeLine{64 }
+
+\end{DoxyCode}
+Here is the caller graph for this function\+:
+% FIG 2
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_a7c0372eae2100f277c50a03f80dccd81}\label{classbackend_1_1CalculatorBackend_a7c0372eae2100f277c50a03f80dccd81}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!evaluate@{evaluate}}
+\index{evaluate@{evaluate}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{evaluate()}{evaluate()}}
+{\footnotesize\ttfamily def backend.\+Calculator\+Backend.\+evaluate (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{output }\end{DoxyParamCaption})}
+
+
+
+Evaluate RPN tokens to a numeric result. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em output} & List of RPN tokens. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Numerical result (float or int). 
+\end{DoxyReturn}
+
+
+Definition at line 168 of file backend.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{168     \textcolor{keyword}{def }evaluate(self, output):}
+\DoxyCodeLine{169         stack = []}
+\DoxyCodeLine{170         \textcolor{keywordflow}{for} t \textcolor{keywordflow}{in} output:}
+\DoxyCodeLine{171             \textcolor{keywordflow}{if} isinstance(t, float):}
+\DoxyCodeLine{172                 stack.append(t)}
+\DoxyCodeLine{173             \textcolor{keywordflow}{elif} isinstance(t, tuple) \textcolor{keywordflow}{and} t[0] == \textcolor{stringliteral}{'√'}:}
+\DoxyCodeLine{174                 \textcolor{keywordflow}{if} \textcolor{keywordflow}{not} stack:}
+\DoxyCodeLine{175                     \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}Missing value for root"{}})}
+\DoxyCodeLine{176                 a = stack.pop()}
+\DoxyCodeLine{177                 n = t[1]}
+\DoxyCodeLine{178                 stack.append(\mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{lib.nth\_root}}(a,n))}
+\DoxyCodeLine{179             \textcolor{keywordflow}{elif} t \textcolor{keywordflow}{in} \{\textcolor{stringliteral}{'+'}, \textcolor{stringliteral}{'-\/'}, \textcolor{stringliteral}{'*'}, \textcolor{stringliteral}{'/'}, \textcolor{stringliteral}{'\%'}, \textcolor{stringliteral}{'\string^'},\textcolor{stringliteral}{'log'}\}:}
+\DoxyCodeLine{180                 \textcolor{keywordflow}{if} len(stack) < 2:}
+\DoxyCodeLine{181                     \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}Insufficient operands for binary operator"{}})}
+\DoxyCodeLine{182                 b, a = stack.pop(), stack.pop()}
+\DoxyCodeLine{183                 \textcolor{keywordflow}{if} t == \textcolor{stringliteral}{'+'}:}
+\DoxyCodeLine{184                     res = \mbox{\hyperlink{namespacelib_a9daf75d255b57d69141f300b805b5554}{lib.add}}(a, b)}
+\DoxyCodeLine{185                 \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'-\/'}:}
+\DoxyCodeLine{186                     res = \mbox{\hyperlink{namespacelib_a649417897ab52b883b3020cc99da6190}{lib.subtract}}(a, b)}
+\DoxyCodeLine{187                 \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'*'}:}
+\DoxyCodeLine{188                     res = \mbox{\hyperlink{namespacelib_a5baf1547e597258cdff93e34bf58a30f}{lib.multiply}}(a, b)}
+\DoxyCodeLine{189                 \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'/'}:}
+\DoxyCodeLine{190                     res = \mbox{\hyperlink{namespacelib_a6ea9537d61ea096d80847c31bc8d7a26}{lib.divide}}(a, b)}
+\DoxyCodeLine{191                 \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'\%'}:}
+\DoxyCodeLine{192                     res = \mbox{\hyperlink{namespacelib_aceb4cb8953998b20b53aeb3bee2967d2}{lib.modulo}}(a, b)}
+\DoxyCodeLine{193                 \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'\string^'}:}
+\DoxyCodeLine{194                     res = \mbox{\hyperlink{namespacelib_a9c455c95ac4368e3e22644c786332a32}{lib.exponentiation}}(a, b)}
+\DoxyCodeLine{195                 \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'log'}:}
+\DoxyCodeLine{196                     res = \mbox{\hyperlink{namespacelib_a05629588138af72d17288d550f98a07b}{lib.log}}(a, b)}
+\DoxyCodeLine{197                 stack.append(res)}
+\DoxyCodeLine{198             \textcolor{keywordflow}{elif} isinstance(t, tuple) \textcolor{keywordflow}{and} t[0] == \textcolor{stringliteral}{'√'}:}
+\DoxyCodeLine{199                 \textcolor{keywordflow}{if} \textcolor{keywordflow}{not} stack:}
+\DoxyCodeLine{200                     \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}No operand for nth root"{}})}
+\DoxyCodeLine{201                 a = stack.pop()}
+\DoxyCodeLine{202                 n = t[1]}
+\DoxyCodeLine{203                 stack.append(\mbox{\hyperlink{namespacelib_afe3b8522e990912c5296d32a43dea977}{lib.nth\_root}}(a, n))}
+\DoxyCodeLine{204             \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'sin'}:}
+\DoxyCodeLine{205                 \textcolor{keywordflow}{if} \textcolor{keywordflow}{not} stack:}
+\DoxyCodeLine{206                     \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}No operand for sin"{}})}
+\DoxyCodeLine{207                 x = stack.pop()}
+\DoxyCodeLine{208                 stack.append(\mbox{\hyperlink{namespacelib_a76d029ab78c768ce68ed824fcd4dcb22}{lib.sinus}}(math.radians(x)))}
+\DoxyCodeLine{209             \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'cos'}:}
+\DoxyCodeLine{210                 \textcolor{keywordflow}{if} \textcolor{keywordflow}{not} stack:}
+\DoxyCodeLine{211                     \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}No operand for cos"{}})}
+\DoxyCodeLine{212                 x = stack.pop()}
+\DoxyCodeLine{213                 stack.append(\mbox{\hyperlink{namespacelib_a546d685f689697e63a560b5f0e9b2692}{lib.cosinus}}(math.radians(x)))}
+\DoxyCodeLine{214             \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'tan'}:}
+\DoxyCodeLine{215                 \textcolor{keywordflow}{if} \textcolor{keywordflow}{not} stack:}
+\DoxyCodeLine{216                     \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}No operand for tan"{}})}
+\DoxyCodeLine{217                 x = stack.pop()}
+\DoxyCodeLine{218                 stack.append(\mbox{\hyperlink{namespacelib_aab8b883f4b3a99e8f5ffe824fd388ea8}{lib.tangens}}(math.radians(x)))}
+\DoxyCodeLine{219             \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'!'}:}
+\DoxyCodeLine{220                 \textcolor{keywordflow}{if} \textcolor{keywordflow}{not} stack:}
+\DoxyCodeLine{221                     \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}No operand for factorial"{}})}
+\DoxyCodeLine{222                 x = stack.pop()}
+\DoxyCodeLine{223                 stack.append(\mbox{\hyperlink{namespacelib_a5fc2803104eecd0fec14d7df40ddc232}{lib.factorial}}(x))}
+\DoxyCodeLine{224 }
+\DoxyCodeLine{225         \textcolor{keywordflow}{if} \textcolor{keywordflow}{not} stack:}
+\DoxyCodeLine{226             \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}Empty expression"{}})}
+\DoxyCodeLine{227         \textcolor{keywordflow}{if} len(stack) > 1:}
+\DoxyCodeLine{228             \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}Incomplete evaluation: too many operands"{}})}
+\DoxyCodeLine{229         }
+\DoxyCodeLine{230         \textcolor{keywordflow}{return} stack[0]}
+\DoxyCodeLine{231 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 3
+Here is the caller graph for this function\+:
+% FIG 4
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_ad61be1ac505a7b00e9a1e14d40af13e4}\label{classbackend_1_1CalculatorBackend_ad61be1ac505a7b00e9a1e14d40af13e4}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!parse@{parse}}
+\index{parse@{parse}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{parse()}{parse()}}
+{\footnotesize\ttfamily def backend.\+Calculator\+Backend.\+parse (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{expr }\end{DoxyParamCaption})}
+
+
+
+Parse expression into Reverse Polish Notation (RPN) tokens. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em expr} & Raw expression string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+List of tokens in RPN order. 
+\end{DoxyReturn}
+
+
+Definition at line 70 of file backend.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{70     \textcolor{keyword}{def }parse(self, expr):}
+\DoxyCodeLine{71         \textcolor{comment}{\# Replace GUI symbols with standard operators}}
+\DoxyCodeLine{72         expression = expr.replace(\textcolor{stringliteral}{'÷'}, \textcolor{stringliteral}{'/'}).replace(\textcolor{stringliteral}{'×'}, \textcolor{stringliteral}{'*'}).replace(\textcolor{stringliteral}{'−'}, \textcolor{stringliteral}{'-\/'})}
+\DoxyCodeLine{73         }
+\DoxyCodeLine{74         \textcolor{comment}{\# Preprocess to handle sin0, cos0, tan0 -\/> sin 0, cos 0, tan 0}}
+\DoxyCodeLine{75         expression = re.sub(\textcolor{stringliteral}{r'(sin|cos|tan)(\(\backslash\)d+\(\backslash\).?\(\backslash\)d*)'}, \textcolor{stringliteral}{r'\(\backslash\)1 \(\backslash\)2'}, expression)}
+\DoxyCodeLine{76         }
+\DoxyCodeLine{77         \textcolor{comment}{\# Tokenize the expression, preserving negative numbers and nth roots}}
+\DoxyCodeLine{78         tokens = []}
+\DoxyCodeLine{79         i = 0}
+\DoxyCodeLine{80         \textcolor{keywordflow}{while} i < len(expression):}
+\DoxyCodeLine{81             c = expression[i]}
+\DoxyCodeLine{82             \textcolor{keywordflow}{if} c.isspace():}
+\DoxyCodeLine{83                 i += 1}
+\DoxyCodeLine{84                 \textcolor{keywordflow}{continue}}
+\DoxyCodeLine{85             \textcolor{keywordflow}{if} c.isdigit() \textcolor{keywordflow}{or} (c == \textcolor{stringliteral}{'-\/'} \textcolor{keywordflow}{and} (i == 0 \textcolor{keywordflow}{or} expression[i-\/1] \textcolor{keywordflow}{in} \textcolor{stringliteral}{'(+*/\%\string^√'})):}
+\DoxyCodeLine{86                 start = i}
+\DoxyCodeLine{87                 i += 1}
+\DoxyCodeLine{88                 \textcolor{keywordflow}{while} i < len(expression) \textcolor{keywordflow}{and} (expression[i].isdigit() \textcolor{keywordflow}{or} expression[i] == \textcolor{stringliteral}{'.'}):}
+\DoxyCodeLine{89                     i += 1}
+\DoxyCodeLine{90                 num\_str = expression[start:i]}
+\DoxyCodeLine{91                 \textcolor{comment}{\# convert from base if integer, else parse float in base 10}}
+\DoxyCodeLine{92                 \textcolor{keywordflow}{if} \textcolor{stringliteral}{'.'} \textcolor{keywordflow}{in} num\_str:}
+\DoxyCodeLine{93                     num = float(num\_str)}
+\DoxyCodeLine{94                 \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{95                     num = float(self.convert\_from\_base(num\_str))}
+\DoxyCodeLine{96                 tokens.append(num)}
+\DoxyCodeLine{97                 \textcolor{keywordflow}{continue}}
+\DoxyCodeLine{98              \textcolor{comment}{\# Constants π and e}}
+\DoxyCodeLine{99             \textcolor{keywordflow}{if} c == \textcolor{stringliteral}{'π'}:}
+\DoxyCodeLine{100                 tokens.append(\mbox{\hyperlink{namespacelib_a2f3b77e85cbd19c591ca0168fe6a2101}{lib.pi\_fun}}())}
+\DoxyCodeLine{101                 i += 1}
+\DoxyCodeLine{102                 \textcolor{keywordflow}{continue}}
+\DoxyCodeLine{103             \textcolor{keywordflow}{if} c == \textcolor{stringliteral}{'e'}:}
+\DoxyCodeLine{104                 tokens.append(\mbox{\hyperlink{namespacelib_a632fafc9ad34bbdf66bb713daf5c22b3}{lib.e\_fun}}())}
+\DoxyCodeLine{105                 i += 1}
+\DoxyCodeLine{106                 \textcolor{keywordflow}{continue}}
+\DoxyCodeLine{107             \textcolor{comment}{\# Functions sin, cos, tan, log}}
+\DoxyCodeLine{108             \textcolor{keywordflow}{if} expression.startswith((\textcolor{stringliteral}{'sin'}, \textcolor{stringliteral}{'cos'}, \textcolor{stringliteral}{'tan'}, \textcolor{stringliteral}{'log'}), i):}
+\DoxyCodeLine{109                 func = \textcolor{stringliteral}{'log'} \textcolor{keywordflow}{if} expression.startswith(\textcolor{stringliteral}{'log'}, i) \textcolor{keywordflow}{else} expression[i:i+3]}
+\DoxyCodeLine{110                 tokens.append(func)}
+\DoxyCodeLine{111                 i += 3}
+\DoxyCodeLine{112                 \textcolor{keywordflow}{continue}}
+\DoxyCodeLine{113             \textcolor{comment}{\# Operators}}
+\DoxyCodeLine{114             \textcolor{keywordflow}{if} c \textcolor{keywordflow}{in} \textcolor{stringliteral}{'+-\/*/\%\string^!√'}:}
+\DoxyCodeLine{115                 tokens.append(c)}
+\DoxyCodeLine{116                 i += 1}
+\DoxyCodeLine{117                 \textcolor{keywordflow}{continue}}
+\DoxyCodeLine{118             \textcolor{keywordflow}{raise} ValueError(f\textcolor{stringliteral}{"{}Invalid character: \{c\}"{}})}
+\DoxyCodeLine{119 }
+\DoxyCodeLine{120         \textcolor{comment}{\# Define precedence and associativity}}
+\DoxyCodeLine{121         weight = \{\textcolor{stringliteral}{'\string^'}: 4, \textcolor{stringliteral}{'*'}: 3, \textcolor{stringliteral}{'/'}: 3, \textcolor{stringliteral}{'\%'}: 3, \textcolor{stringliteral}{'+'}: 2, \textcolor{stringliteral}{'-\/'}: 2, \textcolor{stringliteral}{'sin'}: 5, \textcolor{stringliteral}{'cos'}: 5, \textcolor{stringliteral}{'tan'}: 5, \textcolor{stringliteral}{'!'}: 5, \textcolor{stringliteral}{'√'}: 5,\textcolor{stringliteral}{'log'}:5 , \textcolor{stringliteral}{'π'}: 6,\textcolor{stringliteral}{'e'}:6\}}
+\DoxyCodeLine{122         right\_assoc = \{\textcolor{stringliteral}{'\string^'}, \textcolor{stringliteral}{'sin'}, \textcolor{stringliteral}{'cos'}, \textcolor{stringliteral}{'tan'}, \textcolor{stringliteral}{'!'},\textcolor{stringliteral}{'log'}\}}
+\DoxyCodeLine{123         output = []  \textcolor{comment}{\# RPN queue}}
+\DoxyCodeLine{124         ops = []     \textcolor{comment}{\# Operator stack}}
+\DoxyCodeLine{125 }
+\DoxyCodeLine{126         i = 0}
+\DoxyCodeLine{127         \textcolor{keywordflow}{while} i < len(tokens):}
+\DoxyCodeLine{128             t = tokens[i]}
+\DoxyCodeLine{129             \textcolor{keywordflow}{if} isinstance(t, (int, float)):}
+\DoxyCodeLine{130                 output.append(t)}
+\DoxyCodeLine{131                 i += 1}
+\DoxyCodeLine{132             \textcolor{keywordflow}{elif} t == \textcolor{stringliteral}{'√'}:}
+\DoxyCodeLine{133                 \textcolor{comment}{\# Determine the root index}}
+\DoxyCodeLine{134                 \textcolor{keywordflow}{if} i == 0 \textcolor{keywordflow}{or} \textcolor{keywordflow}{not} isinstance(tokens[i-\/1], (int, float)):}
+\DoxyCodeLine{135                     n = 2  \textcolor{comment}{\# Default to square root}}
+\DoxyCodeLine{136                 \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{137                     \textcolor{keywordflow}{if} \textcolor{keywordflow}{not} output:}
+\DoxyCodeLine{138                         \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}No index available for nth root"{}})}
+\DoxyCodeLine{139                     n = output[-\/1]  \textcolor{comment}{\# Get the last number as index}}
+\DoxyCodeLine{140                     \textcolor{keywordflow}{if} n <= 0:}
+\DoxyCodeLine{141                         \textcolor{keywordflow}{raise} ValueError(\textcolor{stringliteral}{"{}Root index must be a positive number"{}})}
+\DoxyCodeLine{142                     output.pop()  \textcolor{comment}{\# Remove the index from output}}
+\DoxyCodeLine{143                 \textcolor{comment}{\# Handle operator precedence}}
+\DoxyCodeLine{144                 \textcolor{keywordflow}{while} (ops \textcolor{keywordflow}{and} (ops[-\/1][0] \textcolor{keywordflow}{if} isinstance(ops[-\/1], tuple) \textcolor{keywordflow}{else} ops[-\/1]) \textcolor{keywordflow}{in} weight \textcolor{keywordflow}{and}}
+\DoxyCodeLine{145                        weight[ops[-\/1][0] \textcolor{keywordflow}{if} isinstance(ops[-\/1], tuple) \textcolor{keywordflow}{else} ops[-\/1]] >= weight[\textcolor{stringliteral}{'√'}]):}
+\DoxyCodeLine{146                     output.append(ops.pop())}
+\DoxyCodeLine{147                 ops.append((\textcolor{stringliteral}{'√'}, n))  \textcolor{comment}{\# Store √ with its index}}
+\DoxyCodeLine{148                 i += 1}
+\DoxyCodeLine{149             \textcolor{keywordflow}{elif} t \textcolor{keywordflow}{in} weight:}
+\DoxyCodeLine{150                 \textcolor{keywordflow}{while} (ops \textcolor{keywordflow}{and} (ops[-\/1][0] \textcolor{keywordflow}{if} isinstance(ops[-\/1], tuple) \textcolor{keywordflow}{else} ops[-\/1]) \textcolor{keywordflow}{in} weight \textcolor{keywordflow}{and}}
+\DoxyCodeLine{151                        ((t \textcolor{keywordflow}{not} \textcolor{keywordflow}{in} right\_assoc \textcolor{keywordflow}{and} weight[ops[-\/1][0] \textcolor{keywordflow}{if} isinstance(ops[-\/1], tuple) \textcolor{keywordflow}{else} ops[-\/1]] >= weight[t]) \textcolor{keywordflow}{or}}
+\DoxyCodeLine{152                         (t \textcolor{keywordflow}{in} right\_assoc \textcolor{keywordflow}{and} weight[ops[-\/1][0] \textcolor{keywordflow}{if} isinstance(ops[-\/1], tuple) \textcolor{keywordflow}{else} ops[-\/1]] > weight[t]))):}
+\DoxyCodeLine{153                     output.append(ops.pop())}
+\DoxyCodeLine{154                 ops.append(t)}
+\DoxyCodeLine{155                 i += 1}
+\DoxyCodeLine{156             \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{157                 \textcolor{keywordflow}{raise} ValueError(f\textcolor{stringliteral}{"{}Invalid token: \{t\}"{}})}
+\DoxyCodeLine{158 }
+\DoxyCodeLine{159         \textcolor{keywordflow}{while} ops:}
+\DoxyCodeLine{160             output.append(ops.pop())}
+\DoxyCodeLine{161         \textcolor{keywordflow}{return} output}
+\DoxyCodeLine{162 }
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 5
+Here is the caller graph for this function\+:
+% FIG 6
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_afecd54a27d3b9be48454a37d40bbc5d1}\label{classbackend_1_1CalculatorBackend_afecd54a27d3b9be48454a37d40bbc5d1}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!parse\_and\_evaluate@{parse\_and\_evaluate}}
+\index{parse\_and\_evaluate@{parse\_and\_evaluate}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{parse\_and\_evaluate()}{parse\_and\_evaluate()}}
+{\footnotesize\ttfamily def backend.\+Calculator\+Backend.\+parse\+\_\+and\+\_\+evaluate (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{expr }\end{DoxyParamCaption})}
+
+
+
+Parse expression and return evaluated result in current base. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em expr} & Raw input string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Result string in selected base. 
+\end{DoxyReturn}
+
+
+Definition at line 237 of file backend.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{237     \textcolor{keyword}{def }parse\_and\_evaluate(self, expr):}
+\DoxyCodeLine{238         output = self.parse(expr)}
+\DoxyCodeLine{239         result = self.evaluate(output)}
+\DoxyCodeLine{240         \textcolor{comment}{\# format result into selected base}}
+\DoxyCodeLine{241         \textcolor{keywordflow}{if} isinstance(result, float) \textcolor{keywordflow}{and} result.is\_integer():}
+\DoxyCodeLine{242             result = int(result)}
+\DoxyCodeLine{243         \textcolor{keywordflow}{if} isinstance(result, float) \textcolor{keywordflow}{and} self.base != 10:}
+\DoxyCodeLine{244             result = int(result)}
+\DoxyCodeLine{245         }
+\DoxyCodeLine{246         \textcolor{keywordflow}{return} self.convert\_to\_base(result)}
+
+\end{DoxyCode}
+Here is the call graph for this function\+:
+% FIG 7
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_ad2e98fd677e8b5ce0ec2d29298aad8bb}\label{classbackend_1_1CalculatorBackend_ad2e98fd677e8b5ce0ec2d29298aad8bb}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!set\_mode@{set\_mode}}
+\index{set\_mode@{set\_mode}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{set\_mode()}{set\_mode()}}
+{\footnotesize\ttfamily def backend.\+Calculator\+Backend.\+set\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{mode }\end{DoxyParamCaption})}
+
+
+
+Set calculation mode to Decimal, Binary, or Octal. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mode} & Mode name (\textquotesingle{}Decimal\textquotesingle{}, \textquotesingle{}Binary\textquotesingle{}, \textquotesingle{}Octal\textquotesingle{}). \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line 25 of file backend.\+py.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{25     \textcolor{keyword}{def }set\_mode(self, mode):}
+\DoxyCodeLine{26         self.mode = mode}
+\DoxyCodeLine{27         \textcolor{keywordflow}{if} mode == \textcolor{stringliteral}{"{}Binary"{}}:}
+\DoxyCodeLine{28             self.base = 2}
+\DoxyCodeLine{29             self.allowed\_chars = \textcolor{stringliteral}{'01+−\string^×÷!=C'}\textcolor{stringliteral}{'ANS'}}
+\DoxyCodeLine{30         \textcolor{keywordflow}{elif} mode == \textcolor{stringliteral}{"{}Octal"{}}:}
+\DoxyCodeLine{31             self.base = 8}
+\DoxyCodeLine{32             self.allowed\_chars = \textcolor{stringliteral}{'01234567+−×÷\string^!=C'}\textcolor{stringliteral}{'ANS'}}
+\DoxyCodeLine{33         \textcolor{keywordflow}{else}:  \textcolor{comment}{\# Decimal}}
+\DoxyCodeLine{34             self.base = 10}
+\DoxyCodeLine{35             self.allowed\_chars = \textcolor{stringliteral}{'0123456789'}}
+\DoxyCodeLine{36 }
+\DoxyCodeLine{37 }
+
+\end{DoxyCode}
+Here is the caller graph for this function\+:
+% FIG 8
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_a3ad526915cdeb97df652dca80d7a4846}\label{classbackend_1_1CalculatorBackend_a3ad526915cdeb97df652dca80d7a4846}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!allowed\_chars@{allowed\_chars}}
+\index{allowed\_chars@{allowed\_chars}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{allowed\_chars}{allowed\_chars}}
+{\footnotesize\ttfamily backend.\+Calculator\+Backend.\+allowed\+\_\+chars}
+
+
+
+Definition at line 29 of file backend.\+py.
+
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_a9d0b78eed5a545c0b3518f4f1a63b195}\label{classbackend_1_1CalculatorBackend_a9d0b78eed5a545c0b3518f4f1a63b195}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!base@{base}}
+\index{base@{base}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{base}{base}}
+{\footnotesize\ttfamily backend.\+Calculator\+Backend.\+base}
+
+
+
+Definition at line 28 of file backend.\+py.
+
+\mbox{\Hypertarget{classbackend_1_1CalculatorBackend_a68050b8928a7063e1b4bfbcf52c6d7f1}\label{classbackend_1_1CalculatorBackend_a68050b8928a7063e1b4bfbcf52c6d7f1}} 
+\index{backend.CalculatorBackend@{backend.CalculatorBackend}!mode@{mode}}
+\index{mode@{mode}!backend.CalculatorBackend@{backend.CalculatorBackend}}
+\doxysubsubsection{\texorpdfstring{mode}{mode}}
+{\footnotesize\ttfamily backend.\+Calculator\+Backend.\+mode}
+
+
+
+Definition at line 26 of file backend.\+py.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{backend_8py}{backend.\+py}}\end{DoxyCompactItemize}

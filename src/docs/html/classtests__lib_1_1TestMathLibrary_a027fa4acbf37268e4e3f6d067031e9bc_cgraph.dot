@@ -1,0 +1,19 @@
+digraph "tests_lib.TestMathLibrary.test_cotanges"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="LR";
+  Node1 [label="tests_lib.TestMathLibrary.test\l_cotanges",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Tests the cotanges function."];
+  Node1 -> Node2 [color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node2 [label="lib.cotanges",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#a7afd967c7d14f4f6f7826f9c178a9066",tooltip="Computes the cotangent of an angle as the reciprocal of tangent."];
+  Node2 -> Node3 [color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node3 [label="lib.tangens",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#aab8b883f4b3a99e8f5ffe824fd388ea8",tooltip="Computes the tangent of an angle as the ratio of sine to cosine."];
+  Node3 -> Node4 [color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node4 [label="lib.cosinus",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#a546d685f689697e63a560b5f0e9b2692",tooltip="Computes the cosine of an angle using the Taylor series approximation."];
+  Node4 -> Node5 [color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node5 [label="lib.factorial",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#a5fc2803104eecd0fec14d7df40ddc232",tooltip="Computes the factorial of a number."];
+  Node3 -> Node6 [color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node6 [label="lib.sinus",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacelib.html#a76d029ab78c768ce68ed824fcd4dcb22",tooltip="Computes the sine of an angle using the Taylor series approximation."];
+  Node6 -> Node5 [color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+}

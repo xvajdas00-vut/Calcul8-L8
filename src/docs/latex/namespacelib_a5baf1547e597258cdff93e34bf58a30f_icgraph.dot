@@ -1,0 +1,18 @@
+digraph "lib.multiply"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="lib.multiply",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Multiplies two numbers."];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node2 [label="stddev.calculate_variance",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacestddev.html#a3d739164d4be9b0a699b0fe11461ebfc",tooltip=" "];
+  Node2 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node3 [label="stddev.main",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$namespacestddev.html#abfda7631791f8ec10b3f59cc52e4144e",tooltip=" "];
+  Node1 -> Node4 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node4 [label="backend.CalculatorBackend.evaluate",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classbackend_1_1CalculatorBackend.html#a7c0372eae2100f277c50a03f80dccd81",tooltip="Evaluate RPN tokens to a numeric result."];
+  Node4 -> Node5 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node5 [label="backend.CalculatorBackend.parse\l_and_evaluate",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classbackend_1_1CalculatorBackend.html#afecd54a27d3b9be48454a37d40bbc5d1",tooltip="Parse expression and return evaluated result in current base."];
+  Node1 -> Node6 [dir="back",color="midnightblue",fontsize="10",style="solid"];
+  Node6 [label="tests_lib.TestMathLibrary.test\l_multiply",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classtests__lib_1_1TestMathLibrary.html#a9ebf855c452f90a379318c5d9f41ee78",tooltip=" "];
+}

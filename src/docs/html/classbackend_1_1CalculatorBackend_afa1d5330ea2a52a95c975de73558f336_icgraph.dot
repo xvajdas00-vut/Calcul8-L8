@@ -1,0 +1,12 @@
+digraph "backend.CalculatorBackend.convert_from_base"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  rankdir="RL";
+  Node1 [label="backend.CalculatorBackend.convert\l_from_base",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Convert a string from the current base to an integer."];
+  Node1 -> Node2 [dir="back",color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node2 [label="backend.CalculatorBackend.parse",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classbackend_1_1CalculatorBackend.html#ad61be1ac505a7b00e9a1e14d40af13e4",tooltip="Parse expression into Reverse Polish Notation (RPN) tokens."];
+  Node2 -> Node3 [dir="back",color="midnightblue",fontsize="10",style="solid",fontname="Helvetica"];
+  Node3 [label="backend.CalculatorBackend.parse\l_and_evaluate",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$classbackend_1_1CalculatorBackend.html#afecd54a27d3b9be48454a37d40bbc5d1",tooltip="Parse expression and return evaluated result in current base."];
+}
