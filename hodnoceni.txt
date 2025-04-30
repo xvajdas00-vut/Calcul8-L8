@@ -1,4 +1,4 @@
-xpavlim01 133 ()
-xtokarm00 133 ()
-xvajdas00 133 ()
+xpavlim01 153 (mockup, mockup další verze kalkulačky, Makefile, installer + uninstaller, uživatelská příručka)
+xtokarm00 123 (matematická knižnica, GUI, testy, doxyfile, napoveda)
+xvajdas00 123 (matematická knižnica, GUI, testy, profiling)
 xpokorj01 1 ()
