@@ -25,6 +25,7 @@ clean:
 	find . -name '__pycache__' -exec rm -rf {} +
 	find . -name '*.pyc' -exec rm -f {} +
 	rm -rf build dist *.egg-info
+	rm -rf *.o program docs/
 
 # Spuštění programu
 run:

@@ -1,1 +1,46 @@
-PLaceholder pro doxyfile
+PROJECT_NAME           = "Calcul8-L8"
+PROJECT_NUMBER         = "1.0"
+OUTPUT_DIRECTORY       = docs
+CREATE_SUBDIRS         = NO
+
+
+
+INPUT                  = .
+FILE_PATTERNS          = *.py
+RECURSIVE              = YES
+INPUT_ENCODING         = UTF-8
+EXTENSION_MAPPING      = py=Python
+MARKDOWN_SUPPORT       = YES
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+SOURCE_BROWSER         = YES
+HTML_COLORSTYLE_HUE    = 220
+INLINE_SOURCES         = YES
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = NO
+EXTRACT_LOCAL_CLASSES  = YES
+OPTIMIZE_OUTPUT_FOR_C  = NO
+
+
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = png
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+
+GENERATE_LATEX         = YES
+LATEX_OUTPUT           = latex
+LATEX_CMD_NAME         = pdflatex      
+MAKEINDEX_CMD_NAME     = makeindex
+COMPACT_LATEX          = NO            
+PAPER_TYPE             = a4
+LATEX_BATCHMODE        = NO           
+PDF_HYPERLINKS         = YES           
+
+
+FULL_PATH_NAMES        = NO
+STRIP_FROM_PATH        = src
+GENERATE_TREEVIEW      = YES
