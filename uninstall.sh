@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # List of your application base names (without extension)
-APPS=("Calcul8" "l8compute" "l8profiling")
+APPS=("gui" "backend" "stddev")
 USER_DESKTOP="$HOME/Desktop"
 INSTALL_DIR="/opt/Calcul8-L8"
 ICON_DIR="/usr/share/icons/hicolor/64x64/apps"
