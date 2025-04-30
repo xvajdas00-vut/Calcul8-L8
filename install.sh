@@ -22,7 +22,7 @@ if [[ "$DISTRO" == "ubuntu" ]]; then
     echo "Ubuntu detected. Installing Python and pip..."
     sudo apt update
     #sudo apt upgrade -y
-    sudo apt install -y python3 python3-pip python3-venv
+    sudo apt install -y python3 python3-pip python3-venv libxcb-xinerama0
 else
     echo "Automatic Python installation is only supported on Ubuntu."
 fi
