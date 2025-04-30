@@ -30,9 +30,9 @@ fi
 # Install requirements if requirements.txt exists
 if [[ -f requirements.txt ]]; then
     echo "Installing Python requirements from requirements.txt..."
-    python3 -m pip install --upgrade pip
-    pyton3 -m venv .
+    python3 -m venv .
     source bin/activate
+    python3 -m pip install --upgrade pip
     python3 -m pip install -r requirements.txt
 else
     echo "No requirements.txt found."
