@@ -1,1 +1,1 @@
-tento soubor bude obsahovat rozdil mezi planem projektu a skutecnosti
+Deadliny se sice většinou nestihly, ale úkoly byly zpravidla dokončeny během následujícího týdne. Já jsem se více zaměřil na tvorbu mockupů a design, protože bez navazujících částí nebylo možné efektivně pokračovat v kódování. Marko i Vajda pracovali pilně a kvalitně.

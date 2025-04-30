@@ -1,3 +1,7 @@
+Na komunikaci byl pouzit discord.
+
+github: https://github.com/JustGold3n/Calcul8-L8/blob/devel/README.md
+
 global TODO:
   Mockup
   Matematicka knihovna - operace (+,-,*,/), faktoriálem, umocňováním s přirozenými exponenty (exponenty jsou přirozená čísla), obecnou odmocninou (obecná odmocnina) a jednou další funkcí
