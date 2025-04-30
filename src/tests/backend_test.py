@@ -66,11 +66,11 @@ class TestBackend(unittest.TestCase):
 
         self.assertEqual(stdout.getvalue().strip(), "6")
 
-    @patch("sys.stdin", io.StringIO("7÷2\n"))
+    @patch("sys.stdin", io.StringIO("9÷2\n"))
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_division(self, stdout):
         backend.main()
-        self.assertEqual(stdout.getvalue().strip(), "3.5")
+        self.assertEqual(stdout.getvalue().strip(), "4.5")
 
     @patch("sys.stdin", io.StringIO("2^3\n"))
     @patch("sys.stdout", new_callable=io.StringIO)
@@ -79,7 +79,7 @@ class TestBackend(unittest.TestCase):
         backend.main()
         self.assertEqual(stdout.getvalue().strip(), "8")
 
-    @patch("sys.stdin", io.StringIO("5%2\n"))
+    @patch("sys.stdin", io.StringIO("7%2\n"))
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_modulo(self, stdout):
         backend.main()

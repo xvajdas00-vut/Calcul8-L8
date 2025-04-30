@@ -12,7 +12,7 @@ from PyQt5.QtWidgets import (
     QPushButton, QLineEdit, QComboBox, QHBoxLayout, QSizePolicy
 )
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QColor, QPalette, QFont
+from PyQt5.QtGui import QColor, QPalette, QFont,QFontMetrics
 import backend
 
 ##
@@ -24,7 +24,7 @@ import backend
 class Calculator(QWidget):
     BASE_WIDTH = 300
     BASE_FONT_SIZE = 12
-
+    MIN_FONT = 6
     # @brief Initializes the calculator GUI.
     #
     # Sets up the window, backend, and UI components.
@@ -163,6 +163,26 @@ class Calculator(QWidget):
         text = self.input_line.text()
         self.input_line.setText(text[:-1])
         self.result_line.clear()
+        self.adjust_font(self.input_line)
+    
+    def adjust_font(self, widget):
+        # Determine which minimum font to use
+        min_font = self.MIN_FONT 
+        text = widget.text()
+        if not text:
+            return
+        # Reset to max size based on window scale
+        max_size = max(min_font, int(self.BASE_FONT_SIZE * (self.width() / self.BASE_WIDTH)))
+        font = widget.font()
+        font.setPointSize(max_size)
+        fm = QFontMetrics(font)
+        too_much = widget.width() - 10
+        sz = max_size
+        while fm.horizontalAdvance(text) > too_much and sz > min_font:
+            sz -= 1
+            font.setPointSize(sz)
+            fm = QFontMetrics(font)
+        widget.setFont(font)
 
     # @brief Handles window resize events.
     #
@@ -171,6 +191,8 @@ class Calculator(QWidget):
     def resizeEvent(self, event):
         super().resizeEvent(event)
         self.apply_font_scaling()
+        self.adjust_font(self.result_line)
+        self.adjust_font(self.input_line)
 
     # @brief Scales font size based on window width.
     #
@@ -276,6 +298,7 @@ class Calculator(QWidget):
 
         elif key == Qt.Key_Backspace:
             self.delete_last_char()
+        self.adjust_font(self.input_line)
         event.accept()
 
     # @brief Handles button click events.
@@ -307,6 +330,7 @@ class Calculator(QWidget):
             try:
                 result = self.backend.parse_and_evaluate(expr)
                 self.result_line.setText(result)
+                self.adjust_font(self.result_line)
                 self.last_result = result
                 self.signal_calculated = True
             except Exception as e:
@@ -315,6 +339,8 @@ class Calculator(QWidget):
         elif sender == "C":
             self.input_line.clear()
             self.result_line.clear()
+            self.apply_font_scaling()
+
             self.signal_calculated = False
 
         elif self.signal_calculated:
@@ -337,6 +363,7 @@ class Calculator(QWidget):
         else:
             self.input_line.setText(self.input_line.text() + sender)
             self.signal_calculated = False
+        self.adjust_font(self.input_line)
 
 ##
 # @brief Show a modal help dialog.
