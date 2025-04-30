@@ -338,18 +338,9 @@ class Calculator(QWidget):
             self.input_line.setText(self.input_line.text() + sender)
             self.signal_calculated = False
 
-    ##
-    # @brief Opens a styled help dialog with usage instructions.
-    #
-    # Displays a modal help window containing guidance on how to use the Calcul8-L8
-    # calculator. The dialog includes keyboard and button input tips, information
-    # about supported operations in different modes, and formatting with a dark theme.
-    #
-    # The content is displayed in a read-only QTextEdit widget with monospace font
-    # and styled for better readability.
-    #
-    # @see QTextEdit, QDialog
-    #
+##
+# @brief Show a modal help dialog.
+# @details Presents supported operations and controls in a read-only window.
     def open_help(self):
         instructions = (
             "Calcul8-L8 Usage Guide:\n\n"

@@ -1,12 +1,27 @@
+##
+# @file backend.py
+# @brief Backend logic for the Calcul8-L8 calculator.
+#
 import lib  # Our lib library
 import sys
 import re
 import math
 
+##
+# @brief Backend calculator handling parsing and evaluation.
+#
 class CalculatorBackend:
+    ##
+    # @brief Initialize backend with default Decimal mode.
+    #
     def __init__(self):
         self.set_mode('Decimal')
 
+
+    ##
+    # @brief Set calculation mode to Decimal, Binary, or Octal.
+    # @param mode Mode name ('Decimal', 'Binary', 'Octal').
+    #
     def set_mode(self, mode):
         self.mode = mode
         if mode == "Binary":
@@ -19,12 +34,24 @@ class CalculatorBackend:
             self.base = 10
             self.allowed_chars = '0123456789'
 
+
+    ##
+    # @brief Convert a string from the current base to an integer.
+    # @param value String representation in current base.
+    # @return Integer value.
+    #
     def convert_from_base(self, value):
         try:
             return int(value, self.base)
         except ValueError:
             raise ValueError(f"Invalid number '{value}' for base {self.base}")
 
+
+    ##
+    # @brief Convert an integer to a string in the current base.
+    # @param value Integer to convert.
+    # @return String representation in current base.
+    #
     def convert_to_base(self, value):
         # Integer case
         if self.base == 2:
@@ -35,6 +62,11 @@ class CalculatorBackend:
             # Fallback for other numeric types
             return str(value)
 
+    ##
+    # @brief Parse expression into Reverse Polish Notation (RPN) tokens.
+    # @param expr Raw expression string.
+    # @return List of tokens in RPN order.
+    #
     def parse(self, expr):
         # Replace GUI symbols with standard operators
         expression = expr.replace('÷', '/').replace('×', '*').replace('−', '-')
@@ -78,12 +110,14 @@ class CalculatorBackend:
                 tokens.append(func)
                 i += 3
                 continue
+            # Operators
             if c in '+-*/%^!√':
                 tokens.append(c)
                 i += 1
                 continue
             raise ValueError(f"Invalid character: {c}")
 
+        # Define precedence and associativity
         weight = {'^': 4, '*': 3, '/': 3, '%': 3, '+': 2, '-': 2, 'sin': 5, 'cos': 5, 'tan': 5, '!': 5, '√': 5,'log':5 , 'π': 6,'e':6}
         right_assoc = {'^', 'sin', 'cos', 'tan', '!','log'}
         output = []  # RPN queue
@@ -126,6 +160,11 @@ class CalculatorBackend:
             output.append(ops.pop())
         return output
 
+    ##
+    # @brief Evaluate RPN tokens to a numeric result.
+    # @param output List of RPN tokens.
+    # @return Numerical result (float or int).
+    #
     def evaluate(self, output):
         stack = []
         for t in output:
@@ -190,6 +229,11 @@ class CalculatorBackend:
         
         return stack[0]
 
+    ##
+    # @brief Parse expression and return evaluated result in current base.
+    # @param expr Raw input string.
+    # @return Result string in selected base.
+    #
     def parse_and_evaluate(self, expr):
         output = self.parse(expr)
         result = self.evaluate(output)
