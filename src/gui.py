@@ -8,7 +8,7 @@ import os
 import re
 import webbrowser
 from PyQt5.QtWidgets import (
-    QApplication, QWidget, QVBoxLayout, QGridLayout, 
+    QApplication, QWidget, QVBoxLayout, QGridLayout, QDialog,QTextEdit,
     QPushButton, QLineEdit, QComboBox, QHBoxLayout, QSizePolicy
 )
 from PyQt5.QtCore import Qt
@@ -89,8 +89,8 @@ class Calculator(QWidget):
         self.delete_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.delete_button.setStyleSheet("""
             QPushButton {
-                background-color: #ccc;
-                color: black;
+                background-color: black;
+                color: white;
                 border-radius: 10px;
                 font-size: 20px;
                 font-weight: bold;
@@ -198,12 +198,10 @@ class Calculator(QWidget):
         self.backend.set_mode(mode)
         self.allowed_chars = self.backend.allowed_chars
 
-        for btn in self.buttons:  # Iterate through all buttons
+        for btn in self.buttons:  # prejde cez vsetky tlacitka
             btn_text = btn.text()
-            if btn_text.isdigit():
-                if btn_text in self.allowed_chars:
-                    # Allowed digit
-                    btn.setStyleSheet("""
+            if self.backend.base == 10:
+                btn.setStyleSheet("""
                         QPushButton {
                             background-color: black;
                             color: white;
@@ -214,22 +212,38 @@ class Calculator(QWidget):
                             background-color: #444;
                         }
                     """)
-                else:
-                    # Disallowed digit
-                    btn.setStyleSheet("""
-                        QPushButton {
-                            background-color: grey;
-                            color: red;
-                            border-radius: 10px;
-                            font-size: 18px;
-                        }
-                        QPushButton:hover {
-                            background-color: #888;
-                        }
-                    """)
+            elif btn_text in self.allowed_chars:
+                # povolená číslica
+                btn.setStyleSheet("""
+                    QPushButton {
+                        background-color: black;
+                        color: white;
+                        border-radius: 10px;
+                        font-size: 18px;
+                    }
+                    QPushButton:hover {
+                        background-color: #444;
+                    }
+                """)
+            else:
+                # nepovolená číslica
+                btn.setStyleSheet("""
+                    QPushButton {
+                        background-color: grey;
+                        color: red;
+                        border-radius: 10px;
+                        font-size: 18px;
+                    }
+                    QPushButton:hover {
+                        background-color: #888;
+                    }
+                """)
 
         self.input_line.clear()
+        self.result_line.clear()
+        self.last_result = ''
         self.setFocus()
+
 
     # @brief Handles keyboard input events.
     #
@@ -240,7 +254,7 @@ class Calculator(QWidget):
         key_map = {
             Qt.Key_0: '0', Qt.Key_1: '1', Qt.Key_2: '2', Qt.Key_3: '3',
             Qt.Key_4: '4', Qt.Key_5: '5', Qt.Key_6: '6', Qt.Key_7: '7',
-            Qt.Key_8: '8', Qt.Key_9: '9', Qt.Key_E: 'e', Qt.Key_P: 'π',
+            Qt.Key_8: '8', Qt.Key_9: '9', 
             Qt.Key_Plus: '+', Qt.Key_Minus: '−', Qt.Key_Asterisk: '×',
             Qt.Key_Slash: '÷', Qt.Key_Percent: '%',
             Qt.Key_AsciiCircum: '^', Qt.Key_Exclam: '!',
@@ -274,7 +288,10 @@ class Calculator(QWidget):
         if sender == 'nlog':
             sender = 'log'  # Append log to input, user types index afterward
         if sender == 'ANS':
-            self.handle_input(sender)
+            self.handle_input('ANS')
+            return
+        if self.backend.base != 10 and sender not in self.allowed_chars:
+            return
         if sender.isalnum() and sender not in self.allowed_chars and sender not in ("C", "sin", "cos", "tan", "e", "π", "log"):
             return  # Ignore invalid digit
 
@@ -284,7 +301,7 @@ class Calculator(QWidget):
     #
     # Evaluates expressions, handles special inputs, and updates the UI.
     # @param sender The input character or command (e.g., "=", "C", "ANS").
-    def handle_input(self, sender):
+    def handle_input(self , sender):
         if sender == "=":
             expr = self.input_line.text()
             try:
@@ -309,25 +326,59 @@ class Calculator(QWidget):
                 last_expr = self.last_result + sender
             self.input_line.clear()
             self.result_line.clear()
-            self.input_line.setText(last_expr)
             self.signal_calculated = False
+            if self.last_result == '':
+                return
+            self.input_line.setText(last_expr)
         elif sender == "ANS" and self.last_result:
             self.input_line.setText(self.input_line.text() + self.last_result)
-
+        elif sender == "ANS" and not self.last_result:
+            return
         else:
             self.input_line.setText(self.input_line.text() + sender)
             self.signal_calculated = False
 
-    # @brief Opens the help PDF file.
+    ##
+    # @brief Opens a styled help dialog with usage instructions.
     #
-    # Displays the help file in the default PDF viewer or shows an error if not found.
+    # Displays a modal help window containing guidance on how to use the Calcul8-L8
+    # calculator. The dialog includes keyboard and button input tips, information
+    # about supported operations in different modes, and formatting with a dark theme.
+    #
+    # The content is displayed in a read-only QTextEdit widget with monospace font
+    # and styled for better readability.
+    #
+    # @see QTextEdit, QDialog
+    #
     def open_help(self):
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        help_file_path = os.path.join(current_dir, "napoveda.pdf")
-        if os.path.exists(help_file_path):
-            webbrowser.open(f"file://{help_file_path}")
-        else:
-            self.result_line.setText("Error: Help file not found")
+        instructions = (
+            "Calcul8-L8 Usage Guide:\n\n"
+            "- You can enter expressions with buttons or keyboard\n"
+            "- Decimal mode supports +, -, ×, ÷, %, ^, √, sin, cos, tan, log, !.\n"
+            "- Binary/Octal modes support integer operations only: +, -, ×, %, ^.\n"
+            "- Use ANS to recall the last result.\n"
+            "- C clears input.\n"
+            " ⌫ Deletes the last character.\n"
+        )
+        new_icon = QDialog(self)
+        new_icon.setWindowTitle("Help - Calcul8-L8")
+        icon_layout = QVBoxLayout(new_icon)
+        help_text = QTextEdit()
+        help_text.setReadOnly(True)
+        help_text.setPlainText(instructions)
+        help_text.setStyleSheet("""
+            QTextEdit {
+                background-color: black;
+                color: white;
+                font-family: Consolas, monospace;
+                font-size: 16px;
+                padding: 10px;
+                border: none;
+            }
+        """)
+        icon_layout.addWidget(help_text)
+        new_icon.resize(500, 300)
+        new_icon.exec_()
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)

@@ -11,10 +11,10 @@ class CalculatorBackend:
         self.mode = mode
         if mode == "Binary":
             self.base = 2
-            self.allowed_chars = '01'
+            self.allowed_chars = '01+−^×÷!=C''ANS'
         elif mode == "Octal":
             self.base = 8
-            self.allowed_chars = '01234567'
+            self.allowed_chars = '01234567+−×÷^!=C''ANS'
         else:  # Decimal
             self.base = 10
             self.allowed_chars = '0123456789'
@@ -26,12 +26,14 @@ class CalculatorBackend:
             raise ValueError(f"Invalid number '{value}' for base {self.base}")
 
     def convert_to_base(self, value):
+        # Integer case
         if self.base == 2:
-            return f"{value:b}"  # binárna reprezentácia
+            return f"{value:b}"  # Binary reprezantation
         elif self.base == 8:
-            return f"{value:o}"  # oktálna reprezentácia
+            return f"{value:o}"  # Octal reprezentation
         else:
-            return str(value)  # desiatková reprezentácia
+            # Fallback for other numeric types
+            return str(value)
 
     def parse(self, expr):
         # Replace GUI symbols with standard operators
@@ -194,4 +196,7 @@ class CalculatorBackend:
         # format result into selected base
         if isinstance(result, float) and result.is_integer():
             result = int(result)
+        if isinstance(result, float) and self.base != 10:
+            result = int(result)
+        
         return self.convert_to_base(result)
