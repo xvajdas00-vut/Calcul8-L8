@@ -1,0 +1,4 @@
+pyinstaller==6.13.0
+pyinstaller-hooks-contrib==2025.3
+PyQt5==5.15.11
+PyQt5_sip==12.17.0
