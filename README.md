@@ -12,7 +12,7 @@ Calcul8 L8
 
 License
 -------
-Tento program je poskytovan...
+MIT License
 
 Installation
 ---------
@@ -23,3 +23,13 @@ chmod +x install.sh
 ````
 Troubleshooting:
 If there is problem with installation try moving the foulder with the project to a location with just ASCI.
+- good example: /home/ivs/Downloads
+- bad example: /home/ivs/Stažené
+
+Uninstallation
+---------
+In terminal go to root of the project and run:
+```bash
+chmod +x uninstall.sh
+./install.sh
+````
