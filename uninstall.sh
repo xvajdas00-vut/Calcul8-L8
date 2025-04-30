@@ -1,44 +1,48 @@
 #!/bin/bash
 
-# List of your application base names (without extension)
-APPS=("gui" "backend" "stddev")
-USER_DESKTOP="$HOME/Desktop"
+APP="Calcul8"
+USER_DESKTOP="$(xdg-user-dir DESKTOP)"
 INSTALL_DIR="/opt/Calcul8-L8"
 ICON_DIR="/usr/share/icons/hicolor/64x64/apps"
-PYTHON_PATH="/usr/bin/python3"
+DESKTOP_ENTRY="/usr/share/applications/$APP.desktop"
+USER_DESKTOP_ENTRY="$USER_DESKTOP/$APP.desktop"
 
-echo "Uninstalling applications..."
+echo "Starting uninstallation of $APP..."
 
-for APP in "${APPS[@]}"; do
-    # Remove executable
-    if [[ -f "$INSTALL_DIR/$APP" ]]; then
-        sudo rm -f "$INSTALL_DIR/$APP"
-        echo "Removed $INSTALL_DIR/$APP"
-    fi
-
-    # Remove icon
-    if [[ -f "$ICON_DIR/$APP.png" ]]; then
-        sudo rm -f "$ICON_DIR/$APP.png"
-        echo "Removed $ICON_DIR/$APP.png"
-    fi
-
-    # Remove .desktop launcher from applications
-    if [[ -f "/usr/share/applications/$APP.desktop" ]]; then
-        sudo rm -f "/usr/share/applications/$APP.desktop"
-        echo "Removed /usr/share/applications/$APP.desktop"
-    fi
-
-    # Remove .desktop launcher from user's desktop
-    if [[ -f "$USER_DESKTOP/$APP.desktop" ]]; then
-        rm -f "$USER_DESKTOP/$APP.desktop"
-        echo "Removed $USER_DESKTOP/$APP.desktop"
-    fi
-done
-
-# Optionally remove empty install directory
-if [[ -d "$INSTALL_DIR" ]] && [[ -z "$(ls -A $INSTALL_DIR)" ]]; then
-    sudo rmdir "$INSTALL_DIR"
-    echo "Removed empty $INSTALL_DIR"
+# Remove the installed application directory
+if [[ -d "$INSTALL_DIR" ]]; then
+    echo "Removing install directory: $INSTALL_DIR"
+    sudo rm -rf "$INSTALL_DIR"
+else
+    echo "Install directory not found: $INSTALL_DIR"
 fi
 
-echo "Uninstallation mostly complete, you can manualy uninstall python and pip, but it might break your system."
+# Remove the icon
+if [[ -f "$ICON_DIR/$APP.png" ]]; then
+    echo "Removing icon: $ICON_DIR/$APP.png"
+    sudo rm -f "$ICON_DIR/$APP.png"
+else
+    echo "Icon not found: $ICON_DIR/$APP.png"
+fi
+
+# Remove the desktop entry from system applications
+if [[ -f "$DESKTOP_ENTRY" ]]; then
+    echo "Removing system desktop entry: $DESKTOP_ENTRY"
+    sudo rm -f "$DESKTOP_ENTRY"
+else
+    echo "System desktop entry not found: $DESKTOP_ENTRY"
+fi
+
+# Remove the desktop entry from user's desktop
+if [[ -f "$USER_DESKTOP_ENTRY" ]]; then
+    echo "Removing user desktop entry: $USER_DESKTOP_ENTRY"
+    rm -f "$USER_DESKTOP_ENTRY"
+else
+    echo "User desktop entry not found: $USER_DESKTOP_ENTRY"
+fi
+
+# Optionally remove build artifacts if present (if script is run from source dir)
+echo "Cleaning up build artifacts if present..."
+rm -rf build dist __pycache__ *.spec bin include lib lib64 pyvenv.cfg
+
+echo "Uninstallation complete."
