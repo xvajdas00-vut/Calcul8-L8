@@ -1,7 +1,7 @@
 #!/bin/bash
 
 APP="Calcul8"
-USER_DESKTOP="$HOME/Desktop"
+USER_DESKTOP="$(xdg-user-dir DESKTOP)"#nefunguje na ceskem UBUNTU
 INSTALL_DIR="/opt/Calcul8-L8"
 ICON_DIR="/usr/share/icons/hicolor/64x64/apps"
 PYTHON_PATH="/usr/bin/python3"
@@ -22,6 +22,7 @@ DISTRO=$(get_distro)
 if [[ "$DISTRO" == "ubuntu" ]]; then
     echo "Ubuntu detected. Installing Python and pip..."
     sudo apt update
+    #sudo apt upgrade -y
     sudo apt install -y python3 python3-pip python3-venv
 else
     echo "Automatic Python installation is only supported on Ubuntu."
@@ -68,6 +69,7 @@ Icon=$ICON_DIR/$APP.png
 Terminal=false"
 
     # Write .desktop file to applications and desktop
+touch "$USER_DESKTOP/$APP.desktop"
 echo "$DESKTOP_FILE" | sudo tee "/usr/share/applications/$APP.desktop" > /dev/null
 echo "$DESKTOP_FILE" > "$USER_DESKTOP/$APP.desktop"
 
