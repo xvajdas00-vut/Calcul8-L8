@@ -1,4 +1,4 @@
 xpavlim01 133 ()
 xtokarm00 133 ()
-xvajdas00 133 ()
+xvajdas00 133 (časť matematickej knižnice, časť gui, časť testov, profiling)
 xpokorj01 1 ()
