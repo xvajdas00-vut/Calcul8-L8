@@ -25,6 +25,7 @@ class TestBackend(unittest.TestCase):
     def test_parentheses(self, stdout):
         backend.main()
         output = stdout.getvalue().strip()
+
         self.assertEqual(output, "9")
 
     @patch("sys.stdin", io.StringIO("1+2\n"))
@@ -34,8 +35,10 @@ class TestBackend(unittest.TestCase):
         output = stdout.getvalue().strip()
         self.assertEqual(output, "3")
 
+
     @patch("sys.stdin", io.StringIO("5-3\n"))
     @patch("sys.stdout", new_callable=io.StringIO)
+
     def test_subtraction(self, stdout):
         backend.main()
         self.assertEqual(stdout.getvalue().strip(), "2")
@@ -44,6 +47,7 @@ class TestBackend(unittest.TestCase):
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_multiplication(self, stdout):
         backend.main()
+
         self.assertEqual(stdout.getvalue().strip(), "6")
 
     @patch("sys.stdin", io.StringIO("7÷2\n"))
@@ -55,6 +59,7 @@ class TestBackend(unittest.TestCase):
     @patch("sys.stdin", io.StringIO("2^3\n"))
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_power(self, stdout):
+
         backend.main()
         self.assertEqual(stdout.getvalue().strip(), "8")
 
@@ -67,6 +72,7 @@ class TestBackend(unittest.TestCase):
     @patch("sys.stdin", io.StringIO("5!\n"))
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_factorial(self, stdout):
+
         backend.main()
         self.assertEqual(stdout.getvalue().strip(), "120")
 
@@ -74,10 +80,13 @@ class TestBackend(unittest.TestCase):
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_square_root(self, stdout):
         backend.main()
+
         self.assertEqual(stdout.getvalue().strip(), "3")
 
     @patch("sys.stdin", io.StringIO("3√27\n"))
+
     @patch("sys.stdout", new_callable=io.StringIO)
+
     def test_nth_root(self, stdout):
         backend.main()
         self.assertEqual(stdout.getvalue().strip(), "3")
@@ -101,8 +110,10 @@ class TestBackend(unittest.TestCase):
         self.assertEqual(stdout.getvalue().strip(), "1")
 
     @patch("sys.stdin", io.StringIO("2log8\n"))
+
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_log(self, stdout):
+
         backend.main()
         self.assertEqual(stdout.getvalue().strip(), "3")
 
@@ -119,17 +130,21 @@ class TestBackend(unittest.TestCase):
         self.assertAlmostEqual(float(stdout.getvalue().strip()), math.e + 1, places=7)
 
     @patch("sys.stdin", io.StringIO("2&2\n"))
+
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_invalid_character(self, stdout):
+
         with self.assertRaises(ValueError):
             backend.main()
 
     @patch("sys.stdin", io.StringIO("10+1\n"))
     @patch("sys.stdout", new_callable=io.StringIO)
+
     def test_binary_mode(self, stdout):
         # simulate binary mode via env var or flag if supported
         os.environ['CALC_MODE'] = 'Binary'
         backend.main()
+
         self.assertEqual(stdout.getvalue().strip(), "11")
         del os.environ['CALC_MODE']
 
@@ -148,13 +163,18 @@ class TestBackend(unittest.TestCase):
         self.assertEqual(stdout.getvalue().strip(), "10")
 
     @patch("sys.stdin", io.StringIO("1+2×3-4÷2\n"))
+
     @patch("sys.stdout", new_callable=io.StringIO)
     def test_mixed_operations(self, stdout):
+
         backend.main()
         self.assertEqual(stdout.getvalue().strip(), "5")
 
+
+
     @patch("sys.stdin", io.StringIO("(1+2)×3\n"))
     @patch("sys.stdout", new_callable=io.StringIO)
+
     def test_parentheses_redundant(self, stdout):
         backend.main()
         self.assertEqual(stdout.getvalue().strip(), "9")
